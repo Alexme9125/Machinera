@@ -1,0 +1,37 @@
+name: Prepare platform dependencies
+description: Verify Gradle, build the pinned Wikiera API and stage the target's optional APIs.
+inputs:
+  target:
+    description: Minecraft version
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Verify wrapper checksum
+      shell: bash
+      run: sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
+    - uses: gradle/actions/setup-gradle@v4
+      with:
+        cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+        gradle-home-cache-strict-match: true
+        gradle-home-cache-excludes: |
+          caches/build-cache-*
+    - name: Check out the Wikiera 4.x compile-time API
+      uses: actions/checkout@v4
+      with:
+        repository: spectrum527/Wikiera
+        ref: 1476f0b34f5ab3aa2b5740942ea8b9487cba7934
+        path: build/dependencies/Wikiera
+        persist-credentials: false
+    - name: Build the pinned Wikiera API
+      shell: bash
+      run: |
+        cd build/dependencies/Wikiera
+        sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
+        ./gradlew :common:jar
+        echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.1.0.jar" >> "$GITHUB_ENV"
+    - name: Stage verified Modrinth dependencies
+      shell: bash
+      env:
+        TARGET: ${{ inputs.target }}
+      run: python3 tools/qa/stage_modrinth.py --github "$TARGET"

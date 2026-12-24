@@ -30,6 +30,12 @@ if not TARGETS:
     raise RuntimeError("No platform target build files found")
 
 EXTRA_GRADLE_ARGS = sys.argv[1:]
+# Run the full cross-target build once. Only resources change between the
+# remaining cases, which still inspect every production JAR after repackaging.
+PACKAGES = [
+    f":{loader}:{target}:" + ("reobfJar" if loader == "forge" else "jar")
+    for loader, target in TARGETS
+]
 
 
 def gradle(*arguments):
@@ -66,7 +72,7 @@ try:
     with tempfile.TemporaryDirectory(prefix="mhera-p0-assets-") as temporary:
         external = Path(temporary)
         argument = "-Pmhera.legacyAssetsDir=" + str(external)
-        gradle("build", argument)
+        gradle(*PACKAGES, argument)
         verify(absent)
         old_model = external / OLD_MODEL
         old_model.parent.mkdir(parents=True)
@@ -84,7 +90,7 @@ try:
         (FIXTURE / "authored.png").write_text("authored sprite")
         (FIXTURE / "overlap.txt").write_text("authored new fixture")
         (FIXTURE / "new-only.txt").write_text("authored new fixture")
-        gradle("build", argument)
+        gradle(*PACKAGES, argument)
         verify({"overlap.txt": "authored new fixture", "new-only.txt": "authored new fixture",
                 "external-only.txt": "authored external fixture", "authored.png": "authored sprite"})
 finally:
@@ -93,10 +99,10 @@ finally:
     parent = FIXTURE.parent
     if parent.exists() and not any(parent.iterdir()):
         parent.rmdir()
-    gradle("build")
+    gradle(*PACKAGES)
     verify(absent)
 print(
     f"A22 verified across {len(TARGETS)} targets "
-    f"({', '.join(f'{l}-{t}' for l, t in TARGETS)}): "
+    f"({', '.join(f'{loader}-{target}' for loader, target in TARGETS)}): "
     "absent, empty, external-only, new-only, new wins, private PNG/animation excluded, no stale fixtures"
 )

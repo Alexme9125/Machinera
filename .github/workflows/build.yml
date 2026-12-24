@@ -22,11 +22,35 @@ on:
       - '.github/pull_request_template.md'
   workflow_dispatch: {}
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') && github.event_name != 'workflow_dispatch' }}
+  # Only supersede older automatic builds of this PR or main.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ (github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')) && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
+
 permissions:
   contents: read
 jobs:
+  merge:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      verified: ${{ steps.check.outputs.verified }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check the exact PR merge tree and completed checks
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: python3 tools/qa/verified_merge.py
+
   governance:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -42,7 +66,7 @@ jobs:
         run: sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
       - uses: gradle/actions/setup-gradle@v4
         with:
-          cache-read-only: true
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
           gradle-home-cache-strict-match: true
       - name: Run common build, import isolation, asset isolation and Spotless
         run: python3 tools/qa/retry_gradle.py -- ./gradlew checkCommonImports checkAssetIsolation spotlessCheck :common:build --console=plain
@@ -60,12 +84,19 @@ jobs:
             src/common/build/reports/tests/
             src/common/build/test-results/
 
+  # With no main push to verify, merge is skipped and both suites run.
   neoforge:
+    needs: merge
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         target: ['1.21.1', '26.1.2', '26.2']
+        suite: ${{ fromJSON(needs.merge.outputs.verified == 'true' && '["core"]' || '["core","water"]') }}
+        exclude:
+          - {target: '26.1.2', suite: water}
+          - {target: '26.2', suite: water}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -75,38 +106,22 @@ jobs:
             17
             21
             25
-      - name: Verify wrapper checksum
-        run: sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: ./.github/actions/prepare-platform
         with:
-          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
-          gradle-home-cache-strict-match: true
-          gradle-home-cache-excludes: |
-            caches/build-cache-*
-      - name: Check out the Wikiera 4.x compile-time API
-        uses: actions/checkout@v4
-        with:
-          repository: spectrum527/Wikiera
-          ref: 1476f0b34f5ab3aa2b5740942ea8b9487cba7934
-          path: build/dependencies/Wikiera
-          persist-credentials: false
-      - name: Build the pinned Wikiera API
-        run: |
-          cd build/dependencies/Wikiera
-          sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
-          ./gradlew :common:jar
-          echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.1.0.jar" >> "$GITHUB_ENV"
-      - name: Stage verified Modrinth dependencies
-        run: python3 tools/qa/stage_modrinth.py --github ${{ matrix.target }}
+          target: '${{ matrix.target }}'
+      - name: Package the JAR for water and compatibility checks
+        if: matrix.suite == 'water'
+        run: python3 tools/qa/retry_gradle.py -- ./gradlew :neoforge:${{ matrix.target }}:jar --console=plain
       - name: Build target and verify JAR contract
+        if: matrix.suite == 'core'
         run: python3 tools/qa/retry_gradle.py -- ./gradlew :neoforge:${{ matrix.target }}:build :test:test -Pmhera.testTarget=${{ matrix.target }} --console=plain
       - name: Run 1.21.1 GameTests
-        if: matrix.target == '1.21.1'
+        if: matrix.target == '1.21.1' && matrix.suite == 'core'
         timeout-minutes: 10
         shell: bash
         run: ./gradlew :test:runGameTest 2>&1 | tee game-test-ci.log
       - name: Run host contracts and restart the 1.21.1 dedicated world
-        if: matrix.target == '1.21.1'
+        if: matrix.target == '1.21.1' && matrix.suite == 'core'
         timeout-minutes: 15
         shell: bash
         run: ./gradlew :test:runPlatformHostTest :test:runPlatformWorldTest --console=plain 2>&1 | tee platform-world-ci.log
@@ -115,12 +130,15 @@ jobs:
         timeout-minutes: 12
         run: ./gradlew :neoforge:${{ matrix.target }}:runModernServerSmoke --console=plain
       - name: Check survival removal and replacement of all storage boxes
+        if: matrix.suite == 'core'
         timeout-minutes: 10
         run: ./gradlew :neoforge:${{ matrix.target }}:runNativeGameplayStorage --console=plain
       - name: Exercise powered armor and reload the survival world
+        if: matrix.suite == 'core'
         timeout-minutes: 10
         run: ./gradlew :neoforge:${{ matrix.target }}:runNativeGameplayRead --console=plain
       - name: Verify machine tanks, held cells and live cables on the dedicated server
+        if: matrix.suite == 'core'
         timeout-minutes: 12
         run: >-
           ./gradlew :neoforge:${{ matrix.target }}:runNativeGameplayWorkshop
@@ -128,9 +146,11 @@ jobs:
           :neoforge:${{ matrix.target }}:runNativeGameplayCableShock
           --console=plain
       - name: Assemble the wind turbine in survival and restart its world
+        if: matrix.suite == 'core'
         timeout-minutes: 10
         run: ./gradlew :neoforge:${{ matrix.target }}:runNativeGameplayWindRead --console=plain
       - name: Verify water turbine output and reopen its saved world
+        if: needs.merge.outputs.verified != 'true' && (matrix.suite == 'water' || matrix.target != '1.21.1')
         timeout-minutes: 18
         run: >-
           ./gradlew :neoforge:${{ matrix.target }}:runNativeGameplayWaterRead
@@ -146,20 +166,21 @@ jobs:
           :neoforge:${{ matrix.target }}:runNativeGameplayWaterFrozenOcean
           --console=plain
       - name: Check The One Probe and Curios individually and together
+        if: matrix.suite == 'water' || matrix.target != '1.21.1' || needs.merge.outputs.verified == 'true'
         timeout-minutes: 18
         run: |
           for mode in none top curios both; do
             ./gradlew :neoforge:${{ matrix.target }}:runOptionalCompat "-Pmhera.compat.mode=$mode" --console=plain
           done
       - name: Resource overlay regression
-        if: matrix.target == '1.21.1'
+        if: matrix.target == '1.21.1' && matrix.suite == 'core' && needs.merge.outputs.verified != 'true'
         run: |
           python3 tools/qa/stage_modrinth.py --github
           python3 src/test/resource_overlay.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verification-neoforge-${{ matrix.target }}
+          name: verification-neoforge-${{ matrix.target }}${{ matrix.suite == 'water' && '-water' || '' }}
           path: |
             game-test-ci.log
             platform-world-ci.log
@@ -193,6 +214,12 @@ jobs:
             src/neoforge/${{ matrix.target }}/build/run/optional-compat-*/compat-checks.txt
 
   forge-1-19-2:
+    needs: merge
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(needs.merge.outputs.verified == 'true' && '["core"]' || '["core","water"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
@@ -203,34 +230,20 @@ jobs:
           java-version: |
             17
             21
-      - name: Verify wrapper checksum
-        run: sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: ./.github/actions/prepare-platform
         with:
-          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
-          gradle-home-cache-strict-match: true
-          gradle-home-cache-excludes: |
-            caches/build-cache-*
-      - name: Check out the Wikiera 4.x compile-time API
-        uses: actions/checkout@v4
-        with:
-          repository: spectrum527/Wikiera
-          ref: 1476f0b34f5ab3aa2b5740942ea8b9487cba7934
-          path: build/dependencies/Wikiera
-          persist-credentials: false
-      - name: Build the pinned Wikiera API
-        run: |
-          cd build/dependencies/Wikiera
-          sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
-          ./gradlew :common:jar
-          echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.1.0.jar" >> "$GITHUB_ENV"
-      - name: Stage verified Modrinth dependencies
-        run: python3 tools/qa/stage_modrinth.py --github 1.19.2
+          target: '1.19.2'
+      - name: Package Forge and its fixture for water and compatibility checks
+        if: matrix.suite == 'water'
+        run: python3 tools/qa/retry_gradle.py -- ./gradlew :forge:1.19.2:reobfJar :forge:1.19.2:reobfQaFixtureJar --console=plain
       - name: Build Forge 1.19.2 production JAR and verify contracts
+        if: matrix.suite == 'core'
         run: python3 tools/qa/retry_gradle.py -- ./gradlew :forge:1.19.2:build :forge:1.19.2:test :test:test -Pmhera.testTarget=1.19.2 --console=plain
       - name: Prepare Forge 1.19.2 QA server launch and fixture JAR
+        if: matrix.suite == 'core'
         run: ./gradlew :forge:1.19.2:prepareQaWorld :forge:1.19.2:reobfQaFixtureJar --console=plain
       - name: Run Forge 1.19.2 GameTests and cross-JVM world restart
+        if: matrix.suite == 'core'
         run: |
           python3 src/forge/1.19.2/qa/verify.py smoke --prepared \
             --server-launch src/forge/1.19.2/build/qa-machine/server-launch.json \
@@ -239,6 +252,7 @@ jobs:
             --server-launch src/forge/1.19.2/build/qa-machine/server-launch.json \
             --output build/evidence-world
       - name: Check the matching and mismatching clients
+        if: matrix.suite == 'core' && needs.merge.outputs.verified != 'true'
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           ALSOFT_DRIVERS: 'null'
@@ -246,13 +260,14 @@ jobs:
           xvfb-run -a python3 src/forge/1.19.2/qa/verify.py play --output build/evidence-play
           xvfb-run -a python3 src/forge/1.19.2/qa/verify.py mismatch --output build/evidence-mismatch --prepared
       - name: Cache Forge 43.5.0 dedicated server
+        if: matrix.suite == 'water' || needs.merge.outputs.verified == 'true'
         id: forge-server-cache
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/mhera-optional-forge
           key: forge-server-1.19.2-43.5.0-v1
       - name: Install the Forge 43.5.0 dedicated server for optional mod checks
-        if: steps.forge-server-cache.outputs.cache-hit != 'true'
+        if: (matrix.suite == 'water' || needs.merge.outputs.verified == 'true') && steps.forge-server-cache.outputs.cache-hit != 'true'
         run: |
           installer="$RUNNER_TEMP/forge-1.19.2-43.5.0-installer.jar"
           server_dir="$RUNNER_TEMP/mhera-optional-forge"
@@ -261,9 +276,11 @@ jobs:
           printf '%s  %s\n' 4869e60456321e99eb5120ae39171c382c27a05858cdfd4b90ff123e3750e681 "$installer" | sha256sum --check
           "${JAVA_HOME_17_X64:-$JAVA_HOME}/bin/java" -jar "$installer" --installServer "$server_dir"
       - name: Check isolated pools and real river and ocean connections in installed Forge
+        if: matrix.suite == 'water'
         timeout-minutes: 18
         run: ./gradlew :forge:1.19.2:runPackagedWater "-Pmhera.compat.forgeServer=$RUNNER_TEMP/mhera-optional-forge" --console=plain
       - name: Check The One Probe and Curios individually and together
+        if: matrix.suite == 'water' || needs.merge.outputs.verified == 'true'
         timeout-minutes: 15
         run: |
           for mode in none top curios both; do
@@ -272,7 +289,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verification-forge-1.19.2
+          name: verification-forge-1.19.2${{ matrix.suite == 'water' && '-water' || '' }}
           path: |
             src/forge/1.19.2/build/libs/*.jar
             src/forge/1.19.2/build/qa-machine/fixtures/*.jar
@@ -305,29 +322,9 @@ jobs:
           java-version: |
             17
             21
-      - name: Verify wrapper checksum
-        run: sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: ./.github/actions/prepare-platform
         with:
-          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
-          gradle-home-cache-strict-match: true
-          gradle-home-cache-excludes: |
-            caches/build-cache-*
-      - name: Check out the Wikiera 4.x compile-time API
-        uses: actions/checkout@v4
-        with:
-          repository: spectrum527/Wikiera
-          ref: 1476f0b34f5ab3aa2b5740942ea8b9487cba7934
-          path: build/dependencies/Wikiera
-          persist-credentials: false
-      - name: Build the pinned Wikiera API
-        run: |
-          cd build/dependencies/Wikiera
-          sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
-          ./gradlew :common:jar
-          echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.1.0.jar" >> "$GITHUB_ENV"
-      - name: Stage verified Modrinth dependencies
-        run: python3 tools/qa/stage_modrinth.py --github 1.20.1
+          target: '1.20.1'
       - name: Build Forge 1.20.1 production JAR, run unit tests, and verify contracts
         run: >-
           python3 tools/qa/retry_gradle.py --
@@ -372,3 +369,39 @@ jobs:
             src/forge/1.20.1/build/run/packaged-smoke-*/run-*/run.log
             src/test/build/reports/tests/
             src/test/build/test-results/test/TEST-*.xml
+
+  compare:
+    # verified_merge.py checks this job's successful conclusion and tested merge SHA.
+    name: >-
+      ${{ github.event_name == 'pull_request' &&
+          format('Compare JARs for PR #{0} at {1}', github.event.pull_request.number, github.sha) ||
+          'Compare split build JARs' }}
+    needs: [merge, neoforge, forge-1-19-2]
+    if: >-
+      ${{ !cancelled() && needs.merge.outputs.verified != 'true' &&
+          needs.neoforge.result == 'success' && needs.forge-1-19-2.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: verification-neoforge-1.21.1*
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: verification-forge-1.19.2*
+      - name: Check both suites tested identical production JARs
+        shell: python
+        run: |
+          from hashlib import sha256
+          from pathlib import Path
+
+          for target in ("forge-1.19.2", "neoforge-1.21.1"):
+              digests = set()
+              for suffix in ("", "-water"):
+                  root = Path(f"verification-{target}{suffix}")
+                  jar, = root.rglob(f"libs/mhera-{target}-*.jar")
+                  digest = sha256(jar.read_bytes()).hexdigest()
+                  print(digest, jar)
+                  digests.add(digest)
+              if len(digests) != 1:
+                  raise SystemExit(f"{target} suites used different production JARs")
