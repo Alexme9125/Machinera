@@ -4,6 +4,7 @@ import com.machinera.mhera.api.crop.CropLineage;
 import com.machinera.mhera.api.crop.CropRoutes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
 /** Personal server-side discoveries. A seed scan alone never grants an entry. */
@@ -11,6 +12,15 @@ public final class BreedingJournal {
     private static final String PREFIX = "mhera.breeding/";
 
     private BreedingJournal() {}
+
+    /** Keep both frame and field discoveries through death and the return from the End. */
+    static void copy(Player original, Player replacement) {
+        if (!(replacement instanceof ServerPlayer) || original == replacement) return;
+        var data = replacement.getPersistentData();
+        for (String key : WorldNative.journalKeys(original)) {
+            if (key.startsWith(PREFIX)) data.putBoolean(key, true);
+        }
+    }
 
     /** Persist a completed route on the responsible player's profile. */
     public static void record(

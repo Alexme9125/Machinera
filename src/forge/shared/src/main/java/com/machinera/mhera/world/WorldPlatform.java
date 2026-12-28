@@ -10,6 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -87,6 +88,9 @@ public final class WorldPlatform {
         WorldMenus.install(modBus);
         com.machinera.mhera.industrial.ToolMenus.install(modBus);
         gameBus.addListener(ForgeLootAdditions::appendToChest);
+        gameBus.addListener(
+                (PlayerEvent.Clone event) ->
+                        BreedingJournal.copy(event.getOriginal(), event.getEntity()));
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);

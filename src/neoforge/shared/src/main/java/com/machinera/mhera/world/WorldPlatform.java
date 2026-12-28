@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -126,6 +127,9 @@ public final class WorldPlatform {
         ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
         WorldFluidAccess.install(modBus);
+        gameBus.addListener(
+                PlayerEvent.Clone.class,
+                event -> BreedingJournal.copy(event.getOriginal(), event.getEntity()));
         gameBus.addListener(
                 PlayerInteractEvent.RightClickBlock.class,
                 event -> {
