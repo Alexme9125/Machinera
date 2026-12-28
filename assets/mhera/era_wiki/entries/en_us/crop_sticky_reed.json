@@ -68,12 +68,12 @@
           "rows": [
             [
               "Fine stalk",
-              "Sticky Resin × 1–16",
+              "Sticky Resin × 1-16",
               "2"
             ],
             [
               "Resin tap",
-              "Sticky Resin × 1–16",
+              "Sticky Resin × 1-16",
               "0"
             ]
           ]
@@ -91,7 +91,7 @@
         {
           "type": "bullets",
           "items": [
-            "Use this parent to breed §<link;mhera:crop_blazereed#cross;Blazereed>, §<link;mhera:crop_filter_cotton#cross;Filter Cotton>, §<link;mhera:crop_resin_grass#cross;Resin Grass>, §<link;mhera:crop_withereed#cross;Withereed>.",
+            "Use this parent to breed §<link;mhera:crop_blazereed#cross;Blazereed>, §<link;mhera:crop_filter_cotton#cross;Filter Cotton>, §<link;mhera:crop_resin_grass#cross;Resin Grass>, and §<link;mhera:crop_withereed#cross;Withereed>.",
             "§<link;mhera:rubber#overview;Sticky Resin>",
             "§<link;mhera:crop_reference#fibers;Fibers, resin and fruit>",
             "§<link;mhera:crop_breeding#overview;Crop breeding guide>"

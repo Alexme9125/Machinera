@@ -41,7 +41,7 @@
         },
         {
           "type": "paragraph",
-          "text": "把荧石放在中间那块耕地的正下方，距离交叉架两格。"
+          "text": "把荧石放在中间耕地正下方，距离交叉架两格。"
         },
         {
           "type": "paragraph",
@@ -67,12 +67,12 @@
           "rows": [
             [
               "多粉",
-              "荧石粉 × 3–18",
+              "荧石粉 × 3-18",
               "0"
             ],
             [
               "蓄光",
-              "荧石粉 × 1–16",
+              "荧石粉 × 1-16",
               "0"
             ]
           ]
@@ -90,7 +90,7 @@
         {
           "type": "bullets",
           "items": [
-            "用作亲本可培育§<link;mhera:crop_ender_blossom#cross;末影花>、§<link;mhera:crop_tearstalks#cross;泪茎>。",
+            "用作亲本可培育§<link;mhera:crop_ender_blossom#cross;末影花>与§<link;mhera:crop_tearstalks#cross;泪茎>。",
             "§<link;mhera:crop_reference#garden;花卉与田间感应>",
             "§<link;mhera:crop_breeding#overview;作物育种入门>"
           ]

@@ -80,9 +80,9 @@
         {
           "type": "bullets",
           "items": [
-            "已种植的非杂草作物养分低于 20 时，机器优先消耗 200 mB 的§<link;mhera:fertilizer_slurry#overview;肥浆>与 40 FE，为其增加 100 点养分（上限 200）；肥浆不足时，改为消耗 1 份固体§<item;mhera:fertilizer>、200 mB 水与 40 FE 完成施肥。",
+            "已种植的非杂草作物养分低于 20 时，机器优先消耗 200 mB §<link;mhera:fertilizer_slurry#overview;肥浆>与 40 FE，为其增加 100 点养分（上限 200）；肥浆不足时，改为消耗 1 份固体§<item;mhera:fertilizer>、200 mB 水与 40 FE 完成施肥。",
             "已种植的非杂草作物水分低于 50 时，机器消耗 200 mB 水与 40 FE，将水分补满至 200。空作物架和杂草不会消耗肥料或水。",
-            "巡检到空作物架（含杂交交叉架）、防护度低于 20 的植株或已长出的杂草时，机器消耗 100 mB 的§<link;mhera:sodium_chlorate_solution#overview;氯酸钠溶液>或 200 mB 的§<link;mhera:organic_herbicide#overview;有机除草剂>与 40 FE，立即清除杂草并将防护度补至 100。"
+            "巡检到防护度低于 20 的作物架（含空架、交叉架与已种植植株）或现有杂草时，机器消耗 100 mB §<link;mhera:sodium_chlorate_solution#overview;氯酸钠溶液>或 200 mB §<link;mhera:organic_herbicide#overview;有机除草剂>，并耗电 40 FE，立即清除杂草并将防护度补至 100。"
           ]
         },
         {

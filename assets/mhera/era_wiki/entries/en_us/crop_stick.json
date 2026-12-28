@@ -95,7 +95,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Dig a shallow trench alongside the row to swap the block under the center. Keep the farmland intact. If the analyzer asks for open sky, remove glass and leaves as well."
+          "text": "Dig a shallow trench alongside the row to swap the block under the center. Keep the farmland intact. If the Cropnalyzer asks for open sky, remove glass and leaves as well."
         }
       ]
     },
@@ -109,7 +109,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The parents and surroundings determine the species. Parent order only affects inheritance. Inspect the empty crossing to check the pair."
+          "text": "The parents and surroundings determine the species. Parent order only affects inheritance. Inspect the empty crossing with the Cropnalyzer to check the pair."
         },
         {
           "type": "paragraph",

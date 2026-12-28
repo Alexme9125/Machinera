@@ -46,7 +46,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_aurelia#cross;Aurelia>, §<link;mhera:crop_cyprium#cross;Cyprium>, §<link;mhera:crop_plumbiscus#cross;Plumbiscus>, §<link;mhera:crop_stagnium#cross;Stagnium>."
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_aurelia#cross;Aurelia>, §<link;mhera:crop_cyprium#cross;Cyprium>, §<link;mhera:crop_plumbiscus#cross;Plumbiscus>, and §<link;mhera:crop_stagnium#cross;Stagnium>."
         }
       ]
     },
@@ -68,19 +68,19 @@
           "rows": [
             [
               "Heavy grain",
-              "Iron Nugget × 2–4",
+              "Iron Nugget × 2-4",
               "0"
             ],
             [
               "Division",
-              "Iron Nugget × 1–3",
+              "Iron Nugget × 1-3",
               "0"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Both forms use three yield bands. Gain 0–11, 12–23 and 24–31 give the low, middle and high counts, respectively."
+          "text": "Both forms use three yield bands: Gain 0 to 11 gives the low count, 12 to 23 the middle count, and 24 to 31 the high count."
         },
         {
           "type": "paragraph",

@@ -42,7 +42,7 @@
         },
         {
           "type": "paragraph",
-          "text": "把干草捆放在中间那块耕地的正下方，距离交叉架两格。"
+          "text": "把干草捆放在中间耕地正下方，距离交叉架两格。"
         },
         {
           "type": "paragraph",
@@ -50,7 +50,7 @@
         },
         {
           "type": "paragraph",
-          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_corpse_plant#cross;腐尸草>、§<link;mhera:crop_meat_rose#cross;肉玫瑰>。"
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_corpse_plant#cross;腐尸草>或§<link;mhera:crop_meat_rose#cross;肉玫瑰>。"
         }
       ]
     },
@@ -77,7 +77,7 @@
             ],
             [
               "齐花",
-              "鸡蛋 × 3–18",
+              "鸡蛋 × 3-18",
               "0"
             ]
           ]

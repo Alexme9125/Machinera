@@ -72,14 +72,14 @@
             ],
             [
               "Pooled tears",
-              "Ghast Tear × 1–4",
+              "Ghast Tear × 1-4",
               "0"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Pooled tears starts with one drop when ripe. Leave it in place for one extra drop every eight random growth ticks, up to four. The harvester waits for all four. You can pick earlier by hand."
+          "text": "Pooled tears starts with one drop when ripe. Leave it in place for one extra drop every eight random growth ticks, up to four. The Crop Harvester waits for all four. You can pick earlier by hand."
         }
       ]
     },

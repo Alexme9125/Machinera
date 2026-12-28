@@ -46,7 +46,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_corium#cross;Corium>, §<link;mhera:crop_spidernip#cross;Spidernip>."
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_corium#cross;Corium> and §<link;mhera:crop_spidernip#cross;Spidernip>."
         }
       ]
     },
@@ -68,19 +68,19 @@
           "rows": [
             [
               "Venom",
-              "Organic Toxic Powder × 3–18",
+              "Organic Toxic Powder × 3-18",
               "1"
             ],
             [
               "Weed trap",
-              "Organic Toxic Powder × 1–16",
+              "Organic Toxic Powder × 1-16",
               "1"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "A ripe Weed trap checks the four adjacent sticks every 40 ticks. It eats one weed and returns to stage 1. Keep it out of the harvester’s reach if it is guarding the field."
+          "text": "A ripe Weed trap checks the four adjacent Crop Sticks every 40 ticks. It eats one weed and returns to stage 1. Keep it out of the Crop Harvester's reach if it is guarding the field."
         }
       ]
     },

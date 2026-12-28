@@ -65,19 +65,19 @@
           "rows": [
             [
               "Fluffy",
-              "Filter Cotton Tuft × 3–18",
+              "Filter Cotton Tuft × 3-18",
               "0"
             ],
             [
               "Regrowth",
-              "Filter Cotton Tuft × 1–16",
+              "Filter Cotton Tuft × 1-16",
               "2"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Surround string with tufts to craft an §<link;mhera:wash_filter#overview;Ore Washer Filter>. Fit it in an upgrade slot. Each wash uses one filter and half the usual water."
+          "text": "Place four tufts around one string to craft 16 §<link;mhera:wash_filter#overview;Ore Washer Filters>. Fit them in an §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> upgrade slot to spend one filter per batch and cut water use in half."
         }
       ]
     },

@@ -114,21 +114,21 @@ def produce(key):
 
 # Quantities follow CropProduction.harvest. A normal crop gains one per two
 # points of Gain, a small yield one per twelve points. Numbers denote constants.
-NORMAL = ('1–16', '1–16')
-SMALL = ('1–3', '1–3')
+NORMAL = ('1-16', '1-16')
+SMALL = ('1-3', '1-3')
 QUANTITIES = {
-    'sticky_reed': NORMAL, 'flax': ('3–18', '1–16'), 'cyazint': NORMAL,
-    'venomilia': ('1–16', '1–3'), 'terra_wart': ('2–17', '1–16'), 'milk_wart': ('1–16', '3–18'),
-    'bobs_yer_uncle_ranks_berries': ('1–3', '3/6/9'), 'egg_plant': ('1', '3–18'),
-    'meat_rose': ('1–16', '3–48'), 'corium': ('2–17', '1–16'), 'plumbiscus': ('1–3', '3/6/9'),
-    'aurelia': ('1–3', '2/4/6'), 'withereed': NORMAL, 'tearstalks': ('2', '1–4'),
+    'sticky_reed': NORMAL, 'flax': ('3-18', '1-16'), 'cyazint': NORMAL,
+    'venomilia': ('1-16', '1-3'), 'terra_wart': ('2-17', '1-16'), 'milk_wart': ('1-16', '3-18'),
+    'bobs_yer_uncle_ranks_berries': ('1-3', '3/6/9'), 'egg_plant': ('1', '3-18'),
+    'meat_rose': ('1-16', '3-48'), 'corium': ('2-17', '1-16'), 'plumbiscus': ('1-3', '3/6/9'),
+    'aurelia': ('1-3', '2/4/6'), 'withereed': NORMAL, 'tearstalks': ('2', '1-4'),
     'diareed': ('1', '1'), 'drought_flower': NORMAL, 'field_bell': NORMAL
 }
 for species in ('red_wheat shining oil_berries corpse_plant creeper_weed slime_plant spidernip '
                 'blackthorn eating_plant filter_cotton resin_grass').split():
-    QUANTITIES[species] = ('3–18', '1–16')
+    QUANTITIES[species] = ('3-18', '1-16')
 for species in 'cyprium stagnium ferru blazereed ender_blossom'.split():
-    QUANTITIES[species] = ('2–4', '1–3')
+    QUANTITIES[species] = ('2-4', '1-3')
 
 
 def regrow(key, form):
@@ -151,14 +151,14 @@ NOTES = {
         '用两份带胶纤维和一根线制作八段§<link;mhera:insulation_tape#overview;绝缘带>。需要频繁采收时选再生型。',
         'Two Resin Fibers and one string make eight pieces of §<link;mhera:insulation_tape#overview;Insulation Tape>. Choose Regrowth for frequent picking.'),
     'filter_cotton': (
-        '用滤棉絮围住一根线制作§<link;mhera:wash_filter#overview;洗矿滤芯>。装入洗矿机升级槽，每批用一片，耗水减半。',
-        'Surround string with tufts to craft an §<link;mhera:wash_filter#overview;Ore Washer Filter>. Fit it in an upgrade slot. Each wash uses one filter and half the usual water.'),
+        '四份滤棉絮围住一根线可合成 16 片§<link;mhera:wash_filter#overview;洗矿滤芯>。装入§<link;mhera:ore_washing_plant#overview;洗矿机>升级槽后，每批洗矿消耗一片，耗水减半。',
+        'Place four tufts around one string to craft 16 §<link;mhera:wash_filter#overview;Ore Washer Filters>. Fit them in an §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> upgrade slot to spend one filter per batch and cut water use in half.'),
     'oil_berries': (
         '早收型每阶只需通常生长点数的 3/4。四份油浆果可以在打粉机里打成一份生物糠。',
         'Early fruit needs three quarters of the usual growth points per stage. Macerate four Oil Berries into one Bio Chaff.'),
     'bobs_yer_uncle_ranks_berries': (
         '快熟型每阶需要通常生长点数的 2/3，厚果皮型需要两倍，每茬收三倍。浆果可送入提取机制取小撮绿宝石粉。',
-        'Early needs two thirds of the normal growth points per stage. Thick skin needs twice the normal points and yields three times as many berries. Extract the berries for emerald dust.'),
+        'Early needs two thirds of the normal growth points per stage. Thick skin needs twice the normal points and yields three times as many berries. Extract the berries for Tiny Piles of Emerald Dust.'),
     'blackthorn': (
         '荆棘型成熟后会拖慢穿过植株的生物，横向减速尤其明显。留在路口，采收后等它再次成熟才有效。',
         'Ripe Thorny plants slow creatures that brush against them, especially sideways. Leave one in a passage. Picking suspends the effect until it ripens again.'),
@@ -166,8 +166,8 @@ NOTES = {
         '交叉架上方留空。若两种颜色都想要，可保留两株不同花色的后代，分开选育。',
         'Keep the sky open above the crossing. To grow both dye colors, save one seed line of each color and select them separately.'),
     'venomilia': (
-        '毒粉型的收成可配制有机除草剂。长效花粉型的收成可以直接用在作物架上，每份增加 200 点除草防护。',
-        'Use the Toxic powder harvest to make Organic Herbicide. Apply pollen from the other form directly to a Crop Stick for 200 points of weed protection.'),
+        '毒粉型的收成可配制§<link;mhera:organic_herbicide#overview;有机除草剂>。长效花粉型收获的§<link;mhera:potent_pollen#overview;长效除草花粉>可直接用在作物架上，每份可清除杂草并将除草防护补满至 200。',
+        'Use the Toxic powder harvest to make §<link;mhera:organic_herbicide#overview;Organic Herbicide>. Apply §<link;mhera:potent_pollen#overview;Long-lasting Weedkiller Pollen> from the Persistent pollen form directly to a Crop Stick to clear weeds and fill weed protection to 200.'),
     'red_wheat': (
         '成熟感应型长到第 6 阶就持续发出强度 15 的红石信号。采收后信号停止，可接红石灯提醒收获。',
         'At stage 6, Ripe signal gives a steady redstone signal of 15 until picked. Wire it to a lamp to tell when the crop is ready.'),
@@ -181,8 +181,8 @@ NOTES = {
         '成熟后每 40 刻检查同层的作物架。近距型向各边看 2 格，远距型看 4 格。有杂草时，铃朝最近的一株倾斜，并发出强度 15 的红石信号。',
         'Once ripe, the bell checks Crop Sticks on its level every 40 ticks. It looks two blocks each way for Local regrowth and four for Wide watch. It points toward the nearest weed and emits a redstone signal of 15.'),
     'eating_plant': (
-        '成熟的捕草型每 40 刻检查四个正方向相邻的作物架。吃掉一株杂草后退回第 1 阶。想靠它除草，就别让收割机抢先摘掉。',
-        'A ripe Weed trap checks the four adjacent sticks every 40 ticks. It eats one weed and returns to stage 1. Keep it out of the harvester’s reach if it is guarding the field.'),
+        '成熟的捕草型每 40 刻检查四个正方向相邻的作物架。吃掉一株杂草后退回第 1 阶。想靠它除草，就别让作物收割机抢先摘掉。',
+        'A ripe Weed trap checks the four adjacent Crop Sticks every 40 ticks. It eats one weed and returns to stage 1. Keep it out of the Crop Harvester\'s reach if it is guarding the field.'),
     'egg_plant': (
         '错峰开花型每次固定给一个鸡蛋，只要再长一阶就能收。齐花型每茬从头长，适合一次收一批。',
         'Staggered gives exactly one egg and needs one more stage to flower again. Full bloom starts over after picking and gives a larger batch.'),
@@ -194,7 +194,7 @@ NOTES = {
         'Thin petals needs two thirds of the usual growth points per stage. Thick petals needs twice the usual points and triples the normal harvest, up to 48 raw porkchops.'),
     'corium': (
         '表中为无支架的收成。紧贴植株上方竖放 1 至 3 格栅栏或铁栏杆，两型采收后都退回第 2 阶。此时丛生型收 2 至 4 张皮革，攀缘型收 1 至 3 张再加支架高度。攀缘型在第 2 阶也可空手剥一张，剥后退回第 1 阶。',
-        'The table assumes no support. Stack one to three fences or iron bars directly above the plant. Both forms then regrow from stage 2. Bushy yields 2–4 leather and Climbing yields 1–3 plus the support height. At stage 2, pick a supported Climbing plant by hand for one leather and leave it at stage 1.'),
+        'The table assumes no support. Stack one to three fences or iron bars directly above the plant. Both forms then regrow from stage 2. Bushy yields 2 to 4 leather and Climbing yields 1 to 3 plus the support height. At stage 2, pick a supported Climbing plant by hand for one leather and leave it at stage 1.'),
     'spidernip': (
         '吐丝型成熟后会像蛛网一样拖慢穿过的生物。两种花都收蜘蛛眼。需要线时请种机电纪元的亚麻。',
         'A ripe Webbing plant slows creatures like a cobweb. Both forms give spider eyes. For string, grow Machinera flax.'),
@@ -202,7 +202,7 @@ NOTES = {
         '缓冲型成熟后会清零接触者的坠落距离，并把快速下落降至每刻 0.12 格。采过的植株要再次成熟才有缓冲效果。',
         'A ripe Cushion resets fall distance on contact and slows a fast descent to 0.12 blocks per tick. After picking, wait for it to ripen before relying on the effect again.'),
     'creeper_weed': (
-        '成熟的警戒型每 10 刻探测一次苦力怕。探测范围从植株向水平各边延伸 6 格、上下各 3 格。发现活着的苦力怕就发出强度 15 的红石信号。',
+        '成熟的警戒型每 10 刻探测一次苦力怕，范围覆盖水平各 6 格与上下各 3 格。范围内有存活的苦力怕时，植株发出强度 15 的红石信号。',
         'A ripe Alarm checks for creepers every 10 ticks. It covers six blocks each way horizontally and three above and below. A living creeper in range triggers a redstone signal of 15.'),
     'aurelia': (
         '晴日结穗型最后一阶还要晴天和露天日照。把它种在屋外，顶上连玻璃也不要放。温室里更适合四时结穗型。',
@@ -217,14 +217,14 @@ NOTES = {
         '在相邻架上并排种两株，两株每阶所需生长点数都减半。旁边已有成熟末影花时，只差最后一阶且光照充足的花苞可在下次生长时直接成熟。',
         'Plant two side by side to halve growth requirements for both. If one is ripe, a well-lit neighbor one stage from maturity can finish on its next growth check.'),
     'tearstalks': (
-        '蓄泪型成熟时先有一滴。继续留株，每过 8 次随机生长刻再蓄一滴，最多四滴。收割机会等蓄满再收，手采可以提前。',
-        'Pooled tears starts with one drop when ripe. Leave it in place for one extra drop every eight random growth ticks, up to four. The harvester waits for all four. You can pick earlier by hand.'),
+        '蓄泪型成熟时先有一滴。继续留株，每过 8 次随机生长刻再蓄一滴，最多四滴。作物收割机会等蓄满再收，手采可以提前。',
+        'Pooled tears starts with one drop when ripe. Leave it in place for one extra drop every eight random growth ticks, up to four. The Crop Harvester waits for all four. You can pick earlier by hand.'),
     'diareed': (
         '粉末型每阶需要通常生长点数的 3 倍，完整结晶型需要 24 倍。完整结晶型的架内水分和养分都要大于 0，任一耗尽就暂停生长。产量性状再高，每茬也只收一份。',
         'Powder needs three times the usual growth points per stage. Whole crystal needs 24 times as many as a normal crop and stops whenever the stick runs out of water or nutrients. Both forms yield one item per harvest regardless of Gain.'),
     'terra_wart': (
-        '大地疣可直接播回空架。要保留选好的性状，应用剪刀留种，再种下种子袋。',
-        'You can plant a harvested Terra Wart directly. To keep the selected traits, use shears and replant the seed bag.'),
+        '大块茎型每阶只需通常生长点数的 3/4。大地疣可直接播回空架，要保留选好的性状，应用剪刀留种后再种下种子袋。',
+        'Large tubers needs three quarters of the usual growth points per stage. You can plant a harvested Terra Wart directly. To keep selected traits, use shears and replant the seed bag.'),
 }
 
 
@@ -274,6 +274,17 @@ class Reference:
     def yields(self, key):
         return self.tr('或', ' or ').join(dict.fromkeys(map(self.item, self.outputs(key))))
 
+    def join_links(self, items, zh_pair='与'):
+        if len(items) == 1:
+            return items[0]
+        if self.zh:
+            if len(items) == 2:
+                return items[0] + zh_pair + items[1]
+            return '  ·  '.join(items)
+        if len(items) == 2:
+            return f'{items[0]} and {items[1]}'
+        return ', '.join(items[:-1]) + ', and ' + items[-1]
+
     def condition(self, key):
         block = CROSSES[key]['condition']
         if block == 'mhera:daylight':
@@ -283,7 +294,7 @@ class Reference:
             return self.tr('在交叉架正上方放树叶，可以贴着架子，也可以隔一格空气。',
                            'Put leaves immediately above the crossing or leave one air block between the leaves and the stick.')
         material = self.item(block)
-        text = self.tr(f'把{material}放在中间那块耕地的正下方，距离交叉架两格。',
+        text = self.tr(f'把{material}放在中间耕地正下方，距离交叉架两格。',
                        f'Place {material} directly under the middle farmland block, two blocks below the crossing.')
         if key == 'blazereed':
             text += self.tr('双亲成熟后，用一份烈焰粉右击空交叉架。每次出苗都要重新加粉。',
@@ -298,12 +309,13 @@ class Reference:
         blocks = [paragraph(layout), paragraph(self.condition(key))]
         if any(p.endswith('_mushroom') for p in parents(key)):
             blocks.append(paragraph(tr('把亲本处的亮度控制在 9 至 12，两株都能生长。',
-                                       'Keep both parents at light level 9–12 so the mushroom and its partner can both grow.')))
+                                       'Keep both parents at light level 9 to 12 so the mushroom and its partner can both grow.')))
         peers = [self.target(k, 'cross') for k in CROSSES
                  if k != key and set(parents(k)) == set(parents(key))]
         if peers:
-            alternatives = self.separator.join(peers)
-            blocks.append(paragraph(tr(f'保留双亲，移出幼苗。换个环境还可育出{alternatives}。',
+            alternatives = self.join_links(peers, '或')
+            blocks.append(paragraph(tr(f'保留双亲，移出幼苗。换个环境还可育出 {alternatives}。' if len(peers) >= 3
+                                       else f'保留双亲，移出幼苗。换个环境还可育出{alternatives}。',
                                        f'Lift the seedling and keep the parents. Other conditions give {alternatives}.')))
         return section('cross', tr('亲本与交叉架摆法', 'Parents and crossing layout'), *blocks)
 
@@ -336,12 +348,12 @@ class Reference:
             limit = tr('长效花粉型', 'Persistent pollen') if key == 'venomilia' else (
                 tr('有支架时', 'Supported plants') if key == 'corium' else tr('两型', 'Both forms'))
             verb = 'uses' if key == 'venomilia' else 'use'
-            blocks.append(paragraph(tr(f'{limit}的收成分三档。产量为 0 至 11、12 至 23、24 至 31 时，依次取低、中、高档。',
-                                       f'{limit} {verb} three yield bands. Gain 0–11, 12–23 and 24–31 give the low, middle and high counts, respectively.')))
+            blocks.append(paragraph(tr(f'{limit}的收成分三档。产量 0 至 11 取最低档，12 至 23 取中档，24 至 31 取最高档。',
+                                       f'{limit} {verb} three yield bands: Gain 0 to 11 gives the low count, 12 to 23 the middle count, and 24 to 31 the high count.')))
         form = CROPS[key]['harvest'].get('seed_form')
         if form:
             name = forms[form - 1]
-            blocks.append(paragraph(tr(f'品系稳定后，在制种田机收，{name}型每次出四袋，另一型出两袋。',
+            blocks.append(paragraph(tr(f'品系稳定后，在制种田由作物收割机采收，{name}型每次出四袋，另一型出两袋。',
                                        f'After stabilization, the Crop Harvester collects four bags from a {name} seed plant and two from the other form.')))
         return section('production', tr(f'移栽与收获 · 第 {age} 阶成熟', f'Growing and picking · ripe at stage {age}'), *blocks)
 
@@ -364,8 +376,9 @@ class Reference:
         links = []
         children = [self.target(k, 'cross') for k in CROSSES if key in parents(k)]
         if children:
-            names = self.separator.join(children)
-            links.append(tr(f'用作亲本可培育{names}。', f'Use this parent to breed {names}.'))
+            names = self.join_links(children, '与')
+            links.append(tr(f'用作亲本可培育 {names}。' if len(children) >= 3 else f'用作亲本可培育{names}。',
+                            f'Use this parent to breed {names}.'))
         for product in dict.fromkeys(self.outputs(key)):
             if product.startswith('mhera:'):
                 item = product.split(':')[1]
@@ -407,12 +420,12 @@ class Reference:
                 crop = CROPS[key]
                 seed = self.item(crop['seeds'][0])
                 if key == 'tulip':
-                    seed = tr('橙、红、白、粉红郁金香均可', 'Orange, red, white or pink tulip')
+                    seed = tr('四种原版郁金香（橙色/红色/白色/粉红色）', 'Orange, red, white, or pink tulip')
                 rows.append([seed, self.item(produce(key)), f"{crop['stages'] - 1} → {crop['harvest']['regrow_stage']}"])
             blocks = [table(tr(['播种材料', '采收物', '成熟 → 再生'], ['Plant', 'Harvest', 'Ripe → regrowth']), rows)]
             if group == 'fungi':
                 blocks.append(paragraph(tr('红蘑菇和棕蘑菇需要亮度 0 至 12。与其他作物一起种时，保持亮度 9 至 12。下界疣在作物架上也要光照。',
-                                           'Both mushrooms grow at light levels 0–12. Use 9–12 when sharing a plot with other crops. Nether wart also needs light on a stick.')))
+                                           'Both mushrooms grow at light levels 0 to 12. Use 9 to 12 when sharing a plot with other crops. Nether wart also needs light on a Crop Stick.')))
             sections.append(section(group, tr(zh, en), *blocks))
         sections.append(section('next', tr('下一步', 'Next steps'), paragraph('  ·  '.join([
             link('crop_breeding', tr('开始育种', 'Start breeding')), link('crop_selection', tr('同种选育', 'Selection')),

@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 143,
   "title": "Filter Cotton Tuft",
-  "summary": "Harvest from Filter Cotton. Place four tufts around a string to make sixteen ore washer filters.",
+  "summary": "Harvested from Filter Cotton and crafted into Ore Washer Filters.",
   "icon": "mhera:cotton_tuft",
   "tags": [
     "Filter Cotton Tuft",
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Harvest from Filter Cotton. Place four tufts around a string to make sixteen ore washer filters."
+          "text": "Harvested from §<link;mhera:crop_filter_cotton#production;Filter Cotton>. Place four tufts around one string to craft 16 §<link;mhera:wash_filter#overview;Ore Washer Filters>."
         },
         {
           "type": "paragraph",

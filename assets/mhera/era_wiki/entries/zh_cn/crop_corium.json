@@ -42,11 +42,11 @@
         },
         {
           "type": "paragraph",
-          "text": "把棕色羊毛放在中间那块耕地的正下方，距离交叉架两格。"
+          "text": "把棕色羊毛放在中间耕地正下方，距离交叉架两格。"
         },
         {
           "type": "paragraph",
-          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_eating_plant#cross;食人花>、§<link;mhera:crop_spidernip#cross;蛛丝花>。"
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_eating_plant#cross;食人花>或§<link;mhera:crop_spidernip#cross;蛛丝花>。"
         }
       ]
     },
@@ -68,12 +68,12 @@
           "rows": [
             [
               "丛生",
-              "皮革 × 2–17",
+              "皮革 × 2-17",
               "0"
             ],
             [
               "攀缘",
-              "皮革 × 1–16",
+              "皮革 × 1-16",
               "0"
             ]
           ]
@@ -84,7 +84,7 @@
         },
         {
           "type": "paragraph",
-          "text": "有支架时的收成分三档。产量为 0 至 11、12 至 23、24 至 31 时，依次取低、中、高档。"
+          "text": "有支架时的收成分三档。产量 0 至 11 取最低档，12 至 23 取中档，24 至 31 取最高档。"
         }
       ]
     },

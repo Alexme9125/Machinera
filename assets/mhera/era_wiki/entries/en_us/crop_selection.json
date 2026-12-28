@@ -61,11 +61,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Each ranges from 0 to 31 and all three can improve together. Each offspring value starts at the parents’ average rounded up, then can rise or fall by one or stay the same. A value that matches or beats a same-species parent carries its progress. If both qualify, the higher progress advances one step."
+          "text": "Each ranges from 0 to 31 and all three can improve together. Each offspring value starts at the parents' average rounded up, then can rise or fall by one or stay the same. A value that matches or beats a same-species parent carries its progress. If both qualify, the higher progress advances one step."
         },
         {
           "type": "paragraph",
-          "text": "For example, cross Gain 8 at 2/3 with Gain 6 at 1/3. An offspring with Gain 8 reaches stability. One with Gain 7 inherits the lower parent’s progress and reaches 2/3. A stable value sets a floor for later selection within that species and can still improve."
+          "text": "For example, cross Gain 8 at 2/3 with Gain 6 at 1/3. An offspring with Gain 8 reaches stability. One with Gain 7 inherits the lower parent's progress and reaches 2/3. A stable value sets a floor for later selection within that species and can still improve."
         }
       ]
     },

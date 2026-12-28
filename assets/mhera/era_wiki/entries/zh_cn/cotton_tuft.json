@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 143,
   "title": "滤棉絮",
-  "summary": "收获滤棉可得。",
+  "summary": "滤棉作物的收获物，可用于合成洗矿滤芯。",
   "icon": "mhera:cotton_tuft",
   "tags": [
     "滤棉絮",
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "收获滤棉可得。将四份滤棉絮围在线的四周，可制成十六片洗矿滤芯。"
+          "text": "采收§<link;mhera:crop_filter_cotton#production;滤棉>可得。将四份滤棉絮围在一根线四周，可合成 16 片§<link;mhera:wash_filter#overview;洗矿滤芯>。"
         },
         {
           "type": "paragraph",

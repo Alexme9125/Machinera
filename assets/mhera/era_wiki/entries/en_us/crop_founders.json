@@ -148,7 +148,7 @@
               "3 → 0"
             ],
             [
-              "Orange, red, white or pink tulip",
+              "Orange, red, white, or pink tulip",
               "Orange Tulip",
               "3 → 0"
             ]
@@ -187,7 +187,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Both mushrooms grow at light levels 0–12. Use 9–12 when sharing a plot with other crops. Nether wart also needs light on a stick."
+          "text": "Both mushrooms grow at light levels 0 to 12. Use 9 to 12 when sharing a plot with other crops. Nether wart also needs light on a Crop Stick."
         }
       ]
     },

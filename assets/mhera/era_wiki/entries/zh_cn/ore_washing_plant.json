@@ -24,7 +24,7 @@
         },
         {
           "type": "paragraph",
-          "text": "在升级槽放入洗矿滤芯，每批用一片。每批原需 100 mB 水的配方只消耗 50 mB。"
+          "text": "在升级槽放入§<link;mhera:wash_filter#overview;洗矿滤芯>，每批洗矿消耗一片。原本每批需 100 mB 水的配方只消耗 50 mB。"
         },
         {
           "type": "table",

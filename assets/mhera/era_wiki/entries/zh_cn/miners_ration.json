@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 146,
   "title": "矿工口粮",
-  "summary": "用一份牛奶疣、一块面包和一片干海带合成。",
+  "summary": "由牛奶疣、面包和干海带合成的便携口粮，每份恢复 9 点饥饿值。",
   "icon": "mhera:miners_ration",
   "tags": [
     "矿工口粮",
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用一份牛奶疣、一块面包和一片干海带合成。每份补充 9 点饥饿值，适合下矿前备好。"
+          "text": "用一份§<link;mhera:milk_wart#overview;牛奶疣>、一块面包和一片干海带合成。每份恢复 9 点饥饿值，适合下矿前备好。"
         },
         {
           "type": "recipe",

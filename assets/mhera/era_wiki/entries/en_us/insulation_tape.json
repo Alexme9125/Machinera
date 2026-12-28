@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 142,
   "title": "Insulation Tape",
-  "summary": "Use on the end of a bare copper, tin, gold or iron cable. Each piece covers one segment, up to 16 at once. Click the top to work along your facing direction or sneak for a vertical run. Stops at gaps, protected blocks or insulated cable.",
+  "summary": "Insulates bare Copper, Tin, Gold, or HV Cable in place, up to 16 segments per use.",
   "icon": "mhera:insulation_tape",
   "tags": [
     "Insulation Tape",
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use on the end of a bare copper, tin, gold or iron cable. Each piece covers one segment, up to 16 at once. Click the top to work along your facing direction or sneak for a vertical run. Stops at gaps, protected blocks or insulated cable."
+          "text": "Use on a face of bare Copper, Tin, Gold, or HV Cable to insulate it in place. Each piece covers one segment, up to 16 in a straight run. Clicking the top or bottom face works along your facing direction, while sneaking switches to a vertical run. The run stops at gaps, protected blocks, or already insulated cable."
         },
         {
           "type": "recipe",

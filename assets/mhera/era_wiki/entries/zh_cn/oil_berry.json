@@ -24,7 +24,7 @@
         },
         {
           "type": "paragraph",
-          "text": "每 4 份油浆果可以在打粉机中制成 1 份生物糠，随后用灌装机加水制成生物质。"
+          "text": "每 4 份油浆果可在§<link;mhera:macerator#overview;打粉机>中制成 1 份生物糠，随后在§<link;mhera:canner#overview;流体/固体装罐机>中加水富集制成生物质。"
         },
         {
           "type": "table",

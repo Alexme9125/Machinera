@@ -3,7 +3,7 @@
   "category": "crop_guide",
   "order": 60,
   "title": "田间养护与除草",
-  "summary": "检查光照、耕地、架内水肥和除草防护。作物移栽后，生产条件可能和育种条件不同。",
+  "summary": "查看光照与耕地要求，以及架内水肥和除草防护规则。作物移栽后，生产条件可能和育种条件不同。",
   "icon": "mhera:hydration_cell",
   "tags": [
     "浇水",
@@ -30,7 +30,7 @@
         },
         {
           "type": "paragraph",
-          "text": "移栽前先看品种页的生产要求。金属作物在最后一阶检查底块，有些资源作物每一阶都要合适的底块。改变育种底块不会把已经长出的植株变成别的品种。"
+          "text": "移栽前先看品种页的生产要求。金属作物在最后一阶检查底块，有些资源作物每一阶都要合适的底块。植株长出后，更换底块不会改变它的品种。"
         }
       ]
     },
@@ -59,7 +59,7 @@
             ],
             [
               "长效除草花粉",
-              "增加 200 点除草防护"
+              "清除杂草，并将除草防护补满至 200"
             ]
           ]
         },
@@ -69,7 +69,7 @@
         },
         {
           "type": "paragraph",
-          "text": "补给品可查§<link;mhera:hydration_cell#overview;水化单元>、§<link;mhera:fertilizer#overview;肥料>、§<link;mhera:fertilizer_slurry#overview;肥浆>、§<link;mhera:potent_pollen#overview;长效除草花粉>。"
+          "text": "补给品可查§<link;mhera:hydration_cell#overview;水化单元>  ·  §<link;mhera:fertilizer#overview;肥料>  ·  §<link;mhera:fertilizer_slurry#overview;肥浆>  ·  §<link;mhera:potent_pollen#overview;长效除草花粉>。"
         },
         {
           "type": "paragraph",

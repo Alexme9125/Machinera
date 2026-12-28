@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 144,
   "title": "Ore Washer Filter",
-  "summary": "Place in an Ore Washing Plant upgrade slot. Each completed batch uses one filter and half the normal water, rounded up. Blocked output consumes no filter.",
+  "summary": "Consumable Ore Washing Plant upgrade that halves water use per batch.",
   "icon": "mhera:wash_filter",
   "tags": [
     "Ore Washer Filter",
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Place in an Ore Washing Plant upgrade slot. Each completed batch uses one filter and half the normal water, rounded up. Blocked output consumes no filter."
+          "text": "Place in an §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> upgrade slot. Each completed wash consumes one filter and cuts water use in half, rounded up. Blocked output does not consume a filter."
         },
         {
           "type": "recipe",

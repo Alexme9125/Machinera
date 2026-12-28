@@ -42,11 +42,11 @@
         },
         {
           "type": "paragraph",
-          "text": "把深色橡木原木放在中间那块耕地的正下方，距离交叉架两格。"
+          "text": "把深色橡木原木放在中间耕地正下方，距离交叉架两格。"
         },
         {
           "type": "paragraph",
-          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_bobs_yer_uncle_ranks_berries#cross;鲍勃叔叔浆果>、§<link;mhera:crop_oil_berries#cross;油浆果>。"
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_bobs_yer_uncle_ranks_berries#cross;鲍勃叔叔浆果>或§<link;mhera:crop_oil_berries#cross;油浆果>。"
         }
       ]
     },
@@ -68,12 +68,12 @@
           "rows": [
             [
               "浓汁",
-              "墨囊 × 3–18",
+              "墨囊 × 3-18",
               "0"
             ],
             [
               "荆棘",
-              "墨囊 × 1–16",
+              "墨囊 × 1-16",
               "0"
             ]
           ]

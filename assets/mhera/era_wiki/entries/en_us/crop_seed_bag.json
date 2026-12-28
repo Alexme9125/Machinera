@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "To keep a promising new seedling, sneak and right-click it with shears. Use the resulting bag on another empty stick to replant."
+          "text": "To keep a promising new seedling, sneak and right-click it with shears. Use the resulting Seed Bag on another empty Crop Stick to replant."
         },
         {
           "type": "table",
@@ -51,7 +51,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Shearing gives up the current harvest. The bag keeps the scan level and progress of each trait. Replanting starts growth over. Mark the new plant’s role again."
+          "text": "Shearing gives up the current harvest. The bag keeps the scan level and progress of each trait. Replanting starts growth over. Mark the new plant's role again."
         }
       ]
     },

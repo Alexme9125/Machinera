@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 145,
   "title": "长效除草花粉",
-  "summary": "从长效花粉品系的奇妙花采得。",
+  "summary": "奇妙花长效花粉型的收获物，对作物架使用可清草并将防护补满至 200。",
   "icon": "mhera:potent_pollen",
   "tags": [
     "长效除草花粉",
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "从长效花粉品系的奇妙花采得。对作物架使用一份可补充 200 点除草防护。"
+          "text": "采收长效花粉型§<link;mhera:crop_venomilia#production;奇妙花>可得。对§<link;mhera:crop_stick#overview;作物架>使用一份，可立即清除杂草并将除草防护补满至 200。"
         },
         {
           "type": "paragraph",

@@ -42,11 +42,11 @@
         },
         {
           "type": "paragraph",
-          "text": "把蜘蛛网放在中间那块耕地的正下方，距离交叉架两格。"
+          "text": "把蜘蛛网放在中间耕地正下方，距离交叉架两格。"
         },
         {
           "type": "paragraph",
-          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_corium#cross;皮革藤>、§<link;mhera:crop_eating_plant#cross;食人花>。"
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_corium#cross;皮革藤>或§<link;mhera:crop_eating_plant#cross;食人花>。"
         }
       ]
     },
@@ -68,12 +68,12 @@
           "rows": [
             [
               "多眼",
-              "蜘蛛眼 × 3–18",
+              "蜘蛛眼 × 3-18",
               "0"
             ],
             [
               "吐丝",
-              "蜘蛛眼 × 1–16",
+              "蜘蛛眼 × 1-16",
               "0"
             ]
           ]
