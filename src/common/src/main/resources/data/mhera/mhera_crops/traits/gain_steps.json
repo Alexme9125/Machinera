@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "type": "mhera:int",
+  "default": 0,
+  "range": [
+    0,
+    3
+  ],
+  "inherit": "mhera:default",
+  "visible_at": 4,
+  "name_key": "trait.mhera.gain_steps"
+}

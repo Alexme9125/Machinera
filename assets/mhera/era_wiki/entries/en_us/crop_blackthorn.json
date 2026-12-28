@@ -1,0 +1,101 @@
+{
+  "id": "crop_blackthorn",
+  "category": "crop_fibers",
+  "order": 70,
+  "title": "Blackthorn",
+  "summary": "Harvest Ink Sac. Compare Dark juice and Thorny and check growing conditions.",
+  "icon": "minecraft:ink_sac",
+  "tags": [
+    "Blackthorn",
+    "Blackthorn Crop",
+    "Dark juice",
+    "Thorny",
+    "Ink Sac",
+    "crossbreeding",
+    "blackthorn"
+  ],
+  "item_bindings": [
+    "mhera:blackthorn_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Blackthorn has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_founders#crops;Melon> and §<link;mhera:crop_founders#plants;Cocoa> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Dark Oak Log directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_bobs_yer_uncle_ranks_berries#cross;Bobs-Yer-Uncle-Ranks Berries>, §<link;mhera:crop_oil_berries#cross;Oil Berries>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Dark juice",
+              "Ink Sac × 3–18",
+              "0"
+            ],
+            [
+              "Thorny",
+              "Ink Sac × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Ripe Thorny plants slow creatures that brush against them, especially sideways. Leave one in a passage. Picking suspends the effect until it ripens again."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#fibers;Fibers, resin and fruit>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

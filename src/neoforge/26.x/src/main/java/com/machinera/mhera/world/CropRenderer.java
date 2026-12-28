@@ -41,6 +41,7 @@ public final class CropRenderer implements BlockEntityRenderer<CropPlot, CropRen
     public void extractRenderState(
             CropPlot plot, State state, float tick, Vec3 camera, CrumblingOverlay crumbling) {
         BlockEntityRenderer.super.extractRenderState(plot, state, tick, camera, crumbling);
+        state.lean = CropMesh.lean(plot);
         state.frame = plot.usesCarrier() ? mesh.frame(plot) : null;
         state.plant = plot.usesCarrier() ? mesh.plant(plot) : null;
     }
@@ -48,12 +49,14 @@ public final class CropRenderer implements BlockEntityRenderer<CropPlot, CropRen
     @Override
     public void submit(
             State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-        if (state.frame != null) draw(true, state.frame, pose, collector, state.lightCoords);
-        if (state.plant != null) draw(false, state.plant, pose, collector, state.lightCoords);
+        if (state.frame != null) draw(true, 0, state.frame, pose, collector, state.lightCoords);
+        if (state.plant != null)
+            draw(false, state.lean, state.plant, pose, collector, state.lightCoords);
     }
 
     private static void draw(
             boolean frame,
+            int lean,
             RenderType layer,
             PoseStack pose,
             SubmitNodeCollector collector,
@@ -64,6 +67,7 @@ public final class CropRenderer implements BlockEntityRenderer<CropPlot, CropRen
                 (entry, vertices) ->
                         CropMesh.draw(
                                 frame,
+                                lean,
                                 (x, y, z, u, v, nx, nz) ->
                                         vertices.addVertex(entry.pose(), x, y, z)
                                                 .setColor(255, 255, 255, 255)
@@ -74,6 +78,7 @@ public final class CropRenderer implements BlockEntityRenderer<CropPlot, CropRen
     }
 
     static final class State extends BlockEntityRenderState {
+        int lean;
         RenderType frame;
         RenderType plant;
     }

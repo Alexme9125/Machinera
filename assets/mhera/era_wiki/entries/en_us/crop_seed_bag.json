@@ -1,0 +1,81 @@
+{
+  "id": "crop_seed_bag",
+  "category": "crop_guide",
+  "order": 40,
+  "title": "Seed Bag",
+  "summary": "Use shears to save the species, traits and selection progress of a plant. Even seedlings can be moved.",
+  "icon": "mhera:crop_seed_bag",
+  "tags": [
+    "seed bag",
+    "shears",
+    "transplant",
+    "seed saving",
+    "scan"
+  ],
+  "item_bindings": [
+    "mhera:crop_seed_bag"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Save, move or harvest",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To keep a promising new seedling, sneak and right-click it with shears. Use the resulting bag on another empty stick to replant."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Right-click with",
+            "Result",
+            "Original plot"
+          ],
+          "rows": [
+            [
+              "Empty hand, ripe",
+              "Produce",
+              "Regrows by form"
+            ],
+            [
+              "Shears, ripe",
+              "One bag",
+              "Plant returns to stage 0"
+            ],
+            [
+              "Shears while sneaking, any stage",
+              "One bag",
+              "Empty stick, crossing retained"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Shearing gives up the current harvest. The bag keeps the scan level and progress of each trait. Replanting starts growth over. Mark the new plant’s role again."
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "title": "Identification and storage",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hold a charged Cropnalyzer and put one bag in your other hand. Use it in the air to scan one level. With your other hand empty, use it normally for the analyzer menu or sneak to open the breeding journal."
+        },
+        {
+          "type": "paragraph",
+          "text": "Four scans cost 2,160 FE in total. Receiving an identified bag does not add the cross to your journal. Discover it yourself by breeding it."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep bags with different traits or scan levels separate. If a species definition is missing, keep the bag or plant until the mod or data pack is restored."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:cropnalyzer#overview;Cropnalyzer>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_automation#overview;Sorting and propagation>"
+        }
+      ]
+    }
+  ]
+}

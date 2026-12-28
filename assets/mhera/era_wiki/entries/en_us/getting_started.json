@@ -64,6 +64,10 @@
         {
           "type": "paragraph",
           "text": "One §<link;mhera:generator#overview;Generator> produces 40 FE/t, enough to run a macerator, extractor, compressor, and electric furnace at the same time (36 FE/t combined). Check live flow on any line with an §<link;mhera:meter#overview;Energy Meter>."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
         }
       ]
     },

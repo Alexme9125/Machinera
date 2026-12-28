@@ -1,0 +1,10 @@
+{
+  "id": "crop_guide",
+  "parent": "crop_farming",
+  "order": 10,
+  "icon": "mhera:cropnalyzer",
+  "title": {
+    "zh_cn": "育种与农田管理",
+    "en_us": "Breeding and field care"
+  }
+}

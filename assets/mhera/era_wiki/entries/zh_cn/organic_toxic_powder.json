@@ -69,6 +69,10 @@
           "fluid_output": "",
           "progress_style": "macerate",
           "energy_unit": "FE"
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_venomilia#production;奇妙花>  ·  §<link;mhera:crop_eating_plant#production;食人花>。"
         }
       ]
     }

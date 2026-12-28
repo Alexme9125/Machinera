@@ -6,10 +6,15 @@
   "traits": [
     "mhera:growth",
     "mhera:gain",
-    "mhera:resistance"
+    "mhera:resistance",
+    "mhera:form",
+    "mhera:growth_steps",
+    "mhera:gain_steps",
+    "mhera:resistance_steps",
+    "mhera:form_steps"
   ],
   "weed": false,
-  "tier_pool": true,
+  "tier_pool": false,
   "growth": {
     "min_light": 9
   },
@@ -21,10 +26,18 @@
       }
     ],
     "regrow_stage": 0,
-    "scale_gain": true
+    "scale_gain": true,
+    "seed_form": 2
   },
   "name_key": "block.mhera.flax_crop",
   "appearance": {
     "reuse": "mhera:flax"
+  },
+  "cross": {
+    "parents": [
+      "mhera:wheat",
+      "mhera:reed"
+    ],
+    "condition": "minecraft:clay"
   }
 }

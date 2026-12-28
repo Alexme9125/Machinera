@@ -72,6 +72,8 @@ class MachineSprites {
                             WATER;
                     case "crop_harvester",
                             "cropmatron",
+                            "seed_sorter",
+                            "seed_producer",
                             "terraformer",
                             "fermenter",
                             "nuclear_reactor",
@@ -890,6 +892,81 @@ class MachineSprites {
         hazard(1);
     }
 
+    // The sorter scans a moving row of yellow seeds. The propagator keeps a sprout behind glass.
+    void seedMachine() {
+        boolean sorter = is("seed_sorter");
+        recess(2, 2, 12, 12);
+        if (face == UP) {
+            if (sorter) {
+                for (int x = 4; x <= 10; x += 3) {
+                    box(x, 3, 2, 10, STEEL);
+                    box(x, 4, 1, 8, SILVER);
+                    box(x, 4 + ((t + x) & 7), 2, 1, BRASS.main);
+                }
+                box(3, 3, 10, 1, LEAF.mid);
+                box(3, 12, 10, 1, BRASS.mid);
+            } else {
+                box(3, 3, 10, 10, JADE.dark);
+                for (int x : new int[] {4, 9}) {
+                    for (int y : new int[] {4, 9}) {
+                        box(x, y, 3, 3, BRASS.dark);
+                        stamp(x, y, ".43", "32.", "2..");
+                        if (on) p(x + 2, y + 2 - (t + x + y) % 3, ICE.main);
+                    }
+                }
+                box(3, 7, 10, 1, SILVER);
+                box(7, 3, 1, 10, GREY);
+                if (on) {
+                    p(4 + t, 7, ICE.light);
+                    p(7, 11 - t, ICE.main);
+                }
+            }
+        } else if (face != FRONT) {
+            for (int i = 0; i < 3; i++) {
+                int y = 4 + i * 3;
+                box(4, y, 8, 1, STEEL);
+                box(4, y + 1, 8, 1, BLACK);
+                p(4, y, i == 1 ? WATER.main : i == 2 ? BRASS.main : LEAF.main);
+                box(6, y, 4, 1, SILVER);
+            }
+            if (!sorter) {
+                box(5, 3, 2, 10, WATER.mid);
+                box(9, 3, 2, 10, BRASS.mid);
+                box(5, 4, 1, 8, WATER.main);
+                box(9, 4, 1, 8, BRASS.main);
+            }
+        } else if (sorter) {
+            box(3, 3, 10, 1, STEEL);
+            box(6, 3, 4, 2, on ? ICE.light : ICE.mid);
+            for (int i = 0; i < 3; i++) {
+                int x = 3 + (i * 3 + t) % 9;
+                box(x, 6, 2, 2, BRASS.mid);
+                p(x + 1, 6, BRASS.light);
+                p(x, 7, BRASS.main);
+            }
+            if (on) box(5 + stroke, 5, 1, 3, ICE.main);
+            belt(3, 8, 10);
+            for (int i = 0; i < 3; i++) {
+                int x = 4 + i * 3;
+                box(x, 11, 2, 2, BLACK);
+                box(x, 11, 2, 1, i == 0 ? LEAF.main : i == 1 ? ICE.main : BRASS.main);
+            }
+        } else {
+            box(3, 3, 10, 8, JADE.dark);
+            box(4, 3, 8, 1, on ? ICE.light : SILVER);
+            box(3, 11, 10, 2, BRASS.dark);
+            box(4, 11, 8, 1, BRASS.mid);
+            stamp(4, 5, "......43", "43..3432", "243.332.", ".2322...", "...23...", "...23...");
+            p(3, 4, ICE.light);
+            p(4, 5, ICE.main);
+            if (on) {
+                p(4, 5 + t % 6, ICE.light);
+                p(12, 5 + (t + 3) % 6, WATER.main);
+                box(6, 12, 1 + stroke, 1, LEAF.light);
+            }
+        }
+    }
+
     void field() {
         boolean farm = is("crop_harvester"), water = is("cropmatron");
         recess(2, 2, 12, 12);
@@ -1604,7 +1681,8 @@ class MachineSprites {
             return;
         }
         shell();
-        if (id.endsWith("_transformer")) transformer();
+        if (is("seed_sorter", "seed_producer") && face != DOWN) seedMachine();
+        else if (id.endsWith("_transformer")) transformer();
         else if (is("batbox", "batbox_chargepad")) storage(BRASS);
         else if (is("cesu", "cesu_chargepad")) storage(COIL);
         else if (is("mfe", "mfe_chargepad")) storage(new Ramp(STEEL, GREY, SILVER, WHITE));

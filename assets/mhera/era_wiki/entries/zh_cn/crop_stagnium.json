@@ -1,0 +1,102 @@
+{
+  "id": "crop_stagnium",
+  "category": "crop_minerals",
+  "order": 20,
+  "title": "锡叶子",
+  "summary": "收获小撮锡粉。比较丰产与多叶再生的用途，查阅移栽要求。",
+  "icon": "mhera:small_tin_dust",
+  "tags": [
+    "锡叶子",
+    "锡叶子作物",
+    "丰产",
+    "多叶再生",
+    "小撮锡粉",
+    "杂交",
+    "stagnium"
+  ],
+  "item_bindings": [
+    "mhera:stagnium_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "锡叶子有两种专属性状。想选定一种，可先保留两株锡叶子做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_red_wheat#overview;红麦>，中间留空交叉架，右边种§<link;mhera:crop_founders#plants;蒲公英>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把锡块放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_aurelia#cross;金叶草>、§<link;mhera:crop_cyprium#cross;铜叶子>、§<link;mhera:crop_ferru#cross;铁叶草>、§<link;mhera:crop_plumbiscus#cross;铅叶子>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 3 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。长到最后一阶前，要在耕地下放锡块。带 c:storage_blocks/tin 标签的方块也能支撑生长。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "丰产",
+              "小撮锡粉 × 2–4",
+              "0"
+            ],
+            [
+              "多叶再生",
+              "小撮锡粉 × 1–3",
+              "2"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "两型的收成分三档。产量为 0 至 11、12 至 23、24 至 31 时，依次取低、中、高档。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:tin_ore#overview;小撮锡粉>",
+            "§<link;mhera:crop_reference#minerals;金属与钻石>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

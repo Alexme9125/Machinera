@@ -1,0 +1,31 @@
+{
+  "id": "potent_pollen",
+  "category": "crops_construction",
+  "order": 145,
+  "title": "Long-lasting Weedkiller Pollen",
+  "summary": "Harvest from persistent-pollen Venomilia. One dose supplies 200 points of weed protection on a crop stick.",
+  "icon": "mhera:potent_pollen",
+  "tags": [
+    "Long-lasting Weedkiller Pollen",
+    "Breeding"
+  ],
+  "item_bindings": [
+    "mhera:potent_pollen"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Source and use",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Harvest from persistent-pollen Venomilia. One dose supplies 200 points of weed protection on a crop stick."
+        },
+        {
+          "type": "paragraph",
+          "text": "See also §<link;mhera:crop_venomilia#production;Venomilia>."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "resin_fiber",
+  "category": "crops_construction",
+  "order": 141,
+  "title": "带胶纤维",
+  "summary": "来自胶丝草。",
+  "icon": "mhera:resin_fiber",
+  "tags": [
+    "带胶纤维",
+    "育种"
+  ],
+  "item_bindings": [
+    "mhera:resin_fiber"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "来源与使用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "来自胶丝草。两份带胶纤维和一根线可卷成八段绝缘带。"
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_resin_grass#production;胶丝草>。"
+        }
+      ]
+    }
+  ]
+}

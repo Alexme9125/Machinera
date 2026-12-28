@@ -1,0 +1,10 @@
+{
+  "id": "crop_farming",
+  "parent": "",
+  "order": 85,
+  "icon": "mhera:crop_stick",
+  "title": {
+    "zh_cn": "作物育种",
+    "en_us": "Crop breeding"
+  }
+}

@@ -41,6 +41,15 @@ final class CropMesh<L> {
                 packet.frames().containsKey(plot.clientFrameId()) ? packet.species().get(id) : null;
         String sprite =
                 crop == null || !crop.available() ? MISSING : crop.texture(plot.clientStage());
+        if (plot.getBlockState().getValue(CropBlock.ACTIVE)
+                && (id.equals("mhera:drought_flower") || id.equals("mhera:field_bell")))
+            sprite = "mhera:blocks/crop/" + id.substring(6) + "_alert";
+        if (plot.getBlockState().getValue(CropBlock.ACTIVE)
+                && (id.equals("mhera:cyazint")
+                        || id.equals("mhera:sticky_reed")
+                        || id.equals("mhera:diareed")
+                        || id.equals("mhera:creeper_weed")))
+            sprite = "mhera:blocks/crop/" + id.substring(6) + "_special";
         return layers.computeIfAbsent(sprite, key -> resolve(key, MISSING));
     }
 
@@ -65,7 +74,20 @@ final class CropMesh<L> {
         void emit(float x, float y, float z, float u, float v, float nx, float nz);
     }
 
-    static void draw(boolean frame, Vertex sink) {
+    static int lean(CropPlot plot) {
+        return plot.clientSpeciesId().equals("mhera:field_bell")
+                ? plot.getBlockState().getValue(CropBlock.AGE)
+                : 0;
+    }
+
+    static void draw(boolean frame, int lean, Vertex sink) {
+        if (!frame && lean != 0) {
+            Vertex original = sink;
+            int dx = lean == 2 ? 1 : lean == 4 ? -1 : 0, dz = lean == 3 ? 1 : lean == 1 ? -1 : 0;
+            sink =
+                    (x, y, z, u, v, nx, nz) ->
+                            original.emit(x + dx * y * 0.25f, y, z + dz * y * 0.25f, u, v, nx, nz);
+        }
         // Offset the two layers slightly to avoid z-fighting when a leaf crosses a stick.
         float shift = frame ? 0 : 0.002F;
         float low = 0.05F, high = 0.95F;

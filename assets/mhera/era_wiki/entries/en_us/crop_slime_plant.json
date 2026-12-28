@@ -1,0 +1,104 @@
+{
+  "id": "crop_slime_plant",
+  "category": "crop_produce",
+  "order": 60,
+  "title": "Slime Plant",
+  "summary": "Harvest Slimeball. Compare Gel-rich and Cushion and check growing conditions.",
+  "icon": "minecraft:slime_ball",
+  "tags": [
+    "Slime Plant",
+    "Gel-rich",
+    "Cushion",
+    "Slimeball",
+    "crossbreeding",
+    "slime_plant"
+  ],
+  "item_bindings": [
+    "mhera:slime_plant_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Slime Plant has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_founders#plants;Reed> and §<link;mhera:crop_founders#fungi;Brown Mushroom> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Moss Block directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep both parents at light level 9–12 so the mushroom and its partner can both grow."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_creeper_weed#cross;Creeper Weed>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Gel-rich",
+              "Slimeball × 3–18",
+              "0"
+            ],
+            [
+              "Cushion",
+              "Slimeball × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A ripe Cushion resets fall distance on contact and slows a fast descent to 0.12 blocks per tick. After picking, wait for it to ripen before relying on the effect again."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#produce;Animal products and defenses>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

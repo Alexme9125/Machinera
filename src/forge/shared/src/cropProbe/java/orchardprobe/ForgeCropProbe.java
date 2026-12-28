@@ -31,7 +31,8 @@ public final class ForgeCropProbe {
 
     /** Only participate in explicitly requested test launches. */
     public ForgeCropProbe() {
-        if (Set.of("pack", "write", "missing-provider").contains(phase)) {
+        if (phase.startsWith("breeding")
+                || Set.of("pack", "write", "missing-provider").contains(phase)) {
             MinecraftForge.EVENT_BUS.addListener(this::tick);
         }
     }
@@ -40,6 +41,17 @@ public final class ForgeCropProbe {
         if (started || event.phase != TickEvent.Phase.END) return;
         started = true;
         var server = event.getServer();
+        String trial = System.getProperty("mhera.crop.phase", "");
+        if (trial.startsWith("breeding")) {
+            try {
+                BreedingProbe.run(server.overworld(), trial);
+            } catch (java.io.IOException ex) {
+                throw new IllegalStateException(ex);
+            } finally {
+                server.halt(false);
+            }
+            return;
+        }
         boolean competing = phase.equals("write");
         var report = new Properties();
         report.setProperty("phase", phase);

@@ -1,0 +1,105 @@
+{
+  "id": "crop_creeper_weed",
+  "category": "crop_produce",
+  "order": 70,
+  "title": "苦力怕草",
+  "summary": "收获火药。比较多粉与警戒的用途，查阅移栽要求。",
+  "icon": "minecraft:gunpowder",
+  "tags": [
+    "苦力怕草",
+    "苦力怕草作物",
+    "多粉",
+    "警戒",
+    "火药",
+    "杂交",
+    "creeper_weed"
+  ],
+  "item_bindings": [
+    "mhera:creeper_weed_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "苦力怕草有两种专属性状。想选定一种，可先保留两株苦力怕草做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_founders#plants;甘蔗>，中间留空交叉架，右边种§<link;mhera:crop_founders#fungi;棕蘑菇>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把沙子放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把亲本处的亮度控制在 9 至 12，两株都能生长。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_slime_plant#cross;黏液草>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 3 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "多粉",
+              "火药 × 3–18",
+              "0"
+            ],
+            [
+              "警戒",
+              "火药 × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "成熟的警戒型每 10 刻探测一次苦力怕。探测范围从植株向水平各边延伸 6 格、上下各 3 格。发现活着的苦力怕就发出强度 15 的红石信号。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#produce;动物产物与防护>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

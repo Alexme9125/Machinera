@@ -44,6 +44,10 @@
           "fluid_output": "",
           "progress_style": "extract",
           "energy_unit": "FE"
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_bobs_yer_uncle_ranks_berries#production;鲍勃叔叔浆果>。"
         }
       ]
     }

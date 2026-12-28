@@ -1,0 +1,98 @@
+{
+  "id": "crop_field_bell",
+  "category": "crop_garden",
+  "order": 60,
+  "title": "守田铃",
+  "summary": "收获黄绿色染料。比较近距再生与远距巡查的用途，查阅移栽要求。",
+  "icon": "minecraft:lime_dye",
+  "tags": [
+    "守田铃",
+    "近距再生",
+    "远距巡查",
+    "黄绿色染料",
+    "杂交",
+    "field_bell"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "守田铃有两种专属性状。想选定一种，可先保留两株守田铃做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_red_wheat#overview;红麦>，中间留空交叉架，右边种§<link;mhera:crop_cyazint#overview;缤纷花>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把苔藓块放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_drought_flower#cross;报旱花>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 3 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "近距再生",
+              "黄绿色染料 × 1–16",
+              "2"
+            ],
+            [
+              "远距巡查",
+              "黄绿色染料 × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "成熟后每 40 刻检查同层的作物架。近距型向各边看 2 格，远距型看 4 格。有杂草时，铃朝最近的一株倾斜，并发出强度 15 的红石信号。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#garden;花卉与田间感应>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

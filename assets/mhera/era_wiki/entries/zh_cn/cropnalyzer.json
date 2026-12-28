@@ -1,7 +1,7 @@
 {
   "id": "cropnalyzer",
-  "category": "crops_construction",
-  "order": 20,
+  "category": "crop_guide",
+  "order": 30,
   "title": "作物分析器",
   "summary": "读取田间作物与种子袋的品种和性状，最大储电量 400,000 FE。",
   "icon": "mhera:cropnalyzer",
@@ -20,7 +20,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:cropnalyzer>最大储电量 400,000 FE，充电速率 512 FE/t。手持它右击田间植株即可查看性状；内置作物有生长、产量和抗性三项属性，种子袋默认扫描 4 次即可显示全部信息。扩展品种可定义不同的性状与扫描次数，信息超过三行时可滚动鼠标滚轮查看。"
+          "text": "手持§<item;mhera:cropnalyzer>右击植株，查看品种、阶段和各项性状的稳定进度。普通种子袋需要扫描四次。信息超过三行时，滚动鼠标滚轮查看。鉴定、留种和移栽不增加选育代数。"
+        },
+        {
+          "type": "paragraph",
+          "text": "潜行右击植株切换用途。标牌上的一条竖线表示主亲本，两条表示副亲本，幼苗表示制种株。收割机会跳过亲本。未稳定的植株不能批量制种。"
+        },
+        {
+          "type": "paragraph",
+          "text": "右击空交叉架检查亲本和环境，潜行查看下一条线索。成功后，育种记录会保存这对亲本和分支条件。副手不拿种子袋，潜行对空右击即可查阅自己的记录。"
         },
         {
           "type": "table",
@@ -51,6 +59,24 @@
           "type": "recipe",
           "item": "mhera:cropnalyzer",
           "title": "作物分析器合成配方"
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "title": "田间操作与个人记录",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "普通右击植株可读取性状，不会提高日后种子袋的鉴定等级。潜行右击同一株依次切换生产田、主亲本、副亲本、制种田。未稳定时会跳过制种田，回到生产田。"
+        },
+        {
+          "type": "paragraph",
+          "text": "对空交叉架潜行右击，会提示一个尚未发现的条件。成功育出新品种后再检查，能看到记下来的条件和对应品种。想查完整育种记录，先把另一只手的种子袋收起来。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_breeding#overview;作物育种入门>  ·  §<link;mhera:crop_stick#overview;作物架>  ·  §<link;mhera:crop_seed_bag#overview;种子袋>  ·  §<link;mhera:crop_selection#overview;同种选育>"
         }
       ]
     }

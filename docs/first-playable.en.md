@@ -19,7 +19,7 @@ Several optional mods fit well alongside Machinera. **Wikiera** opens Machinera'
 
 You can check individual crafting grids in the in-game recipe book, with JEI / EMI, or by installing **Wikiera** for illustrated entries and machine recipes.
 
-The vanilla Advancements screen has a dedicated Machinera tab. Resin, raw tin or a Treetap opens the root. There are 28 entries. Placing equipment, landing a powered tool hit and wearing complete armor sets count as actions. Each completed entry awards its XP once.
+The vanilla Advancements screen has a dedicated Machinera tab. Resin, raw tin or a Treetap opens the root. There are 38 entries. Add a second Crop Stick to an empty one to start the breeding branch. Placing equipment, landing a powered tool hit and wearing complete armor sets count as actions. Each completed entry awards its XP once.
 
 All machine timers run in server game ticks. On an unlagged server, 20 ticks equal 1 second; server lag stretches real wait times.
 

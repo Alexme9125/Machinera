@@ -51,6 +51,10 @@
           "type": "recipe",
           "item": "mhera:treetap",
           "title": "Treetap recipe"
+        },
+        {
+          "type": "paragraph",
+          "text": "See also §<link;mhera:crop_sticky_reed#production;Stickreed>."
         }
       ]
     },

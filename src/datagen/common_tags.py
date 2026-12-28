@@ -261,7 +261,7 @@ _RELOCATION_NOT_SUPPORTED_BLOCKS = (
     "liquid_heat_exchanger", "weighted_fluid_distributor", "tank", "coke_kiln",
     "uu_assembly_bench", "coke_kiln_grate", "coke_kiln_hatch",
     # World machines
-    "crop_harvester", "cropmatron", "miner", "advanced_miner", "terraformer",
+    "crop_harvester", "cropmatron", "seed_sorter", "seed_producer", "miner", "advanced_miner", "terraformer",
     "batch_crafter", "item_buffer", "sorting_machine", "weighted_item_distributor", "chunk_loader",
 )
 

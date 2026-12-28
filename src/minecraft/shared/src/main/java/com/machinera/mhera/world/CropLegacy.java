@@ -59,5 +59,27 @@ final class CropLegacy {
                     "mhera:wheat",
                     "mhera:withereed");
 
+    // Frozen 4.1.0 ages. Reloadable data must not create additional migration entitlements.
+    static boolean wasMature(String id, int age) {
+        if (!IDS.contains(id) || id.equals("mhera:weed")) return false;
+        int max =
+                switch (id) {
+                    case "mhera:wheat" -> 7;
+                    case "mhera:red_wheat" -> 6;
+                    case "mhera:eating_plant", "mhera:venomilia" -> 5;
+                    case "mhera:brown_mushroom",
+                            "mhera:egg_plant",
+                            "mhera:milk_wart",
+                            "mhera:nether_wart",
+                            "mhera:oil_berries",
+                            "mhera:red_mushroom",
+                            "mhera:reed",
+                            "mhera:terra_wart" ->
+                            2;
+                    default -> id.endsWith("_sapling") ? 4 : 3;
+                };
+        return age == max;
+    }
+
     private CropLegacy() {}
 }

@@ -42,6 +42,10 @@
               "65%（可投入原版堆肥桶）"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_terra_wart#production;大地疣>。"
         }
       ]
     }

@@ -1,0 +1,99 @@
+{
+  "id": "crop_resin_grass",
+  "category": "crop_fibers",
+  "order": 30,
+  "title": "Resin Grass",
+  "summary": "Harvest Resin Fiber. Compare Fibrous and Regrowth and check growing conditions.",
+  "icon": "mhera:resin_fiber",
+  "tags": [
+    "Resin Grass",
+    "Fibrous",
+    "Regrowth",
+    "Resin Fiber",
+    "crossbreeding",
+    "resin_grass"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Resin Grass has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_sticky_reed#overview;Stickreed> and §<link;mhera:crop_flax#overview;Flax> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Clay directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_filter_cotton#cross;Filter Cotton>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Fibrous",
+              "Resin Fiber × 3–18",
+              "0"
+            ],
+            [
+              "Regrowth",
+              "Resin Fiber × 1–16",
+              "2"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Two Resin Fibers and one string make eight pieces of §<link;mhera:insulation_tape#overview;Insulation Tape>. Choose Regrowth for frequent picking."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:resin_fiber#overview;Resin Fiber>",
+            "§<link;mhera:crop_reference#fibers;Fibers, resin and fruit>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

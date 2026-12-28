@@ -113,6 +113,10 @@
               "item": "mhera:tin_casing"
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_stagnium#production;锡叶子>。"
         }
       ]
     }

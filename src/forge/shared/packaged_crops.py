@@ -64,8 +64,14 @@ def check_report(root, phase, args, pids):
         raise SystemExit(f"Unexpected provider in {report}")
     expected = {
         "pack": {"rain-offspring": "garden:rain_grain"},
-        "write": {"stale-plan": "passed", "harvest-full-low-success": "passed", "matron-item-fluid": "passed"},
-        "read": {"legacy-config-reload": "passed", "matron-tank-reload": "passed"},
+        "write": {"stale-plan": "passed", "harvest-full-low-success": "passed", "matron-item-fluid": "passed",
+                  "seed-first-batch": "passed", "seed-sample-pipe-protected": "passed",
+                  "seed-water-pipe-transfer": "passed", "seed-stick-preserve-parents": "passed",
+                  "seed-harvest-direct-to-sorter": "passed", "seed-one-filter-consumed": "passed",
+                  "seed-tape-stops-at-gap": "passed"},
+        "read": {"legacy-config-reload": "passed", "matron-tank-reload": "passed",
+                 "seed-restart-mid-batch": "passed", "seed-restart-one-settlement": "passed",
+                 "seed-restart-filter": "passed", "seed-reload-marked-parent": "passed"},
         "missing-provider": {"missing-provider-retained-data": "passed"},
         "restored-provider": {"restored-provider-harvest": "passed"},
     }

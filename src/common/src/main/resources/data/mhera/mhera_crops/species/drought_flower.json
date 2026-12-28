@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "stages": 4,
+  "tier": 4,
+  "seeds": [],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance",
+    "mhera:form",
+    "mhera:growth_steps",
+    "mhera:gain_steps",
+    "mhera:resistance_steps",
+    "mhera:form_steps"
+  ],
+  "weed": false,
+  "tier_pool": false,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "minecraft:orange_dye",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 0,
+    "scale_gain": true
+  },
+  "name_key": "crop.mhera.drought_flower",
+  "appearance": {
+    "textures": [
+      "mhera:blocks/crop/drought_flower_0",
+      "mhera:blocks/crop/drought_flower_1",
+      "mhera:blocks/crop/drought_flower_2",
+      "mhera:blocks/crop/drought_flower_3"
+    ]
+  },
+  "cross": {
+    "parents": [
+      "mhera:red_wheat",
+      "mhera:cyazint"
+    ],
+    "condition": "minecraft:sponge"
+  }
+}

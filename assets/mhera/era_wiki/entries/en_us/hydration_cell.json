@@ -26,6 +26,10 @@
           "type": "recipe",
           "item": "mhera:hydration_cell",
           "title": "Hydration Cell recipe"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_care#overview;Field care>"
         }
       ]
     }

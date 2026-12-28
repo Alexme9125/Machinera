@@ -13,11 +13,11 @@ def load_contract(repo):
     contract = json.loads(path.read_text(encoding='utf-8'))
     nodes = contract['advancements']
     ids = {node['id'] for node in nodes}
-    if (contract.get('schemaVersion') != 1 or len(nodes) != 28 or len(ids) != len(nodes)
-            or sum(node['xp'] for node in nodes) != 1020
-            or Counter(node['frame'] for node in nodes) != {'task': 9, 'goal': 14, 'challenge': 5}
+    if (contract.get('schemaVersion') != 1 or len(nodes) != 38 or len(ids) != len(nodes)
+            or sum(node['xp'] for node in nodes) != 1570
+            or Counter(node['frame'] for node in nodes) != {'task': 12, 'goal': 17, 'challenge': 9}
             or Counter(node['trigger']['kind'] for node in nodes) != {
-                'inventory': 22, 'placed': 3, 'equipped': 2, 'action': 1}):
+                'inventory': 22, 'placed': 3, 'equipped': 2, 'action': 11}):
         raise ValueError('Gameplay advancement contract has an unexpected shape')
     for node in nodes:
         if not node['id'].startswith('mhera:industry/') or not node['icon'].startswith('mhera:'):
@@ -72,6 +72,11 @@ def generate(repo, target, write):
         elif kind == 'action' and trigger['event'] == 'powered_tool_hit':
             criteria = {'hit_' + item.split(':', 1)[1]: {'trigger': 'minecraft:impossible'}
                         for item in trigger['items']}
+        elif kind == 'action' and trigger['event'] == 'crop_breeding':
+            criteria = {name: {'trigger': 'minecraft:impossible'} for name in trigger['criteria']}
+            if (not criteria or len(criteria) != len(trigger['criteria']) or trigger['require'] != 'all'
+                    or not node['id'].startswith('mhera:industry/crops/')):
+                raise ValueError('Invalid crop advancement requirements: ' + node['id'])
         else:
             raise ValueError('Unsupported advancement trigger: ' + kind)
         display = {'icon': {('item' if forge else 'id'): node['icon']},
@@ -86,7 +91,11 @@ def generate(repo, target, write):
                 key = translation_key(node['id'], part)
                 if strings.get(key) != node[part][lang]:
                     raise ValueError('Advancement translation differs from contract: ' + lang + '/' + key)
-        value = {'display': display, 'criteria': criteria, 'requirements': [list(criteria)]}
+        # Separate groups expose partial counts for collections. Powered tools and
+        # placement alternatives retain the original single OR group.
+        requirements = ([[name] for name in criteria] if trigger.get('require') == 'all'
+                        else [list(criteria)])
+        value = {'display': display, 'criteria': criteria, 'requirements': requirements}
         if node['parent'] is not None:
             value['parent'] = node['parent']
         if node['xp']:

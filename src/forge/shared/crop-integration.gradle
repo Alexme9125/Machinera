@@ -5,7 +5,7 @@ def probe = rootProject.file('src/forge/shared/src/cropProbe')
 def staging = layout.buildDirectory.dir('crop-fixture')
 sourceSets {
     cropFixture {
-        java.setSrcDirs([new File(addon, 'java'), new File(addon, 'minecraft'), new File(host, 'java')])
+        java.setSrcDirs([new File(addon, 'java'), new File(addon, 'minecraft'), new File(addon,'machines'), new File(host, 'java')])
         resources.setSrcDirs([new File(addon, 'resources'), new File(host, 'resources')])
         // Keep data removable independently of the SPI provider.
         resources.exclude 'data/**'
@@ -71,5 +71,26 @@ tasks.register('runCropIntegration', Exec) {
                 '--jar', production.get().asFile, '--fixture', orchard.get().archiveFile.get().asFile,
                 '--probe', checks.get().archiveFile.get().asFile, '--example', example.get().archiveFile.get().asFile,
                 '--data', new File(addon, 'resources/data')
+    }
+}
+
+tasks.register('runBreedingSecond',Exec){
+    group='verification'
+    description='Upgrade a copy of an old farm, restart twice and exercise all breeding routes.'
+    dependsOn 'reobfJar',checks
+    def java=javaToolchains.launcherFor { languageVersion=JavaLanguageVersion.of(17) }
+    def output=layout.buildDirectory.dir('run/breeding')
+    def production=tasks.named('reobfJar',Jar).flatMap{it.archiveFile}
+    doFirst {
+        def server=rootProject.file(providers.gradleProperty('mhera.compat.forgeServer').get())
+        def kitchen=providers.gradleProperty('mhera.breeding.kitchen').orNull
+        commandLine providers.gradleProperty('mhera.python').getOrElse('python3'),
+                rootProject.file('src/forge/shared/breeding_upgrade.py'),
+                '--server',server,'--forge',minecraftVersion+"-"+forgeVersion,
+                '--eula',providers.gradleProperty('mhera.crop.eula').orElse(new File(server,'eula.txt').absolutePath).get(),
+                '--old',rootProject.file(providers.gradleProperty('mhera.breeding.old').get()),
+                '--java',java.get().executablePath.asFile,'--output',output.get().asFile,
+                '--jar',production.get().asFile,'--probe',checks.get().archiveFile.get().asFile
+        if(kitchen!=null)args '--kitchen',rootProject.file(kitchen)
     }
 }

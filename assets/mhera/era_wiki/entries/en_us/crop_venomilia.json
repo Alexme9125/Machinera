@@ -1,0 +1,109 @@
+{
+  "id": "crop_venomilia",
+  "category": "crop_garden",
+  "order": 20,
+  "title": "Venomilia",
+  "summary": "Harvest Organic Toxic Powder or Long-lasting Weedkiller Pollen. Compare Toxic powder and Persistent pollen and check growing conditions.",
+  "icon": "mhera:organic_toxic_powder",
+  "tags": [
+    "Venomilia",
+    "Venomilia Crop",
+    "Toxic powder",
+    "Persistent pollen",
+    "Organic Toxic Powder",
+    "Long-lasting Weedkiller Pollen",
+    "crossbreeding",
+    "venomilia"
+  ],
+  "item_bindings": [
+    "mhera:venomilia_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Venomilia has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_founders#plants;Dandelion> and §<link;mhera:crop_founders#plants;Poppy> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Put leaves immediately above the crossing or leave one air block between the leaves and the stick."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_cyazint#cross;Cyazint>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 5",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Toxic powder",
+              "Organic Toxic Powder × 1–16",
+              "1"
+            ],
+            [
+              "Persistent pollen",
+              "Long-lasting Weedkiller Pollen × 1–3",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the Toxic powder harvest to make Organic Herbicide. Apply pollen from the other form directly to a Crop Stick for 200 points of weed protection."
+        },
+        {
+          "type": "paragraph",
+          "text": "Persistent pollen uses three yield bands. Gain 0–11, 12–23 and 24–31 give the low, middle and high counts, respectively."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Use this parent to breed §<link;mhera:crop_corium#cross;Corium>, §<link;mhera:crop_eating_plant#cross;Eating Plant>, §<link;mhera:crop_spidernip#cross;Spidernip>.",
+            "§<link;mhera:organic_toxic_powder#overview;Organic Toxic Powder>",
+            "§<link;mhera:potent_pollen#overview;Long-lasting Weedkiller Pollen>",
+            "§<link;mhera:crop_reference#garden;Flowers and field sensors>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "crop_shining",
+  "category": "crop_garden",
+  "order": 40,
+  "title": "闪光作物",
+  "summary": "收获荧石粉。比较多粉与蓄光的用途，查阅移栽要求。",
+  "icon": "minecraft:glowstone_dust",
+  "tags": [
+    "闪光作物",
+    "多粉",
+    "蓄光",
+    "荧石粉",
+    "杂交",
+    "shining"
+  ],
+  "item_bindings": [
+    "mhera:shining_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "闪光作物有两种专属性状。想选定一种，可先保留两株闪光作物做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_founders#crops;小麦>，中间留空交叉架，右边种§<link;mhera:crop_founders#crops;甜菜>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把荧石放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_red_wheat#cross;红麦>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 3 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "多粉",
+              "荧石粉 × 3–18",
+              "0"
+            ],
+            [
+              "蓄光",
+              "荧石粉 × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "蓄光型要留在架上。成熟后每 80 刻检查一次光照，在露天日光下蓄光，入夜后发亮。玻璃棚会挡住蓄光所需的直射光。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "用作亲本可培育§<link;mhera:crop_ender_blossom#cross;末影花>、§<link;mhera:crop_tearstalks#cross;泪茎>。",
+            "§<link;mhera:crop_reference#garden;花卉与田间感应>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

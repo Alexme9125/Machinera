@@ -385,7 +385,29 @@ final class WorkshopPlans {
             return null;
         }
         var inputs = inputs(node, recipe, 0);
-        return inputs == null ? null : job(node.kind, recipe, inputs);
+        if (inputs == null) return null;
+        Job job = job(node.kind, recipe, inputs);
+        if (node.kind != WorkshopKind.ORE_WASHER || job.requested().amount() < 2) return job;
+        // A filter is a one-batch consumable. Debit it only in the same commit as the ore.
+        for (int slot = WorkshopInventory.UPGRADE_START;
+                slot < WorkshopInventory.UPGRADE_END;
+                slot++) {
+            if (!WorkshopPlatform.itemId(node.inventory.getItem(slot)).equals("mhera:wash_filter"))
+                continue;
+            var costs = new ArrayList<>(inputs);
+            costs.add(new Input(slot, 1));
+            var water = new Liquid(job.requested().id(), (job.requested().amount() + 1) / 2);
+            return new Job(
+                    job.key(),
+                    List.copyOf(costs),
+                    job.products(),
+                    water,
+                    job.product(),
+                    job.duration(),
+                    job.heat(),
+                    job.gasPerTick());
+        }
+        return job;
     }
 
     static Job job(WorkshopKind kind, Recipe recipe, List<Input> inputs) {

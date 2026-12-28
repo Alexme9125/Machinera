@@ -23,6 +23,10 @@
           "text": "§<item;mhera:milk_wart>收获自通过交叉作物架培育出的 4 级牛奶疣植株（成熟阶段 2），可投入原版堆肥桶，有 65% 概率堆出骨粉。"
         },
         {
+          "type": "paragraph",
+          "text": "牛奶疣搭配面包和干海带可制成矿工口粮，单份回复 9 点饥饿值。"
+        },
+        {
           "type": "table",
           "headers": [
             "参数",
@@ -38,6 +42,10 @@
               "65%"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_milk_wart#production;牛奶疣>。"
         }
       ]
     }

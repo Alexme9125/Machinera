@@ -1,0 +1,251 @@
+{
+  "id": "crop_founders",
+  "category": "crop_guide",
+  "order": 20,
+  "title": "基础种源",
+  "summary": "查看 20 种基础作物的播种材料、收获物和成熟阶段。",
+  "icon": "minecraft:wheat_seeds",
+  "tags": [
+    "播种",
+    "小麦",
+    "甜菜",
+    "胡萝卜",
+    "马铃薯",
+    "西瓜",
+    "南瓜",
+    "甘蔗",
+    "可可",
+    "蒲公英",
+    "虞美人",
+    "郁金香",
+    "棕蘑菇",
+    "红蘑菇",
+    "下界疣",
+    "橡树",
+    "桦树",
+    "云杉",
+    "丛林树",
+    "金合欢",
+    "深色橡树"
+  ],
+  "item_bindings": [
+    "mhera:wheat_crop",
+    "mhera:beetroots_crop",
+    "mhera:carrots_crop",
+    "mhera:potato_crop",
+    "mhera:melon_crop",
+    "mhera:pumpkin_crop",
+    "mhera:reed_crop",
+    "mhera:cocoa_crop",
+    "mhera:dandelion_crop",
+    "mhera:poppy_crop",
+    "mhera:tulip_crop",
+    "mhera:brown_mushroom_crop",
+    "mhera:red_mushroom_crop",
+    "mhera:nether_wart_crop",
+    "mhera:oak_sapling_crop",
+    "mhera:birch_sapling_crop",
+    "mhera:spruce_sapling_crop",
+    "mhera:jungle_sapling_crop",
+    "mhera:acacia_sapling_crop",
+    "mhera:dark_oak_sapling_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "直接播种",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "这 20 种基础作物都能用原版物品在空§<link;mhera:crop_stick#overview;作物架>上播种。每次用一个，初株没有选定专属性状。想让它们繁育，另留一个空交叉架。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同种选育后，早熟型每阶只需通常生长点数的 3/4，丰产型每茬多收一份。用§<link;mhera:crop_seed_bag#overview;种子袋>保留所选性状。大地疣也能直接播回，但最初需要杂交。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_founders#crops;粮食与果蔬>  ·  §<link;mhera:crop_founders#plants;甘蔗、可可与花卉>  ·  §<link;mhera:crop_founders#fungi;菌类与下界疣>  ·  §<link;mhera:crop_founders#trees;树苗>"
+        }
+      ]
+    },
+    {
+      "id": "crops",
+      "title": "粮食与果蔬",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "播种材料",
+            "采收物",
+            "成熟 → 再生"
+          ],
+          "rows": [
+            [
+              "小麦种子",
+              "小麦",
+              "7 → 2"
+            ],
+            [
+              "甜菜种子",
+              "甜菜",
+              "3 → 0"
+            ],
+            [
+              "胡萝卜",
+              "胡萝卜",
+              "3 → 0"
+            ],
+            [
+              "马铃薯",
+              "马铃薯",
+              "3 → 0"
+            ],
+            [
+              "西瓜种子",
+              "西瓜片",
+              "3 → 0"
+            ],
+            [
+              "南瓜种子",
+              "南瓜",
+              "3 → 0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plants",
+      "title": "甘蔗、可可与花卉",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "播种材料",
+            "采收物",
+            "成熟 → 再生"
+          ],
+          "rows": [
+            [
+              "甘蔗",
+              "甘蔗",
+              "2 → 0"
+            ],
+            [
+              "可可豆",
+              "可可豆",
+              "3 → 0"
+            ],
+            [
+              "蒲公英",
+              "蒲公英",
+              "3 → 0"
+            ],
+            [
+              "虞美人",
+              "虞美人",
+              "3 → 0"
+            ],
+            [
+              "橙、红、白、粉红郁金香均可",
+              "橙色郁金香",
+              "3 → 0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fungi",
+      "title": "菌类与下界疣",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "播种材料",
+            "采收物",
+            "成熟 → 再生"
+          ],
+          "rows": [
+            [
+              "棕色蘑菇",
+              "棕色蘑菇",
+              "2 → 0"
+            ],
+            [
+              "红色蘑菇",
+              "红色蘑菇",
+              "2 → 0"
+            ],
+            [
+              "下界疣",
+              "下界疣",
+              "2 → 0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "红蘑菇和棕蘑菇需要亮度 0 至 12。与其他作物一起种时，保持亮度 9 至 12。下界疣在作物架上也要光照。"
+        }
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "树苗",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "播种材料",
+            "采收物",
+            "成熟 → 再生"
+          ],
+          "rows": [
+            [
+              "橡树树苗",
+              "橡木原木",
+              "4 → 1"
+            ],
+            [
+              "白桦树苗",
+              "白桦原木",
+              "4 → 1"
+            ],
+            [
+              "云杉树苗",
+              "云杉原木",
+              "4 → 1"
+            ],
+            [
+              "丛林树苗",
+              "丛林原木",
+              "4 → 1"
+            ],
+            [
+              "金合欢树苗",
+              "金合欢原木",
+              "4 → 1"
+            ],
+            [
+              "深色橡树树苗",
+              "深色橡木原木",
+              "4 → 1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "下一步",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_breeding#overview;开始育种>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_reference#overview;查阅杂交品种>"
+        }
+      ]
+    }
+  ]
+}

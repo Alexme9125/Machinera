@@ -1,0 +1,10 @@
+{
+  "id": "crop_exotic",
+  "parent": "crop_farming",
+  "order": 60,
+  "icon": "minecraft:ender_pearl",
+  "title": {
+    "zh_cn": "疣类与异界作物",
+    "en_us": "Warts and exotic crops"
+  }
+}

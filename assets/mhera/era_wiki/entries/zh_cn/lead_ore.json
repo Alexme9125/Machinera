@@ -114,6 +114,10 @@
               "item": "mhera:lead_casing"
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_plumbiscus#production;铅叶子>。"
         }
       ]
     }

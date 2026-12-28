@@ -1,0 +1,105 @@
+{
+  "id": "crop_troubleshooting",
+  "category": "crop_guide",
+  "order": 90,
+  "title": "Crop breeding troubleshooting",
+  "summary": "Use the analyzer to find out why a crossing is empty, a plant is stuck or a machine is not producing seeds.",
+  "icon": "minecraft:shears",
+  "tags": [
+    "missing",
+    "unripe",
+    "stuck",
+    "no output",
+    "troubleshooting"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "An empty crossing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inspect the center with the Cropnalyzer. Plant details mean a crop already occupies it. Sneak and use shears to lift it before trying the next cross."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Finding",
+            "Action"
+          ],
+          "rows": [
+            [
+              "Single stick",
+              "Use one more stick on the empty plot"
+            ],
+            [
+              "Missing or unripe parent",
+              "Check cardinal neighbors. Let both ripen and exclude seed plants"
+            ],
+            [
+              "Too many candidates",
+              "Mark one main and one pollen parent"
+            ],
+            [
+              "Main parent needed",
+              "Stable forms or flavors conflict. Mark the one to keep"
+            ],
+            [
+              "No match",
+              "Try a different parent"
+            ],
+            [
+              "Wrong conditions",
+              "Sneak and inspect the crossing for a block, canopy or supply hint"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep the area loaded once the crossing is ready and wait for a random growth tick. Two parents of the same species always produce that species."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Crop Stick>  ·  §<link;mhera:cropnalyzer#overview;Cropnalyzer>  ·  §<link;mhera:crop_reference#overview;Hybrid reference>"
+        }
+      ]
+    },
+    {
+      "id": "growing",
+      "title": "Growth stopped after transplanting",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Check the current and ripe stages. Mushrooms dislike bright light. Most other crops need light level 9 or higher.",
+            "If the last stage stalls, read the production section of the species page. Check the support below the farmland, the weather and direct daylight.",
+            "Wet farmland does not fill the stick’s water store. Refill both water and nutrients if the line requires a steady supply."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_care#overview;Field care>  ·  §<link;mhera:cropmatron#overview;Crop-Matron>"
+        }
+      ]
+    },
+    {
+      "id": "machines",
+      "title": "Unexpected machine output",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Harvesters skip marked parents. Seed plants yield bags. Some late crops wait for reserves. Check power and space for the entire harvest.",
+            "Check the sorter’s top outlet for new traits. Verify the reference, flavor and minimum values. Supply enough energy for all missing scans at once.",
+            "Check stability on every trait. Scan level 4 only reveals the values. Supply water and slurry for a full batch and remove any redstone pause signal."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_automation#overview;Sorting and propagation>  ·  §<link;mhera:crop_seed_bag#overview;Seed bags>  ·  §<link;mhera:crop_breeding#overview;Crop breeding guide>"
+        }
+      ]
+    }
+  ]
+}

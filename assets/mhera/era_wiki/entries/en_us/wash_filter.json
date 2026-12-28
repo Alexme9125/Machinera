@@ -1,0 +1,36 @@
+{
+  "id": "wash_filter",
+  "category": "crops_construction",
+  "order": 144,
+  "title": "Ore Washer Filter",
+  "summary": "Place in an Ore Washing Plant upgrade slot. Each completed batch uses one filter and half the normal water, rounded up. Blocked output consumes no filter.",
+  "icon": "mhera:wash_filter",
+  "tags": [
+    "Ore Washer Filter",
+    "Breeding"
+  ],
+  "item_bindings": [
+    "mhera:wash_filter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Source and use",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Place in an Ore Washing Plant upgrade slot. Each completed batch uses one filter and half the normal water, rounded up. Blocked output consumes no filter."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:wash_filter",
+          "title": "Crafting"
+        },
+        {
+          "type": "paragraph",
+          "text": "See also §<link;mhera:crop_filter_cotton#production;Filter Cotton>."
+        }
+      ]
+    }
+  ]
+}

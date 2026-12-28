@@ -7,6 +7,31 @@ import java.util.function.Supplier;
 
 /** Read-only view of one server operation. Callbacks must not retain the world query handles. */
 public final class CropContext {
+    private static final CropRoutes.Site PLAIN = new CropRoutes.Site() {};
+    private CropRoutes.Site site = PLAIN;
+    private CropRoutes.Preview selected;
+
+    void selected(CropRoutes.Preview route) {
+        selected = route;
+    }
+
+    /** The actual directed pairing for journal entries. No repeated modifier invocation. */
+    public CropRoutes.Preview selectedRoute() {
+        return selected;
+    }
+
+    /** Associates host observations with this one operation. */
+    public CropContext withSite(CropRoutes.Site site) {
+        selected = null;
+        this.site = Objects.requireNonNull(site);
+        return this;
+    }
+
+    /** Optional information about roles, sky and production conditions. */
+    public CropRoutes.Site site() {
+        return site;
+    }
+
     private final CropCatalog catalog;
     private final PlotSnapshot plot;
     private final Nearby nearby;

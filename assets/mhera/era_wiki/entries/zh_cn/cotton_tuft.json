@@ -1,0 +1,31 @@
+{
+  "id": "cotton_tuft",
+  "category": "crops_construction",
+  "order": 143,
+  "title": "滤棉絮",
+  "summary": "收获滤棉可得。",
+  "icon": "mhera:cotton_tuft",
+  "tags": [
+    "滤棉絮",
+    "育种"
+  ],
+  "item_bindings": [
+    "mhera:cotton_tuft"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "来源与使用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "收获滤棉可得。将四份滤棉絮围在线的四周，可制成十六片洗矿滤芯。"
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_filter_cotton#production;滤棉>。"
+        }
+      ]
+    }
+  ]
+}

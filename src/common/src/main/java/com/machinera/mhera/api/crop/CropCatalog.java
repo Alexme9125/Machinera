@@ -30,6 +30,7 @@ public final class CropCatalog {
     private final Map<String, CropDefinition> seedIndex = new TreeMap<>();
     private final Map<Integer, List<String>> tierPool = new HashMap<>();
     private final CropCareRecipes care;
+    final Map<String, List<CropRoutes.Branch>> routes;
     final Map<String, Plant> plants = new HashMap<>();
     final List<CropModifier> modifiers;
     final List<java.util.function.BiConsumer<CropContext, String>> observers;
@@ -95,6 +96,7 @@ public final class CropCatalog {
                                     key, data, material, second, object(data, "appearance"));
                         });
         species = parse("species", (key, data) -> parseSpecies(key, data, registry));
+        routes = CropRoutes.compile(species);
         tierPool.replaceAll((tier, ids) -> List.copyOf(ids));
         care = CropCareRecipes.parse(data("care"));
         rules = new CropRules(this, registry, id(profile), missing);
@@ -308,6 +310,8 @@ public final class CropCatalog {
     static final class Plant {
         final int minLight, maxLight, points, regrow;
         final String support, supportTag;
+        final List<String> products;
+        final int gainStep, seedForm, prolificForm, lateForm;
         final boolean scaleGain;
         final List<HarvestResult.Output> outputs;
 
@@ -322,6 +326,14 @@ public final class CropCatalog {
                             : null;
             regrow = integer(harvest, "regrow_stage", Math.max(0, maxAge / 2 - 1), 0, maxAge);
             scaleGain = bool(harvest, "scale_gain", false);
+            gainStep = integer(harvest, "gain_step", 2, 1, 31);
+            seedForm = integer(harvest, "seed_form", 0, 0, 2);
+            prolificForm = integer(harvest, "prolific_form", 0, 0, 2);
+            lateForm = integer(harvest, "late_form", 0, 0, 2);
+            products = strings(harvest, "products");
+            if (!products.isEmpty() && products.size() != 2)
+                throw bad("products", "two alternative item IDs");
+            products.forEach(CropData::id);
             var items = new ArrayList<HarvestResult.Output>();
             for (var entry : array(harvest, "outputs")) {
                 var item = object(entry, "outputs");

@@ -4,6 +4,12 @@
     "hydration_cell": {},
     "bobs_yer_uncle_ranks_berry": {},
     "organic_toxic_powder": {"texture": "items/crop/organic_toxic_powder"},
+    "resin_fiber": {"texture": "items/crop/resin_fiber"},
+    "cotton_tuft": {"texture": "items/crop/cotton_tuft"},
+    "insulation_tape": {"texture": "items/crop/insulation_tape"},
+    "wash_filter": {"texture": "items/crop/wash_filter"},
+    "potent_pollen": {"texture": "items/crop/potent_pollen"},
+    "miners_ration": {"texture": "items/crop/miners_ration"},
     "milk_wart": {},
     "oil_berry": {},
     "terra_wart": {},
@@ -587,6 +593,14 @@
       }
     },
     "crop_harvester": {
+      "facing": "horizontal",
+      "active": true
+    },
+    "seed_sorter": {
+      "facing": "horizontal",
+      "active": true
+    },
+    "seed_producer": {
       "facing": "horizontal",
       "active": true
     },

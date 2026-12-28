@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:resin> is tapped from Rubber Tree resin holes or harvested from Sticky Reed crops and refined into §<item;mhera:rubber> to insulate cables and craft Rubber Boots, Hazmat armor, and Heat Conductors. Upgrading from smelting to extraction and chemical vulcanization increases output from 1 to 4 Rubber per resin."
+          "text": "§<item;mhera:resin> is tapped from Rubber Tree resin holes or harvested from Stickreed and refined into §<item;mhera:rubber> to insulate cables and craft Rubber Boots, Hazmat armor, and Heat Conductors. Upgrading from smelting to extraction and chemical vulcanization increases output from 1 to 4 Rubber per resin."
         },
         {
           "type": "table",
@@ -71,6 +71,10 @@
           "fluid_output": "",
           "progress_style": "extract",
           "energy_unit": "FE"
+        },
+        {
+          "type": "paragraph",
+          "text": "See also §<link;mhera:crop_sticky_reed#production;Stickreed>."
         }
       ]
     }

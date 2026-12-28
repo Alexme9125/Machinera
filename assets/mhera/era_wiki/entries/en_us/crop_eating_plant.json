@@ -1,0 +1,102 @@
+{
+  "id": "crop_eating_plant",
+  "category": "crop_garden",
+  "order": 70,
+  "title": "Eating Plant",
+  "summary": "Harvest Organic Toxic Powder. Compare Venom and Weed trap and check growing conditions.",
+  "icon": "mhera:organic_toxic_powder",
+  "tags": [
+    "Eating Plant",
+    "Eating Plant Crop",
+    "Venom",
+    "Weed trap",
+    "Organic Toxic Powder",
+    "crossbreeding",
+    "eating_plant"
+  ],
+  "item_bindings": [
+    "mhera:eating_plant_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Eating Plant has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_flax#overview;Flax> and §<link;mhera:crop_venomilia#overview;Venomilia> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Bone Block directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_corium#cross;Corium>, §<link;mhera:crop_spidernip#cross;Spidernip>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 5",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Venom",
+              "Organic Toxic Powder × 3–18",
+              "1"
+            ],
+            [
+              "Weed trap",
+              "Organic Toxic Powder × 1–16",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A ripe Weed trap checks the four adjacent sticks every 40 ticks. It eats one weed and returns to stage 1. Keep it out of the harvester’s reach if it is guarding the field."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:organic_toxic_powder#overview;Organic Toxic Powder>",
+            "§<link;mhera:crop_reference#garden;Flowers and field sensors>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

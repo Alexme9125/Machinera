@@ -51,6 +51,10 @@
           "type": "recipe",
           "item": "mhera:treetap",
           "title": "木龙头合成配方"
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_sticky_reed#production;树脂甘蔗>。"
         }
       ]
     },

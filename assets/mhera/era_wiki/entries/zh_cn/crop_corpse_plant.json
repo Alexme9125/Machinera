@@ -1,0 +1,105 @@
+{
+  "id": "crop_corpse_plant",
+  "category": "crop_produce",
+  "order": 20,
+  "title": "腐尸草",
+  "summary": "收获腐肉。比较丰产与耐阴的用途，查阅移栽要求。",
+  "icon": "minecraft:rotten_flesh",
+  "tags": [
+    "腐尸草",
+    "腐尸草作物",
+    "丰产",
+    "耐阴",
+    "腐肉",
+    "杂交",
+    "corpse_plant"
+  ],
+  "item_bindings": [
+    "mhera:corpse_plant_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "腐尸草有两种专属性状。想选定一种，可先保留两株腐尸草做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_founders#crops;南瓜>，中间留空交叉架，右边种§<link;mhera:crop_founders#fungi;棕蘑菇>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把灵魂沙放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把亲本处的亮度控制在 9 至 12，两株都能生长。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_egg_plant#cross;鸡蛋花>、§<link;mhera:crop_meat_rose#cross;肉玫瑰>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 3 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "丰产型要求亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "丰产",
+              "腐肉 × 3–18",
+              "0"
+            ],
+            [
+              "耐阴",
+              "腐肉 × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "耐阴型即使在完全黑暗中也能生长。丰产型仍要补光。可以先在明暗交界处育种，再把耐阴后代移入地窖。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#produce;动物产物与防护>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

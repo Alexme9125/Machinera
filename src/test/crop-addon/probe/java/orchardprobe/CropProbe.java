@@ -19,6 +19,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @Mod("mhera_crop_checks")
 public final class CropProbe {
     private boolean started;
+    private int warmup;
 
     /** Check the production artifact and the cold removal of its add-on. */
     public CropProbe() {
@@ -27,8 +28,42 @@ public final class CropProbe {
 
     private void tick(ServerTickEvent.Post event) {
         if (started) return;
-        started = true;
         var server = event.getServer();
+        String trial = System.getProperty("mhera.crop.phase", "");
+        // Item drops are only observable after the chunk's entity section has loaded.
+        if (trial.equals("breedingFirst")) {
+            var level = server.overworld();
+            if (warmup++ == 0) level.setChunkForced(0, 0, true);
+            var location = new BlockPos(10, 115, 3);
+            if (!level.isPositionEntityTicking(location)) {
+                if (warmup > 600)
+                    throw new AssertionError("The upgrade plot did not start entity ticking");
+                return;
+            }
+            var expected =
+                    net.minecraft.world.level.block.Block.getDrops(
+                            level.getBlockState(location),
+                            level,
+                            location,
+                            level.getBlockEntity(location));
+            if (expected.stream()
+                    .noneMatch(
+                            it ->
+                                    it.is(net.minecraft.world.item.Items.DIAMOND)
+                                            && it.getCount() == 16))
+                throw new AssertionError("Unexpected mature block drops " + expected);
+        }
+        started = true;
+        if (trial.startsWith("breeding")) {
+            try {
+                BreedingProbe.run(server.overworld(), trial);
+            } catch (java.io.IOException ex) {
+                throw new IllegalStateException(ex);
+            } finally {
+                server.halt(false);
+            }
+            return;
+        }
         try {
             var path =
                     ModList.get()

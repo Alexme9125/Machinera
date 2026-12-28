@@ -1,0 +1,101 @@
+{
+  "id": "crop_oil_berries",
+  "category": "crop_fibers",
+  "order": 50,
+  "title": "Oil Berries",
+  "summary": "Harvest Oil Berry. Compare Heavy fruit and Early fruit and check growing conditions.",
+  "icon": "mhera:oil_berry",
+  "tags": [
+    "Oil Berries",
+    "Heavy fruit",
+    "Early fruit",
+    "Oil Berry",
+    "crossbreeding",
+    "oil_berries"
+  ],
+  "item_bindings": [
+    "mhera:oil_berries_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Oil Berries have two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_founders#crops;Melon> and §<link;mhera:crop_founders#plants;Cocoa> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Sandstone directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_blackthorn#cross;Blackthorn>, §<link;mhera:crop_bobs_yer_uncle_ranks_berries#cross;Bobs-Yer-Uncle-Ranks Berries>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 2",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Heavy fruit",
+              "Oil Berry × 3–18",
+              "0"
+            ],
+            [
+              "Early fruit",
+              "Oil Berry × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Early fruit needs three quarters of the usual growth points per stage. Macerate four Oil Berries into one Bio Chaff."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:oil_berry#overview;Oil Berry>",
+            "§<link;mhera:crop_reference#fibers;Fibers, resin and fruit>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

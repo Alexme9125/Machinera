@@ -1,8 +1,10 @@
 package com.machinera.mhera.world;
 
 import com.machinera.mhera.api.crop.minecraft.CropAccess.Action;
+import com.machinera.mhera.crop.CropMilestone;
 import com.machinera.mhera.industrial.WorkshopBlock;
 import com.machinera.mhera.industrial.WorkshopPlatform;
+import com.machinera.mhera.progress.IndustrialProgress;
 import com.machinera.mhera.wrench.WrenchUse;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -53,6 +55,7 @@ final class WorldInteractions {
                     level, pos, player, stack, state, item.equals("mhera:lava_sheet"));
         if (item.equals("mhera:obscurator"))
             return ObscuredWall.use(level, pos, player, stack, state);
+        if (item.equals("mhera:insulation_tape")) return insulate(level, pos, face, player, stack);
         if (item.equals("mhera:painter")) return WorldNative.paintCable(level, pos, state, 0);
         if (item.startsWith("mhera:") && item.endsWith("_painter")) {
             String dye = item.substring("mhera:".length(), item.length() - "_painter".length());
@@ -107,6 +110,31 @@ final class WorldInteractions {
         return false;
     }
 
+    private static boolean insulate(
+            Level level, BlockPos start, Direction face, Player player, ItemStack tape) {
+        Direction along = face.getOpposite();
+        if (face.getAxis().isVertical() && !player.isShiftKeyDown()) along = player.getDirection();
+        int count = 0;
+        for (; count < 16 && !tape.isEmpty(); count++) {
+            BlockPos pos = start.relative(along, count);
+            if (!level.hasChunkAt(pos)
+                    || !level.mayInteract(player, pos)
+                    || !player.mayUseItemAt(pos, face, tape)) break;
+            var state = level.getBlockState(pos);
+            String id = WorldNative.blockId(state.getBlock());
+            if (!id.startsWith("mhera:")
+                    || !com.machinera.mhera.industrial.CableShock.isBare(id.substring(6))) break;
+            if (!(level instanceof ServerLevel)) return true;
+            var block = WorldNative.block("mhera:insulated_" + id.substring(6));
+            if (block == null
+                    || !level.setBlockAndUpdate(
+                            pos, WorldNative.copySharedState(state, block.defaultBlockState())))
+                break;
+            if (!player.isCreative()) tape.shrink(1);
+        }
+        return count > 0;
+    }
+
     private static boolean useCrop(
             Level level,
             Player player,
@@ -114,6 +142,7 @@ final class WorldInteractions {
             BlockPos pos,
             String item,
             ItemStack stack) {
+        if (item.equals("cvera:pollination_brush") || item.equals("cvera:silk_brush")) return false;
         boolean pick = hand == InteractionHand.MAIN_HAND && stack.isEmpty();
         boolean analyze = item.equals("mhera:cropnalyzer");
         if (stack.isEmpty() && !pick) return false;
@@ -126,8 +155,66 @@ final class WorldInteractions {
             CropActions.missing(player, plot.unavailableId());
             return true;
         }
+        plot.claim(player);
         if (analyze) {
             CropActions.inspectPlant(world, plot, player, stack);
+            return true;
+        }
+        if (stack.is(Items.BLAZE_POWDER) && plot.crossed() && plot.species() == null) {
+            var dose = CropActions.prepare(world, plot, Action.CARE, stack, player, hand);
+            if (dose != null && dose.commit()) {
+                plot.breeder = player.getUUID().toString();
+                plot.setChanged();
+            }
+            BreedingJournal.inspect(world, plot, player);
+            return true;
+        }
+        if (stack.is(Items.SHEARS) && plot.species() != null && !plot.species().weed()) {
+            boolean lift = player.isShiftKeyDown();
+            String species = plot.speciesId();
+            var saving = CropActions.saveSeed(world, plot, lift, false);
+            if (saving != null && saving.commit()) {
+                for (var bag : saving.outputs())
+                    if (!player.getInventory().add(bag)) player.drop(bag, false);
+                if (!player.isCreative()) WorldNative.damage(stack, 1, player, hand);
+                IndustrialProgress.crops(player, CropMilestone.saved(species, lift));
+            }
+            return true;
+        }
+        if (pick
+                && plot.speciesId().equals("mhera:corium")
+                && plot.form() == 2
+                && !plot.oldHarvest
+                && plot.age() == 2
+                && new CropSite(world, plot).height() > 0) {
+            var context = plot.context(world);
+            if (com.machinera.mhera.api.crop.CropEngine.action(
+                                    context, "peel", item, java.util.Map.of())
+                            .allowed()
+                    && plot.setStage(world, 1)) {
+                plot.harvested();
+                Block.popResource(level, pos, new ItemStack(Items.LEATHER));
+                com.machinera.mhera.api.crop.CropEngine.committed(context, "peel");
+            }
+            return true;
+        }
+        if ((item.equals("mhera:treetap") || item.equals("mhera:electric_treetap"))
+                && plot.speciesId().equals("mhera:sticky_reed")
+                && plot.form() == 2
+                && plot.ripe()
+                && !plot.oldHarvest) {
+            boolean electric = item.equals("mhera:electric_treetap");
+            if (!player.isCreative() && electric && !WorldNative.spend(stack, 200)) return true;
+            if (plot.setStage(world, plot.species().maxAge() - 1)) {
+                plot.harvested();
+                Block.popResource(
+                        level,
+                        pos,
+                        new ItemStack(
+                                WorldNative.item("mhera:resin"),
+                                1 + plot.genes.integer("mhera:gain", 1) / 10));
+                if (!electric && !player.isCreative()) WorldNative.damage(stack, 1, player, hand);
+            }
             return true;
         }
         Action action;
@@ -157,18 +244,35 @@ final class WorldInteractions {
         }
         var plan = CropActions.prepare(world, plot, action, stack, player, hand);
         if (plan != null) {
-            plan.commit(
-                    () -> {
-                        for (var product : plan.outputs()) {
-                            if (pick) Block.popResource(level, pos, product);
-                            else if (!player.isCreative()) {
-                                if (player.getItemInHand(hand).isEmpty())
-                                    player.setItemInHand(hand, product);
-                                else if (!player.getInventory().add(product))
-                                    player.drop(product, false);
-                            }
-                        }
-                    });
+            var outputs = plan.outputs();
+            // A successful pick clears the reserves and the old-harvest flag.
+            int reserves = plot.reserves;
+            boolean legacy = plot.oldHarvest;
+            boolean committed =
+                    plan.commit(
+                            () -> {
+                                for (var product : outputs) {
+                                    if (pick) Block.popResource(level, pos, product);
+                                    else if (!player.isCreative()) {
+                                        if (player.getItemInHand(hand).isEmpty())
+                                            player.setItemInHand(hand, product);
+                                        else if (!player.getInventory().add(product))
+                                            player.drop(product, false);
+                                    }
+                                }
+                            });
+            if (committed && pick && action == Action.HARVEST && !outputs.isEmpty()) {
+                var first = outputs.get(0);
+                IndustrialProgress.crops(
+                        player,
+                        CropMilestone.picked(
+                                plot.speciesId(),
+                                plot.form(),
+                                legacy,
+                                reserves,
+                                WorldNative.itemId(first),
+                                first.getCount()));
+            }
         }
         return true;
     }
@@ -192,7 +296,8 @@ final class WorldInteractions {
             var held = player.getItemInHand(opposite);
             var bag = CropSeed.read(held);
             if (bag == null) {
-                if (server) AnalyzerMenu.open(player, hand);
+                if (server && player.isShiftKeyDown()) BreedingJournal.open(player);
+                else if (server) AnalyzerMenu.open(player, hand);
                 return true;
             }
             if (server) {

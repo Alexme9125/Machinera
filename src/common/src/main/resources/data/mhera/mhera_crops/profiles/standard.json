@@ -2,7 +2,7 @@
   "schema": 1,
   "defaults": {
     "growth": "mhera:default_growth",
-    "breeding": "mhera:default_breeding",
+    "breeding": "mhera:directed",
     "inheritance": "mhera:default_inheritance",
     "harvest": "mhera:default_harvest"
   }

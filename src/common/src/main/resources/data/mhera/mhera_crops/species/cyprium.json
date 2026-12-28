@@ -6,10 +6,15 @@
   "traits": [
     "mhera:growth",
     "mhera:gain",
-    "mhera:resistance"
+    "mhera:resistance",
+    "mhera:form",
+    "mhera:growth_steps",
+    "mhera:gain_steps",
+    "mhera:resistance_steps",
+    "mhera:form_steps"
   ],
   "weed": false,
-  "tier_pool": true,
+  "tier_pool": false,
   "growth": {
     "min_light": 9,
     "support": "minecraft:copper_block",
@@ -28,5 +33,12 @@
   "name_key": "block.mhera.cyprium_crop",
   "appearance": {
     "reuse": "mhera:cyprium"
+  },
+  "cross": {
+    "parents": [
+      "mhera:red_wheat",
+      "mhera:dandelion"
+    ],
+    "condition": "minecraft:copper_block"
   }
 }

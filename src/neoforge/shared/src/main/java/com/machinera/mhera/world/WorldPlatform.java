@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -34,6 +35,12 @@ public final class WorldPlatform {
                     "hydration_cell",
                     "bobs_yer_uncle_ranks_berry",
                     "organic_toxic_powder",
+                    "resin_fiber",
+                    "cotton_tuft",
+                    "insulation_tape",
+                    "wash_filter",
+                    "potent_pollen",
+                    "miners_ration",
                     "milk_wart",
                     "oil_berry",
                     "terra_wart",
@@ -121,6 +128,9 @@ public final class WorldPlatform {
         COMPONENTS.register(modBus);
         WorldFluidAccess.install(modBus);
         gameBus.addListener(
+                PlayerEvent.Clone.class,
+                event -> BreedingJournal.copy(event.getOriginal(), event.getEntity()));
+        gameBus.addListener(
                 PlayerInteractEvent.RightClickBlock.class,
                 event -> {
                     if (WorldInteractions.block(
@@ -183,6 +193,12 @@ public final class WorldPlatform {
                         .noOcclusion()
                         .strength(0.1F)
                         .sound(SoundType.CROP)
+                        .lightLevel(
+                                state ->
+                                        "mhera:shining".equals(species)
+                                                        && state.getValue(CropBlock.ACTIVE)
+                                                ? 13
+                                                : 0)
                         .randomTicks(),
                 species);
     }

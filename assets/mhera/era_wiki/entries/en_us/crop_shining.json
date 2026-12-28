@@ -1,0 +1,101 @@
+{
+  "id": "crop_shining",
+  "category": "crop_garden",
+  "order": 40,
+  "title": "Shining Crop",
+  "summary": "Harvest Glowstone Dust. Compare Dust-rich and Night light and check growing conditions.",
+  "icon": "minecraft:glowstone_dust",
+  "tags": [
+    "Shining Crop",
+    "Dust-rich",
+    "Night light",
+    "Glowstone Dust",
+    "crossbreeding",
+    "shining"
+  ],
+  "item_bindings": [
+    "mhera:shining_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Shining Crop has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_founders#crops;Wheat> and §<link;mhera:crop_founders#crops;Beetroots> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Glowstone directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_red_wheat#cross;Redwheat>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Dust-rich",
+              "Glowstone Dust × 3–18",
+              "0"
+            ],
+            [
+              "Night light",
+              "Glowstone Dust × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Leave Night light ripe on the stick. It checks light every 80 ticks, charges under open daylight and glows after dark. Even a glass roof prevents charging."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Use this parent to breed §<link;mhera:crop_ender_blossom#cross;Ender Blossom>, §<link;mhera:crop_tearstalks#cross;Tearstalks>.",
+            "§<link;mhera:crop_reference#garden;Flowers and field sensors>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

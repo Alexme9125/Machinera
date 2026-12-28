@@ -47,6 +47,10 @@
           "type": "recipe",
           "item": "mhera:electric_treetap",
           "title": "电动树脂提取器合成配方"
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_sticky_reed#production;树脂甘蔗>。"
         }
       ]
     },

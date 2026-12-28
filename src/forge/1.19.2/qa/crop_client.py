@@ -21,7 +21,7 @@ def crops(client):
         "name_key": "block.mhera.sticky_reed_crop",
     })
     run.command("reload")
-    until(lambda: "with 51 species" in logs(run.directory, "server"),
+    until(lambda: "with 55 species" in logs(run.directory, "server"),
           "Server did not load the crop pack", run.server)
     screens = load_devices(ROOT / "spec/gui/world-portable-panels.json")
     analyzer = next(case for case in screens if case["id"].removeprefix("mhera:") == "cropnalyzer")
@@ -40,7 +40,7 @@ def crops(client):
                     + str(stage) + '.0d}')
     client.check("carrier", lambda s: s["uiTarget"] == "mhera:crop_carrier")
     for scene, action, expected in [("three_stages", None, None),
-                                    ("paused", "disable", 50), ("restored", "enable", 51)]:
+                                    ("paused", "disable", 54), ("restored", "enable", 55)]:
         if action:
             offset = len(logs(run.directory, "server"))
             run.command(f'datapack {action} "file/crop-acceptance"')

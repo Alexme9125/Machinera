@@ -3155,3 +3155,167 @@
 | `assets/mhera/textures/items/tool/electric/quantum_saber_active.png` | new | Advera 项目 | CC BY-SA 4.0 | 从冒险纪元迁入的量子光剑粒子贴图，原图 `assets/avera/textures/item/quantum_saber_active.png` | 2026-12-25 |
 | `assets/mhera/era_wiki/entries/zh_cn/quantum_saber.json` | new | Machinera 项目 | LGPL-3.0-only | 量子光剑合成与充电说明 | 2026-12-25 |
 | `assets/mhera/era_wiki/entries/en_us/quantum_saber.json` | new | Machinera 项目 | LGPL-3.0-only | 量子光剑合成与充电说明 | 2026-12-25 |
+
+## 育种机器
+
+| resource_path | status | author | license | source | date |
+|---|---|---|---|---|---|
+| `assets/mhera/textures/blocks/machine/resource/seed_producer_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_producer_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_producer_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_producer_front_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_producer_sides.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_producer_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_producer_top_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_producer_top_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_sorter_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_sorter_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_sorter_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_sorter_front_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_sorter_sides.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_sorter_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_sorter_top_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/textures/blocks/machine/resource/seed_sorter_top_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/seed_producer.json` | new | Machinera 项目 | LGPL-3.0-only | 原创育种机器百科词条 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/seed_sorter.json` | new | Machinera 项目 | LGPL-3.0-only | 原创育种机器百科词条 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/seed_producer.json` | new | Machinera 项目 | LGPL-3.0-only | 原创育种机器百科词条 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/seed_sorter.json` | new | Machinera 项目 | LGPL-3.0-only | 原创育种机器百科词条 | 2026-12-28 |
+
+## 作物育种与农用耗材
+
+| resource_path | status | author | license | description | date |
+|---|---|---|---|---|---|
+| `assets/mhera/textures/items/crop/resin_fiber.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/items/crop/cotton_tuft.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/items/crop/insulation_tape.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/items/crop/wash_filter.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/items/crop/potent_pollen.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/items/crop/miners_ration.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/filter_cotton_0.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/filter_cotton_1.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/filter_cotton_2.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/filter_cotton_3.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/resin_grass_0.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/resin_grass_1.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/resin_grass_2.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/resin_grass_3.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/drought_flower_0.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/drought_flower_1.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/drought_flower_2.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/drought_flower_3.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/drought_flower_alert.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/field_bell_0.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/field_bell_1.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/field_bell_2.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/field_bell_3.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/field_bell_alert.png` | new | Machinera 项目 | CC BY-SA 4.0 | 育种作物和收获物原创像素图 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/diareed_special.png` | new | Machinera 项目 | CC BY-SA 4.0 | 成熟品系和育种标记 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/sticky_reed_special.png` | new | Machinera 项目 | CC BY-SA 4.0 | 成熟品系和育种标记 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/cyazint_special.png` | new | Machinera 项目 | CC BY-SA 4.0 | 成熟品系和育种标记 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/creeper_weed_special.png` | new | Machinera 项目 | CC BY-SA 4.0 | 成熟品系和育种标记 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/main_parent.png` | new | Machinera 项目 | CC BY-SA 4.0 | 成熟品系和育种标记 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/pollen_parent.png` | new | Machinera 项目 | CC BY-SA 4.0 | 成熟品系和育种标记 | 2026-12-28 |
+| `assets/mhera/textures/blocks/crop/seed_mother.png` | new | Machinera 项目 | CC BY-SA 4.0 | 成熟品系和育种标记 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/resin_fiber.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种与耗材百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/insulation_tape.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种与耗材百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/cotton_tuft.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种与耗材百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/wash_filter.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种与耗材百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/potent_pollen.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种与耗材百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/miners_ration.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种与耗材百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/resin_fiber.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种与耗材百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/insulation_tape.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种与耗材百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/cotton_tuft.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种与耗材百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/wash_filter.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种与耗材百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/potent_pollen.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种与耗材百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/miners_ration.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种与耗材百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/categories/crop_exotic.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/categories/crop_farming.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/categories/crop_fibers.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/categories/crop_garden.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/categories/crop_guide.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/categories/crop_minerals.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/categories/crop_produce.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_aurelia.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_automation.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_blackthorn.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_blazereed.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_bobs_yer_uncle_ranks_berries.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_breeding.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_care.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_corium.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_corpse_plant.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_creeper_weed.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_cyazint.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_cyprium.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_diareed.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_drought_flower.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_eating_plant.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_egg_plant.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_ender_blossom.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_ferru.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_field_bell.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_filter_cotton.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_flavor.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_flax.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_founders.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_meat_rose.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_milk_wart.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_oil_berries.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_plumbiscus.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_red_wheat.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_reference.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_resin_grass.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_seed_bag.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_selection.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_shining.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_slime_plant.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_spidernip.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_stagnium.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_sticky_reed.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_tearstalks.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_terra_wart.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_troubleshooting.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_venomilia.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/en_us/crop_withereed.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_aurelia.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_automation.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_blackthorn.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_blazereed.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_bobs_yer_uncle_ranks_berries.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_breeding.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_care.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_corium.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_corpse_plant.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_creeper_weed.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_cyazint.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_cyprium.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_diareed.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_drought_flower.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_eating_plant.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_egg_plant.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_ender_blossom.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_ferru.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_field_bell.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_filter_cotton.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_flavor.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_flax.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_founders.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_meat_rose.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_milk_wart.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_oil_berries.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_plumbiscus.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_red_wheat.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_reference.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_resin_grass.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_seed_bag.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_selection.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_shining.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_slime_plant.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_spidernip.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_stagnium.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_sticky_reed.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_tearstalks.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_terra_wart.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_troubleshooting.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_venomilia.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |
+| `assets/mhera/era_wiki/entries/zh_cn/crop_withereed.json` | new | Machinera 项目 | LGPL-3.0-only | 作物育种百科 | 2026-12-28 |

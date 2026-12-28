@@ -48,4 +48,8 @@ def assetIsolation = tasks.register('checkAssetIsolation') {
         }
     }
 }
-tasks.named('check') { dependsOn commonImports, assetIsolation, 'spotlessCheck' }
+def cropWiki = tasks.register('checkCropWiki', Exec) {
+    commandLine providers.gradleProperty('mhera.python').getOrElse('python3'),
+            '-B', 'tools/generate_crop_wiki.py', '--check'
+}
+tasks.named('check') { dependsOn commonImports, assetIsolation, cropWiki, 'spotlessCheck' }

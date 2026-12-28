@@ -26,6 +26,10 @@
           "type": "recipe",
           "item": "mhera:hydration_cell",
           "title": "水化单元合成配方"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_care#overview;田间养护>"
         }
       ]
     }

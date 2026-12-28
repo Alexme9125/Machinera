@@ -67,6 +67,10 @@
         {
           "type": "paragraph",
           "text": "一台§<link;mhera:generator#overview;火力发电机>可输出 40 FE/t，足以同时带动打粉机、提取机、压缩机与电炉，四台合计消耗 36 FE/t。手持§<link;mhera:meter#overview;电表>可以随时查看各段线路的实测流量。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_breeding#overview;作物育种入门>"
         }
       ]
     },

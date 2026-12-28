@@ -10,10 +10,12 @@ import net.minecraft.world.entity.player.Inventory;
 /** Uses the artist's original atlas and the same physical slots as its native menu. */
 final class WorldScreen extends AuthoredScreen<WorldMenu> {
     private final ChunkLoaderPanel loader;
+    private final SeedMachinePanel seeds;
 
     WorldScreen(WorldMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, menu.layout.width, menu.layout.height);
         loader = menu.loader == null ? null : new ChunkLoaderPanel(menu);
+        seeds = menu.isSeedMachine() ? new SeedMachinePanel(menu) : null;
     }
 
     @Override
@@ -29,6 +31,10 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
 
     @Override
     protected void paint(PanelCanvas c, int mouseX, int mouseY) {
+        if (seeds != null) {
+            seeds.draw(c, title, mouseX, mouseY);
+            return;
+        }
         if (loader != null) {
             loader.draw(c, title, mouseX, mouseY);
             return;
@@ -41,6 +47,32 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
             c.slot(l.x[8], l.y[8]);
             c.text(Component.translatable("mhera.world.blueprint"), 53, 23, 0xff303030, false);
         } else c.background(l.texture, l.width, l.height);
+        if (menu.kind == WorldMachineBlock.Kind.CROP_HARVESTER) {
+            boolean fields = menu.data.get(4) != 0;
+            // Cover the seven spare wells on the legacy atlas with the live readout and control.
+            int occupied = 0;
+            for (int i = 0; i < 8; i++) if (menu.getSlot(i).hasItem()) occupied++;
+            c.fill(101, 34, 137, 52, 0xff263940);
+            c.fittedText(
+                    Component.literal(occupied + "/8"),
+                    119,
+                    39,
+                    32,
+                    occupied == 8 ? 0xffffc17b : 0xffbcf2d2);
+            c.fill(150, 6, 169, 79, 0xff263940);
+            int lit = 53 * menu.storedEnergy() / menu.kind.capacity();
+            c.fill(153, 62 - lit, 166, 62, 0xffffd57b);
+            c.fittedText(Component.literal("FE"), 159, 66, 15, 0xffe6eef3);
+            c.fill(46, 52, 137, 70, 0xff263940);
+            c.fill(47, 53, 136, 69, fields ? 0xff397758 : 0xff526976);
+            c.fittedText(
+                    Component.translatable(
+                            fields ? "gui.mhera.seeds.fields_on" : "gui.mhera.seeds.fields_off"),
+                    91,
+                    57,
+                    85,
+                    0xffffffff);
+        }
         if (menu.kind == WorldMachineBlock.Kind.WEIGHTED_DISTRIBUTOR && menu.data.get(0) == 2) {
             for (int i = 18; i < 24; i++) c.slot(l.x[i], l.y[i]);
             c.slot(l.x[25], l.y[25]);
@@ -92,7 +124,10 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
                     0xff3ce862);
             int eu = menu.storedEnergy();
             if (eu > 0) {
-                int lit = Math.max(1, Math.min(14, (int) Math.round(14.0 * eu / 10_000.0)));
+                int lit =
+                        Math.max(
+                                1,
+                                Math.min(14, (int) Math.round(14.0 * eu / menu.kind.capacity())));
                 int dy = 14 - lit;
                 c.blit("guicropmatron", 135, 58 + dy, 176, dy, 14, lit);
             }
@@ -142,6 +177,14 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
 
     @Override
     protected Component tooltipAt(int x, int y) {
+        if (seeds != null) return seeds.tooltipAt(x, y);
+        if (menu.kind == WorldMachineBlock.Kind.CROP_HARVESTER) {
+            if (actionAt(x, y, 0) == SeedMachine.FIELDS)
+                return Component.translatable("gui.mhera.seeds.fields_tip");
+            if (x >= 150 && x < 169 && y >= 6 && y < 79)
+                return Component.translatable(
+                        "gui.mhera.workshop.energy", menu.storedEnergy(), menu.kind.capacity());
+        }
         if (loader != null) return loader.tooltipAt(x, y);
         if (menu.kind != WorldMachineBlock.Kind.CROPMATRON) return null;
         if (x >= 10 && x < 26 && y >= 22 && y < 70) {
@@ -175,12 +218,13 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
                     amount);
         }
         if (x >= 134 && x < 150 && y >= 58 && y < 73) {
-            return Component.translatable("gui.mhera.workshop.energy", menu.storedEnergy(), 10_000);
+            return Component.translatable(
+                    "gui.mhera.workshop.energy", menu.storedEnergy(), menu.kind.capacity());
         }
         return null;
     }
 
-    private static Component tankTip(String roleKey, int fluidId, int amount) {
+    static Component tankTip(String roleKey, int fluidId, int amount) {
         var name =
                 amount <= 0 || fluidId == 0
                         ? Component.translatable("gui.mhera.workshop.empty")
@@ -196,6 +240,12 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
     @Override
     protected int actionAt(int x, int y, int button) {
         if (button != 0) return -1;
+        if (seeds != null) return seeds.actionAt(x, y);
+        if (menu.kind == WorldMachineBlock.Kind.CROP_HARVESTER
+                && x >= 46
+                && x < 137
+                && y >= 52
+                && y < 70) return SeedMachine.FIELDS;
         if (menu.layout.pages > 1 && y >= 4 && y < 15 && x >= 5 && x < 5 + 15 * menu.layout.pages) {
             int page = (x - 5) / 15;
             if ((x - 5) % 15 < 12) return page;
@@ -211,7 +261,7 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
         return -1;
     }
 
-    private static void drawCropmatronTank(
+    static void drawCropmatronTank(
             PanelCanvas c,
             int x,
             int y,

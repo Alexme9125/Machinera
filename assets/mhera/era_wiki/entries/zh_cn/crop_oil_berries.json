@@ -1,0 +1,101 @@
+{
+  "id": "crop_oil_berries",
+  "category": "crop_fibers",
+  "order": 50,
+  "title": "油浆果",
+  "summary": "收获油浆果。比较丰果与早收的用途，查阅移栽要求。",
+  "icon": "mhera:oil_berry",
+  "tags": [
+    "油浆果",
+    "油浆果作物",
+    "丰果",
+    "早收",
+    "杂交",
+    "oil_berries"
+  ],
+  "item_bindings": [
+    "mhera:oil_berries_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "油浆果有两种专属性状。想选定一种，可先保留两株油浆果做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_founders#crops;西瓜>，中间留空交叉架，右边种§<link;mhera:crop_founders#plants;可可>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把砂岩放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_blackthorn#cross;黑刺李>、§<link;mhera:crop_bobs_yer_uncle_ranks_berries#cross;鲍勃叔叔浆果>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 2 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "丰果",
+              "油浆果 × 3–18",
+              "0"
+            ],
+            [
+              "早收",
+              "油浆果 × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "早收型每阶只需通常生长点数的 3/4。四份油浆果可以在打粉机里打成一份生物糠。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:oil_berry#overview;油浆果>",
+            "§<link;mhera:crop_reference#fibers;纤维、树脂与果实>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

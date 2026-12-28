@@ -23,6 +23,10 @@
           "text": "The §<item;mhera:ore_washing_plant> is a mineral purification machine placed after a §<link;mhera:macerator#overview;Macerator>. Running at 64 FE/t for 500 ticks (25.0 seconds, 32,000 FE) and consuming 100 mB of water per cycle, it washes 1 crushed ore into 1 purified crushed ore, tiny dust byproducts, and §<item;mhera:stone_dust>."
         },
         {
+          "type": "paragraph",
+          "text": "Insert filters into an upgrade slot. Each completed batch consumes one filter and uses 50 mB of water for a 100 mB recipe."
+        },
+        {
           "type": "table",
           "headers": [
             "Parameter",

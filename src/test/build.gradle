@@ -3,6 +3,7 @@ import groovy.xml.XmlSlurper
 plugins { id 'java-library' }
 dependencies {
     testImplementation project(':common')
+    testImplementation 'com.google.code.gson:gson:2.13.2'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
 }

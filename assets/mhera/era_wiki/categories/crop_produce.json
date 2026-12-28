@@ -1,0 +1,10 @@
+{
+  "id": "crop_produce",
+  "parent": "crop_farming",
+  "order": 40,
+  "icon": "minecraft:leather",
+  "title": {
+    "zh_cn": "动物产物与防护",
+    "en_us": "Animal products and defenses"
+  }
+}

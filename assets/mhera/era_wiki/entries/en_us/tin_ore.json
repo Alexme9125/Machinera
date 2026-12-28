@@ -113,6 +113,10 @@
               "item": "mhera:tin_casing"
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "See also §<link;mhera:crop_stagnium#production;Stagnium>."
         }
       ]
     }

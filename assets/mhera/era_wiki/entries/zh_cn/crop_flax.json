@@ -1,0 +1,106 @@
+{
+  "id": "crop_flax",
+  "category": "crop_fibers",
+  "order": 20,
+  "title": "亚麻",
+  "summary": "收获线。比较长纤维与多分蘖的用途，查阅移栽要求。",
+  "icon": "minecraft:string",
+  "tags": [
+    "亚麻",
+    "亚麻作物",
+    "长纤维",
+    "多分蘖",
+    "线",
+    "杂交",
+    "flax"
+  ],
+  "item_bindings": [
+    "mhera:flax_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亚麻有两种专属性状。想选定一种，可先保留两株亚麻做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_founders#crops;小麦>，中间留空交叉架，右边种§<link;mhera:crop_founders#plants;甘蔗>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把黏土块放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_sticky_reed#cross;树脂甘蔗>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 3 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "长纤维",
+              "线 × 3–18",
+              "0"
+            ],
+            [
+              "多分蘖",
+              "线 × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "要用线，选长纤维。要扩种，选多分蘖。安装农厨纪元后，两种亚麻都有自己的种子。机电纪元的亚麻收线，农厨纪元的亚麻收亚麻茎。"
+        },
+        {
+          "type": "paragraph",
+          "text": "品系稳定后，在制种田机收，多分蘖型每次出四袋，另一型出两袋。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "用作亲本可培育§<link;mhera:crop_corium#cross;皮革藤>、§<link;mhera:crop_eating_plant#cross;食人花>、§<link;mhera:crop_filter_cotton#cross;滤棉>、§<link;mhera:crop_resin_grass#cross;胶丝草>、§<link;mhera:crop_spidernip#cross;蛛丝花>。",
+            "§<link;mhera:crop_reference#fibers;纤维、树脂与果实>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -5,10 +5,14 @@ import com.machinera.mhera.api.crop.CropDefinition;
 import com.machinera.mhera.api.crop.CropEngine;
 import com.machinera.mhera.api.crop.CropEnvironment;
 import com.machinera.mhera.api.crop.CropGenome;
+import com.machinera.mhera.api.crop.CropLineage;
 import com.machinera.mhera.api.crop.CropRandom;
+import com.machinera.mhera.api.crop.CropRoutes;
 import com.machinera.mhera.api.crop.FrameDefinition;
 import com.machinera.mhera.api.crop.PlotSnapshot;
 import com.machinera.mhera.crop.CropGenomeCodec;
+import com.machinera.mhera.crop.CropMilestone;
+import com.machinera.mhera.progress.IndustrialProgress;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -32,6 +36,59 @@ final class CropPlot extends WorldSaveBase {
     int nutrients;
     int protection;
     int harvestSerial;
+    CropRoutes.Role role = CropRoutes.Role.PRODUCTION;
+    boolean oldHarvest;
+    boolean primed;
+    boolean charged;
+    int reserves;
+    int reserveTicks;
+    String breeder = "";
+    private String discovery = "";
+
+    // A breeder who left the server before sprouting can claim the entry on their next visit.
+    boolean claim(net.minecraft.world.entity.player.Player player) {
+        if (discovery.isEmpty() || !player.getUUID().toString().equals(breeder)) return false;
+        var parts = discovery.split("[|]", -1);
+        discovery = "";
+        setChanged();
+        if (parts.length == 3) {
+            BreedingJournal.record(player, parts[0], parts[1], parts[2], species);
+            IndustrialProgress.crops(
+                    player, CropMilestone.offspring(parts[0], parts[1], parts[2], species, genes));
+        }
+        return true;
+    }
+
+    boolean legacyRead;
+
+    int form() {
+        return CropLineage.form(species, genes);
+    }
+
+    void harvested() {
+        oldHarvest = false;
+        reserves = reserveTicks = growthPoints = 0;
+        harvestSerial++;
+        setChanged();
+    }
+
+    void syncRole(ServerLevel level) {
+        var state = getBlockState();
+        if (state.getValue(CropBlock.ROLE) != role.ordinal())
+            level.setBlock(
+                    worldPosition,
+                    state.setValue(CropBlock.ROLE, role.ordinal()),
+                    Block.UPDATE_CLIENTS);
+        setChanged();
+    }
+
+    boolean lift(ServerLevel level) {
+        return available()
+                && species() != null
+                && !species().weed()
+                && replace(level, "", CropGenome.EMPTY, 0, 0);
+    }
+
     private long revision;
     private long validatedRevision = -1;
     private boolean valid;
@@ -157,13 +214,14 @@ final class CropPlot extends WorldSaveBase {
 
     CropContext context(ServerLevel level) {
         return CropContext.lazy(
-                CropData.catalog(),
-                snapshot(),
-                () -> environment(level),
-                (x, y, z) -> {
-                    var other = nearby(level, x, y, z);
-                    return other == null ? null : other.snapshot();
-                });
+                        CropData.catalog(),
+                        snapshot(),
+                        () -> environment(level),
+                        (x, y, z) -> {
+                            var other = nearby(level, x, y, z);
+                            return other == null ? null : other.snapshot();
+                        })
+                .withSite(new CropSite(level, this));
     }
 
     private CropEnvironment environment(ServerLevel level) {
@@ -211,10 +269,18 @@ final class CropPlot extends WorldSaveBase {
             // A pack may extend an already planted legacy crop beyond AGE_7. Upgrade that one
             // plot lazily, preserving its exact state and the current harvest roll.
             int savedPoints = growthPoints, savedSerial = harvestSerial;
+            boolean savedOld = oldHarvest;
+            var savedRole = role;
+            int savedReserves = reserves, savedTicks = reserveTicks;
             if (replace(level, species, genes, scan, age())
                     && level.getBlockEntity(worldPosition) instanceof CropPlot moved) {
                 moved.growthPoints = savedPoints;
                 moved.harvestSerial = savedSerial;
+                moved.oldHarvest = savedOld;
+                moved.role = savedRole;
+                moved.syncRole(level);
+                moved.reserves = savedReserves;
+                moved.reserveTicks = savedTicks;
                 moved.setChanged();
                 if (moved.usesCarrier()) moved.grow(level, source);
             }
@@ -228,13 +294,46 @@ final class CropPlot extends WorldSaveBase {
             }
             var context = context(level);
             var result = CropEngine.breed(context, random);
+            var route = context.selectedRoute();
             if (result.produced()
                     && establish(level, result.speciesId(), result.genome(), 0, result.age())) {
+                if (route != null
+                        && !breeder.isEmpty()
+                        && route.result() != null
+                        && route.result().target().equals(result.speciesId())
+                        && route.parents().size() == 2
+                        && (!route.parents()
+                                        .get(0)
+                                        .speciesId()
+                                        .equals(route.parents().get(1).speciesId())
+                                || result.speciesId().startsWith("mhera:")
+                                        && CropLineage.stable(result.speciesId(), result.genome()))
+                        && level.getBlockEntity(worldPosition) instanceof CropPlot child) {
+                    child.discovery =
+                            String.join(
+                                    "|",
+                                    route.parents().get(0).speciesId(),
+                                    route.parents().get(1).speciesId(),
+                                    route.result().condition());
+                    child.setChanged();
+                    for (var player : level.getServer().getPlayerList().getPlayers())
+                        if (child.claim(player)) break;
+                }
                 CropEngine.committed(context, "breed");
             }
             return;
         }
         var context = context(level);
+        if (!oldHarvest
+                && CropEngine.storesHarvest(context.catalog(), species, form())
+                && ripe()
+                && reserves < 3) {
+            if (++reserveTicks >= 8) {
+                reserveTicks = 0;
+                reserves++;
+            }
+            setChanged();
+        }
         var result = CropEngine.grow(context, random);
         if (result.growthPoints() < 0
                 || result.nutrients() < 0
@@ -262,13 +361,37 @@ final class CropPlot extends WorldSaveBase {
         if (changed) {
             setChanged();
             CropEngine.committed(context, "grow");
+            if (species.equals("mhera:ender_blossom")
+                    && context.plot().age() < result.age()
+                    && ripe()) {
+                // Evaluate only the adjacent last-stage buds. Dark or vetoed plots stay unchanged.
+                for (var face : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                    var other = nearby(level, face.getStepX(), 0, face.getStepZ());
+                    if (other == null
+                            || !species.equals(other.speciesId())
+                            || other.age() != species().maxAge() - 1) continue;
+                    var bud = other.context(level);
+                    var bloom = CropEngine.grow(bud, random);
+                    if (bloom.age() == species().maxAge() && other.setStage(level, bloom.age())) {
+                        other.growthPoints = bloom.growthPoints();
+                        other.nutrients = bloom.nutrients();
+                        other.hydration = bloom.hydration();
+                        other.protection = bloom.protection();
+                        other.setChanged();
+                        CropEngine.committed(bud, "grow");
+                    }
+                }
+            }
         }
     }
 
     boolean setStage(ServerLevel level, int next) {
         var def = species();
         if (def == null || next < 0 || next > def.maxAge()) return false;
-        if (next == age()) return true;
+        if (next == age()) {
+            if (next == def.maxAge() && !oldHarvest) CropEffects.refresh(level, this);
+            return true;
+        }
         if (usesCarrier()) {
             stage = next;
         } else if (next <= 7) {
@@ -278,6 +401,7 @@ final class CropPlot extends WorldSaveBase {
                     Block.UPDATE_CLIENTS)) return false;
         } else return false;
         setChanged();
+        CropEffects.refresh(level, this);
         return true;
     }
 
@@ -336,6 +460,13 @@ final class CropPlot extends WorldSaveBase {
             return false;
         if (!(level.getBlockEntity(worldPosition) instanceof CropPlot placed)) return false;
         placed.frame = frame;
+        placed.oldHarvest = false;
+        placed.charged = false;
+        placed.role = CropRoutes.Role.PRODUCTION;
+        placed.reserves = placed.reserveTicks = 0;
+        placed.breeder = breeder;
+        placed.discovery = species.equals(id) ? discovery : "";
+        placed.primed = primed && !id.equals("mhera:blazereed");
         placed.validatedRevision = -1;
         placed.material = material;
         placed.second = second;
@@ -361,6 +492,7 @@ final class CropPlot extends WorldSaveBase {
         drops.add(CropFrames.refund(primary, two && primary.equals(other) ? 2 : 1));
         if (two && !primary.equals(other)) drops.add(CropFrames.refund(other, 1));
         if (plot != null) {
+            if (plot.primed) drops.add(new ItemStack(net.minecraft.world.item.Items.BLAZE_POWDER));
             if (plot.unreadable.isEmpty()) drops.addAll(CropActions.broken(plot));
             else {
                 var bag = new ItemStack(WorldNative.item("mhera:crop_seed_bag"));
@@ -383,6 +515,13 @@ final class CropPlot extends WorldSaveBase {
         number(out, "storageWeedEX", protection);
         number(out, "cropStage", age());
         number(out, "harvestSerial", harvestSerial);
+        number(out, "cropVersion", 1);
+        number(out, "oldHarvest", oldHarvest ? 1 : 0);
+        number(out, "breedingRole", role.ordinal());
+        number(out, "dayCharge", charged ? 1 : 0);
+        number(out, "primed", primed ? 1 : 0);
+        number(out, "reserves", reserves);
+        number(out, "reserveTicks", reserveTicks);
     }
 
     @Override
@@ -401,11 +540,25 @@ final class CropPlot extends WorldSaveBase {
         protection = integer(in, "storageWeedEX");
         stage = integer(in, "cropStage");
         harvestSerial = integer(in, "harvestSerial");
+        legacyRead = integer(in, "cropVersion") == 0;
+        oldHarvest =
+                legacyRead ? CropLegacy.wasMature(species, age()) : integer(in, "oldHarvest") == 1;
+        int savedRole = integer(in, "breedingRole");
+        role =
+                savedRole >= 0 && savedRole < CropRoutes.Role.values().length
+                        ? CropRoutes.Role.values()[savedRole]
+                        : CropRoutes.Role.PRODUCTION;
+        charged = integer(in, "dayCharge") == 1;
+        primed = integer(in, "primed") == 1;
+        reserves = Math.max(0, Math.min(3, integer(in, "reserves")));
+        reserveTicks = Math.max(0, Math.min(7, integer(in, "reserveTicks")));
     }
 
     @Override
     void writeStrings(BiConsumer<String, String> out) {
         out.accept("cropFrame", frame);
+        out.accept("cropBreeder", breeder);
+        if (!discovery.isEmpty()) out.accept("cropDiscovery", discovery);
         out.accept("cropPrimary", material);
         out.accept("cropSecondary", second);
         if (!unreadable.isEmpty()) out.accept("cropSeed", unreadable);
@@ -418,6 +571,8 @@ final class CropPlot extends WorldSaveBase {
     @Override
     void readStrings(Function<String, String> in) {
         validatedRevision = -1;
+        breeder = in.apply("cropBreeder");
+        discovery = in.apply("cropDiscovery");
         String savedFrame = in.apply("cropFrame");
         if (CropGenomeCodec.validId(savedFrame)) frame = savedFrame;
         String primary = in.apply("cropPrimary");
@@ -432,6 +587,7 @@ final class CropPlot extends WorldSaveBase {
             return;
         }
         species = record.speciesId();
+        if (legacyRead) oldHarvest = CropLegacy.wasMature(species, age());
         genes = record.genes();
         scan = record.scan();
     }

@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 80,
   "title": "Weed",
-  "summary": "Invasive plant that spawns on untended Crop Sticks or high-Growth, low-Resistance crops; clear with empty hands or herbicide, and macerate 32 Weed into 1 Bio Chaff.",
+  "summary": "Weeds can spread from empty sticks to nearby production plants. Clear by hand and macerate 32 weeds into one Bio Chaff.",
   "icon": "mhera:weed",
   "tags": [
     "weed",
@@ -11,7 +11,8 @@
     "bio chaff"
   ],
   "item_bindings": [
-    "mhera:weed"
+    "mhera:weed",
+    "mhera:weed_crop"
   ],
   "sections": [
     {
@@ -20,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Untended §<item;mhera:crop_stick> frames (especially double-stick crossbreeding frames) or high-Growth, low-Resistance plants without herbicide protection can sprout Weed that spreads to neighboring crops. Clear it by right-clicking with an empty hand or applying §<link;mhera:sodium_chlorate_solution#overview;Sodium Chlorate Solution> or §<link;mhera:organic_herbicide#overview;Organic Herbicide>. In a Macerator, 32 §<item;mhera:weed> grind into 1 §<item;mhera:bio_chaff>, and Weed also composts at a 65% chance."
+          "text": "Empty ordinary frames can grow weeds. Weeds spread to unprotected neighbors with low resistance. Lattices, marked parents and seed mothers are protected. Clear weeds by hand or grow a mature weed-trapping Eating Plant next to them. Macerate 32 weeds into one bio chaff."
         },
         {
           "type": "machine_recipe",
@@ -44,6 +45,10 @@
           "fluid_output": "",
           "progress_style": "macerate",
           "energy_unit": "FE"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_care#overview;Field care>  ·  §<link;mhera:crop_troubleshooting#overview;Troubleshooting>"
         }
       ]
     }

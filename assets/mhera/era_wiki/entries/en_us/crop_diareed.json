@@ -1,0 +1,98 @@
+{
+  "id": "crop_diareed",
+  "category": "crop_minerals",
+  "order": 60,
+  "title": "Diareed",
+  "summary": "Harvest Tiny Pile of Diamond Dust or Diamond. Compare Powder and Whole crystal and check growing conditions.",
+  "icon": "minecraft:diamond",
+  "tags": [
+    "Diareed",
+    "Powder",
+    "Whole crystal",
+    "Tiny Pile of Diamond Dust",
+    "Diamond",
+    "crossbreeding",
+    "diareed"
+  ],
+  "item_bindings": [
+    "mhera:diareed_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Diareed has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_blazereed#overview;Blazereed> and §<link;mhera:crop_aurelia#overview;Aurelia> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Block of Diamond directly under the middle farmland block, two blocks below the crossing."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. Keep Block of Diamond under the farmland at every stage. Blocks tagged c:storage_blocks/diamond also support growth."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Powder",
+              "Tiny Pile of Diamond Dust × 1",
+              "0"
+            ],
+            [
+              "Whole crystal",
+              "Diamond × 1",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Powder needs three times the usual growth points per stage. Whole crystal needs 24 times as many as a normal crop and stops whenever the stick runs out of water or nutrients. Both forms yield one item per harvest regardless of Gain."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:diamond_dust#overview;Tiny Pile of Diamond Dust>",
+            "§<link;mhera:crop_reference#minerals;Metals and diamonds>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

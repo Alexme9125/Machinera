@@ -19,6 +19,7 @@ public final class CropEngine {
         r.growth("mhera:default_growth", params -> CropEngine::defaultGrowth);
         r.growth("mhera:fixed_points", params -> (ctx, random) -> growth(ctx, random, true));
         r.breeding("mhera:default_breeding", params -> CropEngine::defaultBreeding);
+        r.breeding("mhera:directed", params -> CropRoutes::directed);
         r.breeding("mhera:fixed_cross", CropEngine::fixedCross);
         r.inheritance("mhera:default_inheritance", params -> CropEngine::defaultInheritance);
         r.harvest("mhera:default_harvest", params -> CropEngine::defaultHarvest);
@@ -125,11 +126,13 @@ public final class CropEngine {
         var env = ctx.environment();
         boolean support =
                 plant.support == null && plant.supportTag == null
-                        || age < crop.maxAge() - 1
+                        || age < crop.maxAge() - 1 && !crop.id().equals("mhera:diareed")
                         || plant.support != null && plant.support.equals(env.substrate())
                         || plant.supportTag != null && env.substrateTag().test(plant.supportTag);
         boolean eligible =
                 env.light() >= plant.minLight && env.light() <= plant.maxLight && support;
+        boolean cultivar = crop.traits().contains(CropLineage.FORM);
+        if (cultivar && !fixed) eligible = CropProduction.eligible(ctx, eligible, support);
         for (var modifier : catalog.modifiers) eligible = modifier.canGrow(ctx, eligible);
         GrowthResult.Propagation spread = null;
         if (age < crop.maxAge() && !ripe(catalog, plot) && eligible) {
@@ -140,7 +143,15 @@ public final class CropEngine {
                             + (plot.hydration() > 0 ? 4 : 0);
             int increase = suitability + attribute(crop, plot, "mhera:growth") + random.nextInt(5);
             int requirement = fixed ? plant.points : 12 + crop.tier() * 4 + age * 2;
+            if (cultivar && !fixed) requirement = CropProduction.threshold(ctx, requirement);
             points = (int) Math.min(Integer.MAX_VALUE, (long) points + increase);
+            if (crop.id().equals("mhera:ender_blossom")
+                    && cultivar
+                    && !fixed
+                    && age == crop.maxAge() - 1
+                    && ctx.neighbors().stream()
+                            .anyMatch(n -> crop.id().equals(n.speciesId()) && ripe(catalog, n)))
+                points = Math.max(requirement, points);
             if (points >= requirement) {
                 points -= requirement;
                 age++;
@@ -148,7 +159,11 @@ public final class CropEngine {
         } else if (crop.weed() && protection == 0 && random.nextInt(5) == 0) {
             int i = random.nextInt(4);
             var neighbor = ctx.cardinal(i);
-            if (neighbor != null && neighbor.protection() == 0) {
+            if (neighbor != null
+                    && neighbor.protection() == 0
+                    && (catalog.routes.isEmpty() || !neighbor.crossed())
+                    && ctx.site().role(CropContext.dx(i), CropContext.dz(i))
+                            == CropRoutes.Role.PRODUCTION) {
                 var next = catalog.species(neighbor.speciesId());
                 if (empty(neighbor)
                         || (next != null
@@ -186,6 +201,7 @@ public final class CropEngine {
 
     /** Resolves a breeding attempt before applying any built-in eligibility or chance checks. */
     public static BreedingResult breed(CropContext ctx, CropRandom random) {
+        ctx.selected(null);
         if (!empty(ctx.plot())) return BreedingResult.NONE;
         var behavior = ctx.catalog().rules.breeding.select(ctx, null, random);
         if (behavior == null) return BreedingResult.NONE;
@@ -299,7 +315,7 @@ public final class CropEngine {
         };
     }
 
-    private static BreedingResult offspring(
+    static BreedingResult offspring(
             CropContext ctx, List<PlotSnapshot> parents, String target, CropRandom random) {
         var definition = ctx.catalog().species(target);
         if (definition == null || !definition.available()) return BreedingResult.NONE;
@@ -328,7 +344,26 @@ public final class CropEngine {
     public static CropGenome defaultInheritance(
             CropContext ctx, List<PlotSnapshot> parents, String target, CropRandom random) {
         var result = new TreeMap<String, String>();
-        for (String key : ctx.catalog().species(target).traits()) {
+        var traits = ctx.catalog().species(target).traits();
+        if (parents.size() == 2 && traits.contains(CropLineage.FORM)) {
+            var a = parents.get(0);
+            var b = parents.get(1);
+            result.putAll(
+                    CropLineage.cross(
+                                    target,
+                                    a.speciesId(),
+                                    a.genome(),
+                                    b.speciesId(),
+                                    b.genome(),
+                                    random,
+                                    traits.contains(CropLineage.FLAVOR)
+                                            ? ctx.environment().substrate()
+                                            : null)
+                            .values());
+            result.keySet().retainAll(traits);
+        }
+        for (String key : traits) {
+            if (result.containsKey(key)) continue;
             result.put(key, ctx.catalog().codec(key).mix(ctx.catalog(), parents, random));
         }
         return new CropGenome(result);
@@ -356,7 +391,12 @@ public final class CropEngine {
             return new HarvestResult(List.of(), plant.regrow, seed);
         var outputs = plant.outputs;
         if (plant.scaleGain) {
-            int count = Math.min(16, 1 + attribute(crop, plot, "mhera:gain") / 2);
+            int count =
+                    Math.min(
+                            16,
+                            1
+                                    + attribute(crop, plot, "mhera:gain")
+                                            / (ctx.site().oldHarvest() ? 2 : plant.gainStep));
             outputs =
                     outputs.stream()
                             .map(
@@ -365,7 +405,24 @@ public final class CropEngine {
                                                     o.item(), Math.min(4096, count * o.count())))
                             .toList();
         }
-        return new HarvestResult(outputs, plant.regrow, seed);
+        return CropProduction.harvest(ctx, new HarvestResult(outputs, plant.regrow, seed));
+    }
+
+    /** A valid, stable mother yields two bags, or four for its prolific seed form. */
+    public static int seedYield(CropCatalog catalog, PlotSnapshot plot) {
+        if (plot.speciesId() == null
+                || !catalog.available(plot.speciesId(), plot.genome())
+                || !CropLineage.stable(plot.speciesId(), plot.genome())) return 0;
+        return catalog.plants.get(plot.speciesId()).seedForm
+                        == CropLineage.form(plot.speciesId(), plot.genome())
+                ? 4
+                : 2;
+    }
+
+    /** True for cultivars that can be left ripe to accumulate a later harvest. */
+    public static boolean storesHarvest(CropCatalog catalog, String speciesId, int form) {
+        var plant = catalog.plants.get(speciesId);
+        return form > 0 && plant != null && plant.lateForm == form;
     }
 
     /** Offers an action preview to each modifier, stopping on the first veto. */

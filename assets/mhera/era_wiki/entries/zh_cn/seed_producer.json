@@ -1,0 +1,52 @@
+{
+  "id": "seed_producer",
+  "category": "world_machines",
+  "order": 102,
+  "title": "专用制种机",
+  "summary": "保留稳定样本，消耗电力、水和肥浆，每批制取四袋同品系种子。",
+  "icon": "mhera:seed_producer",
+  "tags": [
+    "专用制种机",
+    "制种",
+    "育种",
+    "扩种"
+  ],
+  "item_bindings": [
+    "mhera:seed_producer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "用途与消耗",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:seed_producer>接受全部性状都已稳定的种子袋。每批工作 128 刻，每刻消耗 128 FE，共 16,384 FE。整批完成时扣除 1,000 mB 水和 400 mB §<link;mhera:fertilizer_slurry#overview;肥浆>，产出四袋保留原有性状、鉴定等级和选育进度的种子。种下后仍需满足该作物的生产条件。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:seed_producer",
+          "title": "专用制种机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "操作与自动化",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "从§<link;mhera:seed_sorter#overview;种子分选机>选出样本，手动放入左侧样本槽。机器不消耗样本，管道也不能取走或替换它。换用品系不同的样本会重新开始制种。",
+            "机器能储存 240,000 FE，水和肥浆各有一只 4,000 mB 的储罐。用流体管道供液，或把桶、流体单元放入对应储罐下方的槽位。空容器从下方两格返还。",
+            "种子从中间三格输出，同品系且鉴定等级一致的种子可以堆叠。缺电、缺液、输出栏放不下整批种子或收到红石信号时会暂停，条件恢复后继续。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_automation#overview;分选与制种>"
+        }
+      ]
+    }
+  ]
+}
