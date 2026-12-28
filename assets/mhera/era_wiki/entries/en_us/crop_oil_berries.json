@@ -45,7 +45,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_blackthorn#cross;Blackthorn>, §<link;mhera:crop_bobs_yer_uncle_ranks_berries#cross;Bobs-Yer-Uncle-Ranks Berries>."
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_blackthorn#cross;Blackthorn> and §<link;mhera:crop_bobs_yer_uncle_ranks_berries#cross;Bobs-Yer-Uncle-Ranks Berries>."
         }
       ]
     },
@@ -67,12 +67,12 @@
           "rows": [
             [
               "Heavy fruit",
-              "Oil Berry × 3–18",
+              "Oil Berry × 3-18",
               "0"
             ],
             [
               "Early fruit",
-              "Oil Berry × 1–16",
+              "Oil Berry × 1-16",
               "0"
             ]
           ]

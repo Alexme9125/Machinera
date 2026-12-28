@@ -24,11 +24,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Sneak and right-click a plant to cycle roles. One bar marks the main parent, two bars the pollen parent and a sprout a seed mother. Harvesters skip parents. Unstable plants cannot produce seed batches."
+          "text": "Sneak and right-click a plant to cycle roles. One bar marks the main parent, two bars the pollen parent, and a sprout a seed plant. Crop Harvesters skip parents. Unstable plants cannot produce seed batches."
         },
         {
           "type": "paragraph",
-          "text": "Use the analyzer on an empty lattice to check its parents and conditions. Sneak to request a clue. Successful crosses record the parents and conditions. With no seed bag in the other hand, sneak and use the analyzer in air to read your journal."
+          "text": "Use the Cropnalyzer on an empty crossing to check its parents and conditions. Sneak to request a clue. Successful crosses record the parents and conditions. With no seed bag in the other hand, sneak and use the Cropnalyzer in air to read your journal."
         },
         {
           "type": "table",

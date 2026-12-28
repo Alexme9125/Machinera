@@ -69,12 +69,12 @@
           "rows": [
             [
               "Cyan",
-              "Cyan Dye × 1–16",
+              "Cyan Dye × 1-16",
               "0"
             ],
             [
               "Magenta",
-              "Magenta Dye × 1–16",
+              "Magenta Dye × 1-16",
               "0"
             ]
           ]
@@ -92,7 +92,7 @@
         {
           "type": "bullets",
           "items": [
-            "Use this parent to breed §<link;mhera:crop_drought_flower#cross;Drought Bloom>, §<link;mhera:crop_field_bell#cross;Field Bell>.",
+            "Use this parent to breed §<link;mhera:crop_drought_flower#cross;Drought Bloom> and §<link;mhera:crop_field_bell#cross;Field Bell>.",
             "§<link;mhera:crop_reference#garden;Flowers and field sensors>",
             "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
           ]

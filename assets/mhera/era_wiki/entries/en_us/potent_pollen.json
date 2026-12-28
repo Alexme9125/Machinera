@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 145,
   "title": "Long-lasting Weedkiller Pollen",
-  "summary": "Harvest from persistent-pollen Venomilia. One dose supplies 200 points of weed protection on a crop stick.",
+  "summary": "Harvested from Persistent pollen Venomilia; clears weeds and fills Crop Stick protection to 200.",
   "icon": "mhera:potent_pollen",
   "tags": [
     "Long-lasting Weedkiller Pollen",
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Harvest from persistent-pollen Venomilia. One dose supplies 200 points of weed protection on a crop stick."
+          "text": "Harvested from the Persistent pollen form of §<link;mhera:crop_venomilia#production;Venomilia>. Use one on a §<link;mhera:crop_stick#overview;Crop Stick> to clear any weed and fill weed protection to 200."
         },
         {
           "type": "paragraph",

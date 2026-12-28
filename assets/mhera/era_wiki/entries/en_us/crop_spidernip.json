@@ -45,7 +45,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_corium#cross;Corium>, §<link;mhera:crop_eating_plant#cross;Eating Plant>."
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_corium#cross;Corium> and §<link;mhera:crop_eating_plant#cross;Eating Plant>."
         }
       ]
     },
@@ -67,12 +67,12 @@
           "rows": [
             [
               "Many eyes",
-              "Spider Eye × 3–18",
+              "Spider Eye × 3-18",
               "0"
             ],
             [
               "Webbing",
-              "Spider Eye × 1–16",
+              "Spider Eye × 1-16",
               "0"
             ]
           ]

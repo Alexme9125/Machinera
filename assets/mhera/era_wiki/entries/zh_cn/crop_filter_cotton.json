@@ -39,7 +39,7 @@
         },
         {
           "type": "paragraph",
-          "text": "把沙砾放在中间那块耕地的正下方，距离交叉架两格。"
+          "text": "把沙砾放在中间耕地正下方，距离交叉架两格。"
         },
         {
           "type": "paragraph",
@@ -65,19 +65,19 @@
           "rows": [
             [
               "丰絮",
-              "滤棉絮 × 3–18",
+              "滤棉絮 × 3-18",
               "0"
             ],
             [
               "再生",
-              "滤棉絮 × 1–16",
+              "滤棉絮 × 1-16",
               "2"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "用滤棉絮围住一根线制作§<link;mhera:wash_filter#overview;洗矿滤芯>。装入洗矿机升级槽，每批用一片，耗水减半。"
+          "text": "四份滤棉絮围住一根线可合成 16 片§<link;mhera:wash_filter#overview;洗矿滤芯>。装入§<link;mhera:ore_washing_plant#overview;洗矿机>升级槽后，每批洗矿消耗一片，耗水减半。"
         }
       ]
     },

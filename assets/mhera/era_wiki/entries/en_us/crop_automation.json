@@ -20,11 +20,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Place a Crop-Matron and a Crop Harvester side by side near the field center. Each reaches four blocks horizontally in either direction and one block above or below. Keep production plants in the overlap and crossings outside the harvester’s reach so new offspring can ripen undisturbed."
+          "text": "Place a Crop-Matron and a Crop Harvester side by side near the field center. Each reaches four blocks horizontally in either direction and one block above or below. Keep production plants in the overlap and crossings outside the Crop Harvester's reach so new offspring can ripen undisturbed."
         },
         {
           "type": "paragraph",
-          "text": "Sneak and right-click a plant with the Cropnalyzer to change roles. The harvester skips both marked parents while the Crop-Matron still tends them. Only stable plants can enter seed production."
+          "text": "Sneak and right-click a plant with the Cropnalyzer to change roles. The Crop Harvester skips both marked parents while the Crop-Matron still tends them. Only stable plants can enter seed production."
         },
         {
           "type": "paragraph",
@@ -78,8 +78,8 @@
         {
           "type": "bullets",
           "items": [
-            "In the field, mark stable plants for seed production. At maturity the harvester spends 124 FE for two bags and resets the plant to stage 0. Many shoots Flax and Division Ferru yield four bags.",
-            "In a Seed Producer, insert a stable bag manually and supply water and slurry. The sample stays in place. Each batch runs for 128 ticks at 128 FE/t and consumes 1,000 mB water and 400 mB slurry when four bags are ready.",
+            "In the field, mark stable plants for seed production. At maturity the Crop Harvester spends 124 FE for two bags and resets the plant to stage 0. Many shoots Flax and Division Ferru yield four bags.",
+            "In a Seed Producer, insert a stable bag manually and supply water and Fertilizer Slurry. The sample stays in place. Each batch runs for 128 ticks at 128 FE/t and consumes 1,000 mB water and 400 mB Fertilizer Slurry when four bags are ready.",
             "The machines sort and multiply seed. To advance a trait, choose parents and raise the next generation on a crossing."
           ]
         },

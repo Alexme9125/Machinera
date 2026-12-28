@@ -84,7 +84,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Mark parents before starting a harvester. Let a sorter separate promising seed bags, then choose the next two parents yourself. Stable lines can supply seed in the field or in a machine."
+          "text": "Mark parents before starting a Crop Harvester. Let a Seed Sorter separate promising seed bags, then choose the next two parents yourself. Stable lines can supply seed in the field or in a Seed Producer."
         },
         {
           "type": "paragraph",

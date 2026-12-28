@@ -68,12 +68,12 @@
           "rows": [
             [
               "Heavy ear",
-              "Redstone Dust × 3–18",
+              "Redstone Dust × 3-18",
               "2"
             ],
             [
               "Ripe signal",
-              "Redstone Dust × 1–16",
+              "Redstone Dust × 1-16",
               "2"
             ]
           ]
@@ -91,7 +91,7 @@
         {
           "type": "bullets",
           "items": [
-            "Use this parent to breed §<link;mhera:crop_aurelia#cross;Aurelia>, §<link;mhera:crop_cyprium#cross;Cyprium>, §<link;mhera:crop_drought_flower#cross;Drought Bloom>, §<link;mhera:crop_ferru#cross;Ferru>, §<link;mhera:crop_field_bell#cross;Field Bell>, §<link;mhera:crop_plumbiscus#cross;Plumbiscus>, §<link;mhera:crop_stagnium#cross;Stagnium>.",
+            "Use this parent to breed §<link;mhera:crop_aurelia#cross;Aurelia>, §<link;mhera:crop_cyprium#cross;Cyprium>, §<link;mhera:crop_drought_flower#cross;Drought Bloom>, §<link;mhera:crop_ferru#cross;Ferru>, §<link;mhera:crop_field_bell#cross;Field Bell>, §<link;mhera:crop_plumbiscus#cross;Plumbiscus>, and §<link;mhera:crop_stagnium#cross;Stagnium>.",
             "§<link;mhera:crop_reference#garden;Flowers and field sensors>",
             "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
           ]

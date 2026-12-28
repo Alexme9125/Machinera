@@ -45,7 +45,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Keep both parents at light level 9–12 so the mushroom and its partner can both grow."
+          "text": "Keep both parents at light level 9 to 12 so the mushroom and its partner can both grow."
         },
         {
           "type": "paragraph",
@@ -71,19 +71,19 @@
           "rows": [
             [
               "Large tubers",
-              "Terra Wart × 2–17",
+              "Terra Wart × 2-17",
               "0"
             ],
             [
               "Many buds",
-              "Terra Wart × 1–16",
+              "Terra Wart × 1-16",
               "1"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "You can plant a harvested Terra Wart directly. To keep the selected traits, use shears and replant the seed bag."
+          "text": "Large tubers needs three quarters of the usual growth points per stage. You can plant a harvested Terra Wart directly. To keep selected traits, use shears and replant the seed bag."
         }
       ]
     },
@@ -94,7 +94,7 @@
         {
           "type": "bullets",
           "items": [
-            "Use this parent to breed §<link;mhera:crop_ender_blossom#cross;Ender Blossom>, §<link;mhera:crop_tearstalks#cross;Tearstalks>.",
+            "Use this parent to breed §<link;mhera:crop_ender_blossom#cross;Ender Blossom> and §<link;mhera:crop_tearstalks#cross;Tearstalks>.",
             "§<link;mhera:terra_wart#overview;Terra Wart>",
             "§<link;mhera:crop_reference#exotic;Warts and exotic crops>",
             "§<link;mhera:crop_breeding#overview;Crop breeding guide>"

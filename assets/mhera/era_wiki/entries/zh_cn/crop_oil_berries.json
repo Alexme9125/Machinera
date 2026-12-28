@@ -41,11 +41,11 @@
         },
         {
           "type": "paragraph",
-          "text": "把砂岩放在中间那块耕地的正下方，距离交叉架两格。"
+          "text": "把砂岩放在中间耕地正下方，距离交叉架两格。"
         },
         {
           "type": "paragraph",
-          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_blackthorn#cross;黑刺李>、§<link;mhera:crop_bobs_yer_uncle_ranks_berries#cross;鲍勃叔叔浆果>。"
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_blackthorn#cross;黑刺李>或§<link;mhera:crop_bobs_yer_uncle_ranks_berries#cross;鲍勃叔叔浆果>。"
         }
       ]
     },
@@ -67,12 +67,12 @@
           "rows": [
             [
               "丰果",
-              "油浆果 × 3–18",
+              "油浆果 × 3-18",
               "0"
             ],
             [
               "早收",
-              "油浆果 × 1–16",
+              "油浆果 × 1-16",
               "0"
             ]
           ]

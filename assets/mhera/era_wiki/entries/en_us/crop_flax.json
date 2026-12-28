@@ -68,12 +68,12 @@
           "rows": [
             [
               "Long fiber",
-              "String × 3–18",
+              "String × 3-18",
               "0"
             ],
             [
               "Many shoots",
-              "String × 1–16",
+              "String × 1-16",
               "0"
             ]
           ]
@@ -95,7 +95,7 @@
         {
           "type": "bullets",
           "items": [
-            "Use this parent to breed §<link;mhera:crop_corium#cross;Corium>, §<link;mhera:crop_eating_plant#cross;Eating Plant>, §<link;mhera:crop_filter_cotton#cross;Filter Cotton>, §<link;mhera:crop_resin_grass#cross;Resin Grass>, §<link;mhera:crop_spidernip#cross;Spidernip>.",
+            "Use this parent to breed §<link;mhera:crop_corium#cross;Corium>, §<link;mhera:crop_eating_plant#cross;Eating Plant>, §<link;mhera:crop_filter_cotton#cross;Filter Cotton>, §<link;mhera:crop_resin_grass#cross;Resin Grass>, and §<link;mhera:crop_spidernip#cross;Spidernip>.",
             "§<link;mhera:crop_reference#fibers;Fibers, resin and fruit>",
             "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
           ]

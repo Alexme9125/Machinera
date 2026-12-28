@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Flavor is available with Cultivera installed. Machinera’s own crops need only Growth, Gain, Resistance and Specialization to stabilize. Plain crops still yield normal harvests."
+          "text": "Flavor is available with Cultivera installed. Machinera's own crops need only Growth, Gain, Resistance, and Specialization to stabilize. Plain crops still yield normal harvests."
         },
         {
           "type": "paragraph",
@@ -68,11 +68,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Flavor and specialization each have their own three-generation progress. Flavored ingredients can be picked before stabilization. Batch propagation requires any selected flavor to be stable. A fully scanned flavored reference in the sorter selects both species and flavor."
+          "text": "Flavor and specialization each have their own three-generation progress. Flavored ingredients can be picked before stabilization. Batch propagation requires any selected flavor to be stable. A fully scanned flavored reference in the Seed Sorter selects both species and flavor."
         },
         {
           "type": "paragraph",
-          "text": "Store the ingredients for each flavor separately. With Cultivera installed, search for “Field breeding” and “Brewing guide” to look up field pollination, barrels and food pairings."
+          "text": "Store the ingredients for each flavor separately. With Cultivera installed, search for \"Field breeding\" and \"Brewing guide\" to look up field pollination, barrels, and food pairings."
         },
         {
           "type": "paragraph",

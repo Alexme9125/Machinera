@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 144,
   "title": "洗矿滤芯",
-  "summary": "放入洗矿机升级槽。",
+  "summary": "洗矿机消耗性升级件，每批洗矿消耗一片并使耗水量减半。",
   "icon": "mhera:wash_filter",
   "tags": [
     "洗矿滤芯",
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "放入洗矿机升级槽。每完成一批洗矿消耗一片，净耗水量减半，余数向上取整。输出阻塞时不消耗滤芯。"
+          "text": "放入§<link;mhera:ore_washing_plant#overview;洗矿机>升级槽使用。每完成一批洗矿消耗一片，净耗水量减半（奇数向上取整）。输出阻塞时不消耗滤芯。"
         },
         {
           "type": "recipe",

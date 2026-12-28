@@ -45,7 +45,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_eating_plant#cross;Eating Plant>, §<link;mhera:crop_spidernip#cross;Spidernip>."
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_eating_plant#cross;Eating Plant> and §<link;mhera:crop_spidernip#cross;Spidernip>."
         }
       ]
     },
@@ -67,23 +67,23 @@
           "rows": [
             [
               "Bushy",
-              "Leather × 2–17",
+              "Leather × 2-17",
               "0"
             ],
             [
               "Climbing",
-              "Leather × 1–16",
+              "Leather × 1-16",
               "0"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "The table assumes no support. Stack one to three fences or iron bars directly above the plant. Both forms then regrow from stage 2. Bushy yields 2–4 leather and Climbing yields 1–3 plus the support height. At stage 2, pick a supported Climbing plant by hand for one leather and leave it at stage 1."
+          "text": "The table assumes no support. Stack one to three fences or iron bars directly above the plant. Both forms then regrow from stage 2. Bushy yields 2 to 4 leather and Climbing yields 1 to 3 plus the support height. At stage 2, pick a supported Climbing plant by hand for one leather and leave it at stage 1."
         },
         {
           "type": "paragraph",
-          "text": "Supported plants use three yield bands. Gain 0–11, 12–23 and 24–31 give the low, middle and high counts, respectively."
+          "text": "Supported plants use three yield bands: Gain 0 to 11 gives the low count, 12 to 23 the middle count, and 24 to 31 the high count."
         }
       ]
     },

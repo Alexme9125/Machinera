@@ -42,7 +42,7 @@
         },
         {
           "type": "paragraph",
-          "text": "把红色羊毛放在中间那块耕地的正下方，距离交叉架两格。"
+          "text": "把红色羊毛放在中间耕地正下方，距离交叉架两格。"
         },
         {
           "type": "paragraph",
@@ -50,7 +50,7 @@
         },
         {
           "type": "paragraph",
-          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_corpse_plant#cross;腐尸草>、§<link;mhera:crop_egg_plant#cross;鸡蛋花>。"
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_corpse_plant#cross;腐尸草>或§<link;mhera:crop_egg_plant#cross;鸡蛋花>。"
         }
       ]
     },
@@ -72,12 +72,12 @@
           "rows": [
             [
               "薄瓣",
-              "生猪排 × 1–16",
+              "生猪排 × 1-16",
               "0"
             ],
             [
               "厚瓣",
-              "生猪排 × 3–48",
+              "生猪排 × 3-48",
               "0"
             ]
           ]

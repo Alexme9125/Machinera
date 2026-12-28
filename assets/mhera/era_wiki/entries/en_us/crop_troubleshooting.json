@@ -3,7 +3,7 @@
   "category": "crop_guide",
   "order": 90,
   "title": "Crop breeding troubleshooting",
-  "summary": "Use the analyzer to find out why a crossing is empty, a plant is stuck or a machine is not producing seeds.",
+  "summary": "Use the Cropnalyzer to find out why a crossing is empty, a plant is stuck, or a machine is not producing seeds.",
   "icon": "minecraft:shears",
   "tags": [
     "missing",
@@ -74,7 +74,7 @@
           "items": [
             "Check the current and ripe stages. Mushrooms dislike bright light. Most other crops need light level 9 or higher.",
             "If the last stage stalls, read the production section of the species page. Check the support below the farmland, the weather and direct daylight.",
-            "Wet farmland does not fill the stick’s water store. Refill both water and nutrients if the line requires a steady supply."
+            "Wet farmland does not fill the Crop Stick's water store. Refill both water and nutrients if the line requires a steady supply."
           ]
         },
         {
@@ -90,9 +90,9 @@
         {
           "type": "bullets",
           "items": [
-            "Harvesters skip marked parents. Seed plants yield bags. Some late crops wait for reserves. Check power and space for the entire harvest.",
-            "Check the sorter’s top outlet for new traits. Verify the reference, flavor and minimum values. Supply enough energy for all missing scans at once.",
-            "Check stability on every trait. Scan level 4 only reveals the values. Supply water and slurry for a full batch and remove any redstone pause signal."
+            "Crop Harvesters skip marked parents. Seed plants yield bags. Some late crops wait for reserves. Check power and space for the entire harvest.",
+            "Check the Seed Sorter's top outlet for new traits. Verify the reference, flavor, and minimum values. Supply enough energy for all missing scans at once.",
+            "For the Seed Producer, check stability on every trait. Scan level 4 only reveals the values. Supply water and Fertilizer Slurry for a full batch and remove any redstone pause signal."
           ]
         },
         {

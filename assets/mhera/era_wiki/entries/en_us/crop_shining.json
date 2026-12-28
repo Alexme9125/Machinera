@@ -67,12 +67,12 @@
           "rows": [
             [
               "Dust-rich",
-              "Glowstone Dust × 3–18",
+              "Glowstone Dust × 3-18",
               "0"
             ],
             [
               "Night light",
-              "Glowstone Dust × 1–16",
+              "Glowstone Dust × 1-16",
               "0"
             ]
           ]
@@ -90,7 +90,7 @@
         {
           "type": "bullets",
           "items": [
-            "Use this parent to breed §<link;mhera:crop_ender_blossom#cross;Ender Blossom>, §<link;mhera:crop_tearstalks#cross;Tearstalks>.",
+            "Use this parent to breed §<link;mhera:crop_ender_blossom#cross;Ender Blossom> and §<link;mhera:crop_tearstalks#cross;Tearstalks>.",
             "§<link;mhera:crop_reference#garden;Flowers and field sensors>",
             "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
           ]

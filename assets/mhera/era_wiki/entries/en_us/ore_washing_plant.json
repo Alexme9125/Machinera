@@ -24,7 +24,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Insert filters into an upgrade slot. Each completed batch consumes one filter and uses 50 mB of water for a 100 mB recipe."
+          "text": "Insert §<link;mhera:wash_filter#overview;Ore Washer Filters> into an upgrade slot. Each completed batch consumes one filter and uses 50 mB of water for a 100 mB recipe."
         },
         {
           "type": "table",

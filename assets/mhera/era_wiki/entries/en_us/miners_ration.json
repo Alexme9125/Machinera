@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 146,
   "title": "Miner's Ration",
-  "summary": "Craft from one Milk Wart, one loaf of bread and one dried kelp. Each ration restores 9 hunger points.",
+  "summary": "Portable food crafted from Milk Wart, bread, and dried kelp that restores 9 hunger points.",
   "icon": "mhera:miners_ration",
   "tags": [
     "Miner's Ration",
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Craft from one Milk Wart, one loaf of bread and one dried kelp. Each ration restores 9 hunger points."
+          "text": "Craft from one §<link;mhera:milk_wart#overview;Milk Wart>, one loaf of bread, and one dried kelp. Each ration restores 9 hunger points."
         },
         {
           "type": "recipe",
