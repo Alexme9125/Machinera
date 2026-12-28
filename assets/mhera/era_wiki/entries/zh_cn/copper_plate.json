@@ -85,6 +85,10 @@
               "item": "mhera:copper_casing"
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_cyprium#production;铜叶子>。"
         }
       ]
     }

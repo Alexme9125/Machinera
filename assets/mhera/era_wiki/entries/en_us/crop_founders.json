@@ -1,0 +1,251 @@
+{
+  "id": "crop_founders",
+  "category": "crop_guide",
+  "order": 20,
+  "title": "Starter crops",
+  "summary": "Planting items, harvests and maturity stages for 20 starter crops.",
+  "icon": "minecraft:wheat_seeds",
+  "tags": [
+    "planting",
+    "Wheat",
+    "Beetroots",
+    "Carrots",
+    "Potato",
+    "Melon",
+    "Pumpkin",
+    "Reed",
+    "Cocoa",
+    "Dandelion",
+    "Poppy",
+    "Tulip",
+    "Brown Mushroom",
+    "Red Mushroom",
+    "Nether Wart",
+    "Oak",
+    "Birch",
+    "Spruce",
+    "Jungle",
+    "Acacia",
+    "Dark Oak"
+  ],
+  "item_bindings": [
+    "mhera:wheat_crop",
+    "mhera:beetroots_crop",
+    "mhera:carrots_crop",
+    "mhera:potato_crop",
+    "mhera:melon_crop",
+    "mhera:pumpkin_crop",
+    "mhera:reed_crop",
+    "mhera:cocoa_crop",
+    "mhera:dandelion_crop",
+    "mhera:poppy_crop",
+    "mhera:tulip_crop",
+    "mhera:brown_mushroom_crop",
+    "mhera:red_mushroom_crop",
+    "mhera:nether_wart_crop",
+    "mhera:oak_sapling_crop",
+    "mhera:birch_sapling_crop",
+    "mhera:spruce_sapling_crop",
+    "mhera:jungle_sapling_crop",
+    "mhera:acacia_sapling_crop",
+    "mhera:dark_oak_sapling_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Planting directly",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant any of these 20 crops on an empty §<link;mhera:crop_stick#overview;Crop Stick> with one vanilla item. The first plant has no specialization. Leave a separate crossing empty for breeding."
+        },
+        {
+          "type": "paragraph",
+          "text": "After selection, Early needs three quarters of the usual growth points per stage. Productive gives one extra item. Preserve the traits in a §<link;mhera:crop_seed_bag#overview;seed bag>. Terra Wart can also be replanted once you have bred it."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_founders#crops;Food crops>  ·  §<link;mhera:crop_founders#plants;Cane, cocoa and flowers>  ·  §<link;mhera:crop_founders#fungi;Mushrooms and wart>  ·  §<link;mhera:crop_founders#trees;Saplings>"
+        }
+      ]
+    },
+    {
+      "id": "crops",
+      "title": "Food crops",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Plant",
+            "Harvest",
+            "Ripe → regrowth"
+          ],
+          "rows": [
+            [
+              "Wheat Seeds",
+              "Wheat",
+              "7 → 2"
+            ],
+            [
+              "Beetroot Seeds",
+              "Beetroot",
+              "3 → 0"
+            ],
+            [
+              "Carrot",
+              "Carrot",
+              "3 → 0"
+            ],
+            [
+              "Potato",
+              "Potato",
+              "3 → 0"
+            ],
+            [
+              "Melon Seeds",
+              "Melon Slice",
+              "3 → 0"
+            ],
+            [
+              "Pumpkin Seeds",
+              "Pumpkin",
+              "3 → 0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plants",
+      "title": "Cane, cocoa and flowers",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Plant",
+            "Harvest",
+            "Ripe → regrowth"
+          ],
+          "rows": [
+            [
+              "Sugar Cane",
+              "Sugar Cane",
+              "2 → 0"
+            ],
+            [
+              "Cocoa Beans",
+              "Cocoa Beans",
+              "3 → 0"
+            ],
+            [
+              "Dandelion",
+              "Dandelion",
+              "3 → 0"
+            ],
+            [
+              "Poppy",
+              "Poppy",
+              "3 → 0"
+            ],
+            [
+              "Orange, red, white or pink tulip",
+              "Orange Tulip",
+              "3 → 0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fungi",
+      "title": "Mushrooms and wart",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Plant",
+            "Harvest",
+            "Ripe → regrowth"
+          ],
+          "rows": [
+            [
+              "Brown Mushroom",
+              "Brown Mushroom",
+              "2 → 0"
+            ],
+            [
+              "Red Mushroom",
+              "Red Mushroom",
+              "2 → 0"
+            ],
+            [
+              "Nether Wart",
+              "Nether Wart",
+              "2 → 0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Both mushrooms grow at light levels 0–12. Use 9–12 when sharing a plot with other crops. Nether wart also needs light on a stick."
+        }
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "Saplings",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Plant",
+            "Harvest",
+            "Ripe → regrowth"
+          ],
+          "rows": [
+            [
+              "Oak Sapling",
+              "Oak Log",
+              "4 → 1"
+            ],
+            [
+              "Birch Sapling",
+              "Birch Log",
+              "4 → 1"
+            ],
+            [
+              "Spruce Sapling",
+              "Spruce Log",
+              "4 → 1"
+            ],
+            [
+              "Jungle Sapling",
+              "Jungle Log",
+              "4 → 1"
+            ],
+            [
+              "Acacia Sapling",
+              "Acacia Log",
+              "4 → 1"
+            ],
+            [
+              "Dark Oak Sapling",
+              "Dark Oak Log",
+              "4 → 1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "Next steps",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_breeding#overview;Start breeding>  ·  §<link;mhera:crop_selection#overview;Selection>  ·  §<link;mhera:crop_reference#overview;Hybrid reference>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "crop_red_wheat",
+  "category": "crop_garden",
+  "order": 30,
+  "title": "红麦",
+  "summary": "收获红石粉。比较丰穗与成熟感应的用途，查阅移栽要求。",
+  "icon": "minecraft:redstone",
+  "tags": [
+    "红麦",
+    "红麦作物",
+    "丰穗",
+    "成熟感应",
+    "红石粉",
+    "杂交",
+    "red_wheat"
+  ],
+  "item_bindings": [
+    "mhera:red_wheat_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "红麦有两种专属性状。想选定一种，可先保留两株红麦做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_founders#crops;小麦>，中间留空交叉架，右边种§<link;mhera:crop_founders#crops;甜菜>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把红石块放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_shining#cross;闪光作物>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 6 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "丰穗",
+              "红石粉 × 3–18",
+              "2"
+            ],
+            [
+              "成熟感应",
+              "红石粉 × 1–16",
+              "2"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "成熟感应型长到第 6 阶就持续发出强度 15 的红石信号。采收后信号停止，可接红石灯提醒收获。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "用作亲本可培育§<link;mhera:crop_aurelia#cross;金叶草>、§<link;mhera:crop_cyprium#cross;铜叶子>、§<link;mhera:crop_drought_flower#cross;报旱花>、§<link;mhera:crop_ferru#cross;铁叶草>、§<link;mhera:crop_field_bell#cross;守田铃>、§<link;mhera:crop_plumbiscus#cross;铅叶子>、§<link;mhera:crop_stagnium#cross;锡叶子>。",
+            "§<link;mhera:crop_reference#garden;花卉与田间感应>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

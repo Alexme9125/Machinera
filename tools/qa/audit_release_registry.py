@@ -205,6 +205,10 @@ def unpack(archive, registry, observed_checks=frozenset()):
             dye = path.removesuffix('_wall')
             if ('item', 'mhera:' + dye + '_painter') in registry:
                 add('world-use', 'paint hardened foam', blocks(path), items(dye + '_painter') + blocks('foam'))
+    add('world-use', 'cross resin grass or filter cotton', blocks('crop_carrier'),
+        blocks('sticky_reed_crop', 'flax_crop') + items('crop_stick'))
+    add('world-use', 'harvest bred fibers', items('resin_fiber', 'cotton_tuft'), blocks('crop_carrier'))
+    add('world-use', 'mature persistent pollen', items('potent_pollen'), blocks('venomilia_crop'))
     crops = {'bobs_yer_uncle_ranks_berry':'bobs_yer_uncle_ranks_berries_crop',
              'organic_toxic_powder':'venomilia_crop', 'milk_wart':'milk_wart_crop',
              'oil_berry':'oil_berries_crop', 'terra_wart':'terra_wart_crop', 'weed':'weed_crop'}

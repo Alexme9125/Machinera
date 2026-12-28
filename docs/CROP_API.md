@@ -2,9 +2,32 @@
 
 整合包可以用数据包新增作物、性状、作物架和杂交规则。附属模组通过公开 Java 接口登记新算法，或在内置算法的某个步骤调整结果。两种方式都无需 Mixin 或访问私有字段。
 
-- [内置 50 个品种、性状和默认配置](../src/common/src/main/resources/data/mhera/mhera_crops/)
+- [内置 54 项作物定义、性状和默认配置](../src/common/src/main/resources/data/mhera/mhera_crops/)
 - [独立附属的 Java 提供者](../src/test/crop-addon/java/orchard/CropExtension.java)与[配套数据](../src/test/crop-addon/resources/data/orchard/mhera_crops/)
 - [独立附属的种植、三亲本杂交、采收与存档恢复场景](../src/test/crop-addon/minecraft/orchard/CropScenario.java)
+
+## 默认育种规则
+
+机电纪元的标准配置使用 `mhera:directed`。共有 20 种可直接播种的作物、33 种杂交作物和 1 种杂草。加装配套的农厨纪元后，目录增加 13 种作物。首次游玩可从[作物架与田间授粉](CROP_BREEDING.md)开始。
+
+在目标品种的定义中写入 `cross`。下例为树脂甘蔗的定义片段。
+
+```json
+{
+  "cross": {
+    "parents": ["mhera:wheat", "mhera:reed"],
+    "condition": "minecraft:dirt"
+  }
+}
+```
+
+- 两个亲本 ID 的先后次序只影响遗传。环境默认读取中间耕地下方一格的方块 ID。`mhera:daylight` 检查直射日光和露天条件，`mhera:leaves` 检查交叉架上方一至两格的树叶。烈焰蔗还需要给空架放一份烈焰粉。只有相应路线出苗才耗掉预存的粉，提前拆架会退回。
+- 目录拒绝重复的亲本与条件组合。普通交叉架不会在缺亲本或缺条件时回退到等级抽选。同种选育保持品种。相邻亲本过多或双方稳定性状冲突时，先用分析器标记亲本。可用 `CropRoutes.preview` 查询标准算法的配对和缺失条件。`CropContext.selectedRoute()` 只记录实际采用的定向配对。
+- `mhera:default_breeding` 仍供需要旧式等级候选池的配置显式调用。候选资格由 `tier_pool` 决定。显式规则、专用架型和第三方算法沿用原有优先级。附属自行定义的概率与三亲本算法不受标准双亲规则限制。
+- 标准选育的四项性状为 `mhera:growth`、`mhera:gain`、`mhera:resistance` 和 `mhera:form`。每项各有一个同名加 `_steps` 的整数，取值 0 至 3。基础性状取值 0 至 31。分型 0 表示未分型，1 与 2 互斥。分型名称使用 `crop.<命名空间>.<路径>.form.1` 和 `.form.2` 两个语言键。自定义品种使用这套选育规则时需声明全部八个键，其他性状仍按自己的编解码器混合。
+- 酿酒品种再声明 `mhera:flavor` 和 `mhera:flavor_steps`。风味取值为 0（未选）、1 或 2，翻译键为 `crop.<命名空间>.<路径>.flavor.1` 和 `.flavor.2`。通过 `FieldAccess.registerFlavor` 为作物架的新收获物附加风味，仅处理自己提供的品种与产品，不修改数量。
+- `harvest.products` 按两个分型的顺序指定替代产物，`gain_step` 指定每增加一档产量需要的属性值。`prolific_form` 增加一份产物，`seed_form` 将批量留种从两袋提高到四袋，`late_form` 允许留株积存。后面三项默认 0，表示关闭。绑定自定义算法时，由对应算法决定是否采用这些设置。
+- 旧植株第一次读入时，按原有品种的成熟阶段判定首收资格。版本和首收标志保存在植株上。老种子袋仍保留原三项属性及鉴定等级，未记录分型的旧钻石蔗按完整结晶型处理。资格不会随种子传递。
 
 ## 只用数据包新增一种作物
 

@@ -34,7 +34,7 @@ def genome(scan):
     return "|".join(values)
 
 
-def setup_packs(run):
+def setup_packs(run, expected=55):
     pack = run.directory / "server/world/datapacks/crop-acceptance"
     write(pack / "pack.mcmeta", {"pack": {"pack_format": 48, "description": "Crop acceptance"}})
     data = pack / "data/orchard/mhera_crops"
@@ -64,7 +64,7 @@ def setup_packs(run):
     run.command("reload")
     deadline = time.monotonic() + 60
     while time.monotonic() < deadline:
-        if "with 51 species" in (run.directory / "server.log").read_text(errors="replace"):
+        if f"with {expected} species" in (run.directory / "server.log").read_text(errors="replace"):
             return
         time.sleep(.2)
     raise AssertionError("The test data pack did not load")
@@ -143,12 +143,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--prepared", action="store_true")
+    parser.add_argument("--cultivera", type=Path, help="Also load the matching packaged Cultivera jar")
     parser.add_argument("--language", choices=NAMES, default="en_us")
     args = parser.parse_args()
     case = next(c for c in load_cases(ROOT / "src/test/ui/world-and-items.json")
                 if c["id"] == "cropnalyzer")
-    with launch(args.directory, prepared=args.prepared, language=args.language) as run:
-        setup_packs(run)
+    with launch(args.directory, prepared=args.prepared, language=args.language,
+                extra_mods=[args.cultivera] if args.cultivera else ()) as run:
+        setup_packs(run, 68 if args.cultivera else 55)
         client = Client(run)
         client.check("ready", lambda s: s["screen"] == "TitleScreen" and not s["overlay"])
         client.enter("connect", "connected")
@@ -160,6 +162,25 @@ def main():
         client.enter("connect", "reconnected")
         client.check("fresh-login", lambda s: s["uiTarget"] == PLANT and seed_named(
             s, NAMES[args.language][0]))
+        if args.cultivera:
+            # Check a real Cultivera field on both sides of reload and reconnect.
+            run.command('setblock 2 100 0 air')
+            run.command('setblock 3 100 0 minecraft:oak_fence')
+            run.command('setblock 2 100 0 cvera:grape_crop[age=7]')
+            run.command('item replace entity P2Tester weapon.mainhand with mhera:cropnalyzer[mhera:fe=4000L]')
+            def inspect(label):
+                client.check(label + '-loaded', lambda v: v['uiTarget'] == 'cvera:grape_crop'
+                             and v['uiHeld'] == 'mhera:cropnalyzer')
+                before = client.act('state')['chatCount']
+                client.act('ui-use-on:cropnalyzer')
+                client.check(label + '-inspected', lambda v: v['chatCount'] >= before + 2, 15)
+                capture(client, label)
+            inspect('field')
+            run.command('reload')
+            client.check('reloaded-field', lambda v: v['uiTarget'] == 'cvera:grape_crop')
+            leave(client, 'field-disconnected')
+            client.enter('connect', 'field-reconnected')
+            inspect('field-return')
         leave(client, "exit")
 
 

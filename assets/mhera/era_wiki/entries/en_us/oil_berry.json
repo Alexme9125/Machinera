@@ -23,6 +23,10 @@
           "text": "§<item;mhera:oil_berry> grows on crossbred Tier 5 Oil Berries plants (max age 2) and composts in vanilla Composters at a 65% chance."
         },
         {
+          "type": "paragraph",
+          "text": "Macerate four oil berries into one bio chaff. Enrich water with it in the canner to produce biomass."
+        },
+        {
           "type": "table",
           "headers": [
             "Property",
@@ -38,6 +42,10 @@
               "65%"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "See also §<link;mhera:crop_oil_berries#production;Oil Berries>."
         }
       ]
     }

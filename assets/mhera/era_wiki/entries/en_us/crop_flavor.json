@@ -1,0 +1,84 @@
+{
+  "id": "crop_flavor",
+  "category": "crop_guide",
+  "order": 80,
+  "title": "Selecting flavor in brewing crops",
+  "summary": "With Cultivera installed, some brewing crops can pass on a flavor independently of their specialization.",
+  "icon": "minecraft:honey_block",
+  "tags": [
+    "Cultivera",
+    "brewing",
+    "flavor",
+    "pollination"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Crops with flavor",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Flavor is available with Cultivera installed. Machinera’s own crops need only Growth, Gain, Resistance and Specialization to stabilize. Plain crops still yield normal harvests."
+        },
+        {
+          "type": "paragraph",
+          "text": "The ten crops are grape, hops, sorghum, corn, dewberry, golden hops, moon grape, lantern fruit, honey sorghum and pearl millet. Each has two possible flavors. A plant can carry one."
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "title": "Selecting a flavor for the first time",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Start with two unflavored parents of one species. Change the block beneath the center farmland. Lift the new seedling with shears, then try the other block to maintain both lines."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Below the farmland",
+            "First flavor selection"
+          ],
+          "rows": [
+            [
+              "Moss block",
+              "First flavor"
+            ],
+            [
+              "Honey block",
+              "Second flavor"
+            ],
+            [
+              "Any other block",
+              "Either flavor at random"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Once either parent has flavor, the offspring inherits from its parents. The block guides only the first selection. Different unfixed flavors compete at random. A stable flavor wins. Two different stable flavors require a main parent, which decides the result."
+        }
+      ]
+    },
+    {
+      "id": "harvest",
+      "title": "Keeping the flavor through harvest",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Flavor and specialization each have their own three-generation progress. Flavored ingredients can be picked before stabilization. Batch propagation requires any selected flavor to be stable. A fully scanned flavored reference in the sorter selects both species and flavor."
+        },
+        {
+          "type": "paragraph",
+          "text": "Store the ingredients for each flavor separately. With Cultivera installed, search for “Field breeding” and “Brewing guide” to look up field pollination, barrels and food pairings."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:seed_sorter#overview;Seed Sorter>  ·  §<link;mhera:crop_breeding#overview;Crop breeding guide>"
+        }
+      ]
+    }
+  ]
+}

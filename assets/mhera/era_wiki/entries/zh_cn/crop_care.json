@@ -1,0 +1,81 @@
+{
+  "id": "crop_care",
+  "category": "crop_guide",
+  "order": 60,
+  "title": "田间养护与除草",
+  "summary": "检查光照、耕地、架内水肥和除草防护。作物移栽后，生产条件可能和育种条件不同。",
+  "icon": "mhera:hydration_cell",
+  "tags": [
+    "浇水",
+    "施肥",
+    "养分",
+    "除草",
+    "亮度",
+    "杂草",
+    "移栽"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "先看光照和地面",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "大多数作物要亮度至少 9。两种蘑菇都能在亮度 0 至 12 生长，与喜光亲本相邻时保持在 9 至 12。需要直射日光时，要能看到天空，扣除天色影响后的天空光照至少为 12。玻璃也会遮挡直射光。"
+        },
+        {
+          "type": "paragraph",
+          "text": "耕地越湿，生长越快。架内水分、养分各自还能加快生长，每项大于零时都能多积累 4 点。每次随机生长刻都会消耗水肥和防护，成熟留株期间也会消耗。"
+        },
+        {
+          "type": "paragraph",
+          "text": "移栽前先看品种页的生产要求。金属作物在最后一阶检查底块，有些资源作物每一阶都要合适的底块。改变育种底块不会把已经长出的植株变成别的品种。"
+        }
+      ]
+    },
+    {
+      "id": "supplies",
+      "title": "手动养护",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "对架使用",
+            "效果"
+          ],
+          "rows": [
+            [
+              "水桶或水化单元",
+              "架内水分补到 200，湿润耕地"
+            ],
+            [
+              "肥料、肥浆桶或肥浆单元",
+              "养分不高于 100 时增加 100"
+            ],
+            [
+              "氯酸钠溶液或有机除草剂",
+              "清草或给无防护的架子补到 100"
+            ],
+            [
+              "长效除草花粉",
+              "增加 200 点除草防护"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "空手右击可以清除杂草。空着的普通架可能长草，杂草会向相邻生产株蔓延。抗性越高越难被侵占。交叉架、标记亲本和制种株受到额外保护。"
+        },
+        {
+          "type": "paragraph",
+          "text": "补给品可查§<link;mhera:hydration_cell#overview;水化单元>、§<link;mhera:fertilizer#overview;肥料>、§<link;mhera:fertilizer_slurry#overview;肥浆>、§<link;mhera:potent_pollen#overview;长效除草花粉>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:weed#overview;杂草>  ·  §<link;mhera:cropmatron#overview;作物监管机>  ·  §<link;mhera:crop_troubleshooting#overview;育种排错>"
+        }
+      ]
+    }
+  ]
+}

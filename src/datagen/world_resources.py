@@ -94,7 +94,20 @@ def generate(repo, out, target, write):
     # The carrier draws both the frame and the plant from its synchronized display ID.
     block_model("crop_carrier", {"parent": "minecraft:block/block",
                                   "textures": {"particle": texture(stick_texture[False])}})
-    variant("crop_carrier")
+    markers = []
+    for role, key in enumerate(("main_parent", "pollen_parent", "seed_mother"), 1):
+        sign = texture("blocks/crop/" + key)
+        block_model(key, {"parent": "minecraft:block/block", "render_type": "minecraft:cutout",
+                          "textures": {"sign": sign, "particle": sign}, "elements": [
+            {"from": [0.5, 0, 0.5], "to": [1.5, 14, 1.5],
+             "faces": {face: {"texture": "#sign", "uv": [0, 0, 2, 16]} for face in SIDES}},
+            {"from": [0, 10, 0], "to": [5, 15, 1],
+             "faces": {face: {"texture": "#sign", "uv": [0, 0, 16, 16]} for face in SIDES}},
+            {"from": [0, 10, 1], "to": [1, 15, 5],
+             "faces": {face: {"texture": "#sign", "uv": [0, 0, 16, 16]} for face in SIDES}}]})
+        markers.append({"when": {"role": str(role)}, "apply": file_model(key)})
+    multipart("crop_carrier", [{"apply": file_model("crop_carrier")}, *markers])
+    stick_parts.extend(markers)
     multipart("crop_stick", stick_parts)
     item_model("crop_stick", sprite="items/crop/crop_stick")
     for row in catalog:
@@ -108,7 +121,14 @@ def generate(repo, out, target, write):
             block_model(stage, {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout",
                          "textures": {"cross": texture(sprite)}})
             choices = str(age) if age < len(sprites) - 1 else "|".join(str(a) for a in range(age, 8))
-            parts.append({"when": {"age": choices}, "apply": file_model(stage)})
+            when = {"age": choices}
+            if age == len(sprites) - 1 and name in {"cyazint_crop", "sticky_reed_crop", "diareed_crop", "creeper_weed_crop"}:
+                special = name.removesuffix("_crop") + "_special"
+                block_model(special, {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout",
+                                     "textures": {"cross": texture("blocks/crop/" + special)}})
+                parts.append({"when": {"age": choices, "powered": "true"}, "apply": file_model(special)})
+                when["powered"] = "false"
+            parts.append({"when": when, "apply": file_model(stage)})
         multipart(name, parts)
 
     regular_foams = {"foam": "blocks/cf/foam", "reinforced_foam": "blocks/cf/reinforced_foam"}
@@ -405,7 +425,7 @@ def generate(repo, out, target, write):
     ore_names = [deep + metal + "_ore" for deep in ("", "deepslate_") for metal in ("tin", "lead", "uranium")]
     pickaxe = ore_names + [p for p in world["blocks"] if p.endswith("_block")] + [
         "gypsum_board", "basalt", "reinforced_glass", "reinforced_stone", "refractory_bricks", "reinforced_door", "iron_fence",
-        "mining_pipe", "mining_pipe_tip", "crop_harvester", "cropmatron", "miner", "advanced_miner", "terraformer"]
+        "mining_pipe", "mining_pipe_tip", "crop_harvester", "cropmatron", "seed_sorter", "seed_producer", "miner", "advanced_miner", "terraformer"]
     tag_data = {"mineable/pickaxe": pickaxe, "needs_stone_tool": ["lead_ore", "deepslate_lead_ore"],
                 "needs_iron_tool": ["uranium_ore", "deepslate_uranium_ore"], "mineable/axe": timber + scaffolds[:2],
                 "climbable": scaffolds, "logs": roots, "logs_that_burn": roots, "planks": ["rubber_planks"],
@@ -452,6 +472,18 @@ def generate(repo, out, target, write):
             data["ingredients"] = [ingredient(id) for id in ingredients]
         write(f"data/mhera/{recipe}/world/{name}", data)
 
+    craft("seed_sorter", ["GAG", "CMC", "HPH"], {
+        "G": "minecraft:glass", "A": "mhera:cropnalyzer", "C": "mhera:circuit",
+        "M": "mhera:machine", "H": "minecraft:hopper", "P": "mhera:electric_motor",
+    }, [], "mhera:seed_sorter")
+    craft("seed_producer", ["GSG", "TMT", "PCP"], {
+        "G": "minecraft:glass", "S": "mhera:crop_stick", "T": "mhera:iron_tank",
+        "M": "mhera:advanced_machine", "P": "mhera:electric_motor", "C": "mhera:advanced_circuit",
+    }, [], "mhera:seed_producer")
+    craft("insulation_tape", None, {}, ["mhera:resin_fiber", "mhera:resin_fiber", "minecraft:string"], "mhera:insulation_tape", 8)
+    craft("wash_filter", [" C ", "CSC", " C "], {"C": "mhera:cotton_tuft", "S": "minecraft:string"}, [], "mhera:wash_filter", 16)
+    craft("miners_ration", None, {}, ["mhera:milk_wart", "minecraft:bread", "minecraft:dried_kelp"], "mhera:miners_ration")
+    craft("fertilizer_from_corpse_plant", None, {}, ["minecraft:rotten_flesh", "minecraft:bone_meal", "mhera:weed"], "mhera:fertilizer", 2)
     craft("iron_fence", ["PPP", "PPP"], {"P": "mhera:iron_plate"}, [], "mhera:iron_fence", 12)
     craft("foam_sprayer", [" PT", "PCP", " P "], {"P": "mhera:iron_casing", "T": "mhera:treetap",
            "C": "mhera:empty_cell"}, [], "mhera:foam_sprayer")

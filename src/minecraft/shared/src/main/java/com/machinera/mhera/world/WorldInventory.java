@@ -57,6 +57,8 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
             case SORTING_MACHINE -> slot < 18;
             case WEIGHTED_DISTRIBUTOR -> slot < 18 && side == WorldAutomation.front(owner);
             case MINER -> slot == 2 && canPlaceItem(slot, stack);
+            case SEED_SORTER -> slot < SeedMachine.REFERENCE && canPlaceItem(slot, stack);
+            case SEED_PRODUCER -> (slot == 1 || slot == 2) && canPlaceItem(slot, stack);
             case CROPMATRON ->
                     (slot < 3 || slot == 13 || slot == 14 || slot == 15)
                             && canPlaceItem(slot, stack);
@@ -70,9 +72,11 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
                 && slot < getContainerSize()
                 && !stack.isEmpty()
                 && MachineAccess.allowsOutput(owner, side)
-                && (owner.kind == WorldMachineBlock.Kind.ITEM_BUFFER
-                        ? slot < 26 && side == WorldAutomation.front(owner)
-                        : output(slot));
+                && switch (owner.kind) {
+                    case ITEM_BUFFER -> slot < 26 && side == WorldAutomation.front(owner);
+                    case SEED_SORTER -> output(slot) && SeedMachine.outputSide(slot, side);
+                    default -> output(slot);
+                };
     }
 
     @Override
@@ -80,6 +84,7 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
         String id = WorldNative.itemId(stack);
         if (owner.kind.packet > 0 && slot == owner.kind.batterySlot())
             return FeItems.canDischarge(stack);
+        if (owner.seeds != null) return seedSlot(owner.kind, slot, stack);
         return switch (owner.kind) {
             case CROPMATRON ->
                     switch (slot) {
@@ -121,10 +126,25 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
         };
     }
 
+    static boolean seedSlot(WorldMachineBlock.Kind kind, int slot, ItemStack stack) {
+        if (slot == kind.batterySlot()) return FeItems.canDischarge(stack);
+        if (kind == WorldMachineBlock.Kind.SEED_SORTER)
+            return slot <= SeedMachine.REFERENCE && CropSeed.read(stack) != null;
+        return switch (slot) {
+            case 0 -> CropSeed.read(stack) != null;
+            case 1 -> isWaterBucket(stack) || WorldNative.itemId(stack).equals("mhera:water_cell");
+            case 2 ->
+                    isFertilizerSlurryBucket(stack)
+                            || WorldNative.itemId(stack).equals("mhera:fertilizer_slurry_cell");
+            default -> false;
+        };
+    }
+
     private boolean output(int slot) {
         return switch (owner.kind) {
             case CROP_HARVESTER -> slot < 8;
-            case CROPMATRON, MINER -> slot >= 3 && slot < 8;
+            case CROPMATRON, MINER, SEED_PRODUCER -> slot >= 3 && slot < 8;
+            case SEED_SORTER -> slot > SeedMachine.REFERENCE && slot < 17;
             case ADVANCED_MINER -> slot >= 4 && slot < 8;
             case BATCH_CRAFTER -> slot >= 9 && slot < 17;
             case ITEM_BUFFER -> slot < 26;
@@ -183,7 +203,10 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
     }
 
     boolean store(List<ItemStack> produced) {
-        var store = prepareOutput(produced);
+        var store =
+                owner.kind == WorldMachineBlock.Kind.SEED_PRODUCER
+                        ? prepareOutput(produced, SeedMachine.EMPTIES, owner.kind.batterySlot())
+                        : prepareOutput(produced);
         if (store == null) return false;
         store.run();
         return true;
@@ -191,14 +214,32 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
 
     /** Valid only for immediate settlement on the same server thread. */
     Runnable prepareOutput(List<ItemStack> produced) {
+        return prepareOutput(produced, 0, getContainerSize());
+    }
+
+    /** Recheck a running batch without copying every item's components on every tick. */
+    boolean fits(ItemStack batch, int start, int end) {
+        int remaining = batch.getCount();
+        for (int i = start; i < end && remaining > 0; i++) {
+            if (!output(i)) continue;
+            var prior = getItem(i);
+            if (prior.isEmpty() || WorldNative.sameStack(prior, batch))
+                remaining -= Math.max(0, batch.getMaxStackSize() - prior.getCount());
+        }
+        return remaining <= 0;
+    }
+
+    /** Reserve space only in the designated output lane. */
+    Runnable prepareOutput(List<ItemStack> produced, int start, int end) {
         if (produced.isEmpty()) return () -> {};
-        var plan = new ItemStack[getContainerSize()];
-        for (int slot = 0; slot < plan.length; slot++) plan[slot] = getItem(slot).copy();
+        var plan = new ItemStack[end];
+        for (int slot = start; slot < end; slot++)
+            if (output(slot)) plan[slot] = getItem(slot).copy();
         for (var stack : produced) {
             int remaining = stack.getCount();
-            for (int slot = 0; slot < plan.length && remaining > 0; slot++) {
-                if (!output(slot)) continue;
+            for (int slot = start; slot < end && remaining > 0; slot++) {
                 var prior = plan[slot];
+                if (prior == null) continue;
                 if (prior.isEmpty() || WorldNative.sameStack(prior, stack)) {
                     int amount = Math.min(remaining, stack.getMaxStackSize() - prior.getCount());
                     if (amount <= 0) continue;
@@ -215,7 +256,7 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
             if (remaining > 0) return null;
         }
         return () -> {
-            for (int i = 0; i < plan.length; i++) if (output(i)) super.setItem(i, plan[i]);
+            for (int i = start; i < end; i++) if (plan[i] != null) super.setItem(i, plan[i]);
         };
     }
 }

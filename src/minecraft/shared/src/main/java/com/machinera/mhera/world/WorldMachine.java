@@ -1,8 +1,10 @@
 package com.machinera.mhera.world;
 
 import com.machinera.mhera.access.MachineAccess;
+import com.machinera.mhera.api.crop.minecraft.FieldAccess;
 import com.machinera.mhera.content.CropMatronLogic;
 import com.machinera.mhera.content.CropMatronLogic.HerbicideKind;
+import com.machinera.mhera.content.SeedMachineLogic;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import com.machinera.mhera.industrial.WorkshopThermal;
@@ -50,6 +52,8 @@ public final class WorldMachine extends WorldSaveBase
     private static final int[] FERTILIZER_SLOTS = {0, 14, 15};
     final WorldMachineBlock.Kind kind;
     final WorldInventory inventory;
+    final SeedMachine seeds;
+    boolean harvestFields;
     private long lastTick = Long.MIN_VALUE;
     private long lastWork = Long.MIN_VALUE;
     private boolean attached;
@@ -82,6 +86,11 @@ public final class WorldMachine extends WorldSaveBase
         super(WorldPlatform.machineType(), pos, state);
         kind = ((WorldMachineBlock) state.getBlock()).kind;
         inventory = new WorldInventory(this, kind.size());
+        seeds =
+                kind == WorldMachineBlock.Kind.SEED_SORTER
+                                || kind == WorldMachineBlock.Kind.SEED_PRODUCER
+                        ? new SeedMachine(this)
+                        : null;
     }
 
     void interact(Player player, Direction face) {
@@ -136,8 +145,7 @@ public final class WorldMachine extends WorldSaveBase
 
     @Override
     public boolean exchangeHeldFluid(Player player, InteractionHand hand, Direction side) {
-        return kind == WorldMachineBlock.Kind.CROPMATRON
-                && WorldFluidAccess.handFluid(this, player, hand);
+        return kind.tankCount() > 0 && WorldFluidAccess.handFluid(this, player, hand);
     }
 
     @Override
@@ -157,13 +165,16 @@ public final class WorldMachine extends WorldSaveBase
         if (kind.packet > 0 && FeTransfer.discharge(this, battery, maxReceive()) > 0) {
             inventory.setChanged();
         }
-        if (kind == WorldMachineBlock.Kind.CROPMATRON) {
+        if (kind.tankCount() > 0) {
             refillFromBuckets();
-            if (time % 4 == 0) drawMatronFluids(server);
+            if (kind == WorldMachineBlock.Kind.CROPMATRON && time % 4 == 0)
+                drawMatronFluids(server);
         }
         boolean running =
                 switch (kind) {
                     case CROP_HARVESTER, CROPMATRON -> cropWork(server, time);
+                    case SEED_SORTER, SEED_PRODUCER ->
+                            seeds.tick(server.hasNeighborSignal(worldPosition));
                     case TERRAFORMER -> Terraforming.tick(this, server, time);
                     case MINER, ADVANCED_MINER -> Mining.tick(this, server, time);
                     default -> WorldAutomation.tick(this, server, time);
@@ -244,21 +255,29 @@ public final class WorldMachine extends WorldSaveBase
         for (int step = 0; step < 12; step++) {
             int next = cursor++ % 243;
             BlockPos pos = worldPosition.offset(next % 9 - 4, next / 81 - 1, next / 9 % 9 - 4);
-            if (!level.hasChunkAt(pos) || !(level.getBlockEntity(pos) instanceof CropPlot crop))
-                continue;
-            boolean worked =
-                    kind == WorldMachineBlock.Kind.CROP_HARVESTER
-                            ? harvest(level, crop)
-                            : cultivate(level, crop);
-            changed |= worked;
+            if (!level.hasChunkAt(pos)) continue;
+            if (level.getBlockEntity(pos) instanceof CropPlot crop) {
+                changed |=
+                        kind == WorldMachineBlock.Kind.CROP_HARVESTER
+                                ? commit(CropActions.machineHarvest(level, crop), () -> {})
+                                : cultivate(level, crop);
+            } else if (harvestFields && kind == WorldMachineBlock.Kind.CROP_HARVESTER) {
+                changed |= harvestField(level, pos);
+            }
             if (energy < 4) break;
         }
         cursor %= 243;
         return changed;
     }
 
-    private boolean harvest(ServerLevel level, CropPlot crop) {
-        return commit(CropActions.harvest(level, crop), () -> {});
+    private boolean harvestField(ServerLevel level, BlockPos pos) {
+        var plan = FieldAccess.planHarvest(level, pos).orElse(null);
+        if (plan == null || !canPay(plan.costFe())) return false;
+        var store = inventory.prepareOutput(plan.outputs());
+        if (store == null || !plan.commit()) return false;
+        store.run();
+        pay(plan.costFe());
+        return true;
     }
 
     private boolean commit(CropActions.Prepared plan, Runnable consume) {
@@ -420,19 +439,21 @@ public final class WorldMachine extends WorldSaveBase
                 setChanged();
             }
         }
+        int slurrySlot = kind == WorldMachineBlock.Kind.SEED_PRODUCER ? 2 : 13;
         if (fertilizerSlurry <= CropMatronLogic.TANK_CAPACITY_MB - 1000) {
             if (replaceMatching(
-                            13,
+                            slurrySlot,
                             WorldInventory::isFertilizerSlurryBucket,
                             new ItemStack(Items.BUCKET))
                     || replaceContainer(
-                            13,
+                            slurrySlot,
                             "mhera:fertilizer_slurry_cell",
-                            TransportPlatform.emptyUniversalCell(inventory.getItem(13)))) {
+                            TransportPlatform.emptyUniversalCell(inventory.getItem(slurrySlot)))) {
                 fertilizerSlurry += 1000;
                 setChanged();
             }
         }
+        if (kind == WorldMachineBlock.Kind.SEED_PRODUCER) return;
         var stack = inventory.getItem(2);
         var cell = careCell(stack);
         String incoming =
@@ -473,6 +494,11 @@ public final class WorldMachine extends WorldSaveBase
         return fertilizerSlurry;
     }
 
+    void consumeSeedFluids() {
+        water -= SeedMachineLogic.WATER_MB;
+        fertilizerSlurry -= SeedMachineLogic.SLURRY_MB;
+    }
+
     int herbicide() {
         return herbicide;
     }
@@ -489,7 +515,7 @@ public final class WorldMachine extends WorldSaveBase
     }
 
     int fillWater(int offered, boolean commit) {
-        if (kind != WorldMachineBlock.Kind.CROPMATRON || offered <= 0) return 0;
+        if (kind.tankCount() == 0 || offered <= 0) return 0;
         int accepted = Math.min(offered, CropMatronLogic.TANK_CAPACITY_MB - water);
         if (commit && accepted > 0) {
             water += accepted;
@@ -499,7 +525,7 @@ public final class WorldMachine extends WorldSaveBase
     }
 
     int fillFertilizerSlurry(int offered, boolean commit) {
-        if (kind != WorldMachineBlock.Kind.CROPMATRON || offered <= 0) return 0;
+        if (kind.tankCount() == 0 || offered <= 0) return 0;
         int accepted = Math.min(offered, CropMatronLogic.TANK_CAPACITY_MB - fertilizerSlurry);
         if (commit && accepted > 0) {
             fertilizerSlurry += accepted;
@@ -539,7 +565,7 @@ public final class WorldMachine extends WorldSaveBase
 
     @Override
     public List<FluidContents> fluidContents() {
-        if (kind != WorldMachineBlock.Kind.CROPMATRON) return List.of();
+        if (kind.tankCount() == 0) return List.of();
         var list = new ArrayList<FluidContents>(3);
         if (water > 0) {
             list.add(
@@ -657,6 +683,9 @@ public final class WorldMachine extends WorldSaveBase
         number(state, "scan_depth", scanDepth);
         number(state, "blacklist", blacklist ? 1 : 0);
         number(state, "withdrawing", withdrawing ? 1 : 0);
+        if (kind == WorldMachineBlock.Kind.CROP_HARVESTER)
+            number(state, "harvest_fields", harvestFields ? 1 : 0);
+        if (seeds != null) seeds.save(state);
         if (kind == WorldMachineBlock.Kind.CHUNK_LOADER) {
             number(state, "chunk_x", ticketX + 5);
             number(state, "chunk_z", ticketZ + 5);
@@ -681,6 +710,10 @@ public final class WorldMachine extends WorldSaveBase
         scanDepth = Math.max(1, Math.min(2048, integer(state, "scan_depth")));
         blacklist = integer(state, "blacklist") != 0;
         withdrawing = integer(state, "withdrawing") != 0;
+        harvestFields =
+                kind == WorldMachineBlock.Kind.CROP_HARVESTER
+                        && integer(state, "harvest_fields") != 0;
+        if (seeds != null) seeds.load(state);
         if (state.applyAsDouble("chunk_x") > 0) {
             ticketX = ChunkLoaderGrid.clampOffset(integer(state, "chunk_x") - 5);
             ticketZ = ChunkLoaderGrid.clampOffset(integer(state, "chunk_z") - 5);
@@ -690,11 +723,14 @@ public final class WorldMachine extends WorldSaveBase
 
     @Override
     void writeStrings(BiConsumer<String, String> state) {
+        if (kind == WorldMachineBlock.Kind.SEED_PRODUCER && seeds.progress > 0)
+            state.accept("seed_sample", seeds.sample);
         if (herbicide > 0) state.accept("care_fluid", careFluid);
     }
 
     @Override
     void readStrings(Function<String, String> state) {
+        if (kind == WorldMachineBlock.Kind.SEED_PRODUCER) seeds.sample = state.apply("seed_sample");
         if (herbicide <= 0) return;
         String id = state.apply("care_fluid");
         if (com.machinera.mhera.crop.CropGenomeCodec.validId(id)) careFluid = id;

@@ -114,6 +114,10 @@
               "item": "mhera:lead_casing"
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "See also §<link;mhera:crop_plumbiscus#production;Plumbiscus>."
         }
       ]
     }

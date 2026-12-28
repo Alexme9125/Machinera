@@ -1,0 +1,36 @@
+{
+  "id": "insulation_tape",
+  "category": "crops_construction",
+  "order": 142,
+  "title": "Insulation Tape",
+  "summary": "Use on the end of a bare copper, tin, gold or iron cable. Each piece covers one segment, up to 16 at once. Click the top to work along your facing direction or sneak for a vertical run. Stops at gaps, protected blocks or insulated cable.",
+  "icon": "mhera:insulation_tape",
+  "tags": [
+    "Insulation Tape",
+    "Breeding"
+  ],
+  "item_bindings": [
+    "mhera:insulation_tape"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Source and use",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use on the end of a bare copper, tin, gold or iron cable. Each piece covers one segment, up to 16 at once. Click the top to work along your facing direction or sneak for a vertical run. Stops at gaps, protected blocks or insulated cable."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:insulation_tape",
+          "title": "Crafting"
+        },
+        {
+          "type": "paragraph",
+          "text": "See also §<link;mhera:crop_resin_grass#production;Resin Grass>."
+        }
+      ]
+    }
+  ]
+}

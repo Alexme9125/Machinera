@@ -1,0 +1,118 @@
+{
+  "id": "crop_reference",
+  "category": "crop_farming",
+  "order": 30,
+  "title": "Hybrid reference",
+  "summary": "Look up 33 hybrids by harvest. Each species page reveals its parents and the exact setup.",
+  "icon": "mhera:cropnalyzer",
+  "tags": [
+    "hybrids",
+    "parents",
+    "crosses"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Find a crop by its harvest",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This reference covers 33 hybrids. Select a name to see the exact crossing conditions, parents and both specializations. For hints only, start with the §<link;mhera:crop_breeding#overview;breeding guide>."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_reference#fibers;Fibers, resin and fruit>  ·  §<link;mhera:crop_reference#garden;Flowers and field sensors>  ·  §<link;mhera:crop_reference#produce;Animal products and defenses>  ·  §<link;mhera:crop_reference#minerals;Metals and diamonds>  ·  §<link;mhera:crop_reference#exotic;Warts and exotic crops>"
+        }
+      ]
+    },
+    {
+      "id": "fibers",
+      "title": "Fibers, resin and fruit",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_sticky_reed#cross;Stickreed>  ·  Sticky Resin",
+            "§<link;mhera:crop_flax#cross;Flax>  ·  String",
+            "§<link;mhera:crop_resin_grass#cross;Resin Grass>  ·  Resin Fiber",
+            "§<link;mhera:crop_filter_cotton#cross;Filter Cotton>  ·  Filter Cotton Tuft",
+            "§<link;mhera:crop_oil_berries#cross;Oil Berries>  ·  Oil Berry",
+            "§<link;mhera:crop_bobs_yer_uncle_ranks_berries#cross;Bobs-Yer-Uncle-Ranks Berries>  ·  Bobs-Yer-Uncle-Ranks Berry",
+            "§<link;mhera:crop_blackthorn#cross;Blackthorn>  ·  Ink Sac"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Flowers and field sensors",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_cyazint#cross;Cyazint>  ·  Cyan Dye or Magenta Dye",
+            "§<link;mhera:crop_venomilia#cross;Venomilia>  ·  Organic Toxic Powder or Long-lasting Weedkiller Pollen",
+            "§<link;mhera:crop_red_wheat#cross;Redwheat>  ·  Redstone Dust",
+            "§<link;mhera:crop_shining#cross;Shining Crop>  ·  Glowstone Dust",
+            "§<link;mhera:crop_drought_flower#cross;Drought Bloom>  ·  Orange Dye",
+            "§<link;mhera:crop_field_bell#cross;Field Bell>  ·  Lime Dye",
+            "§<link;mhera:crop_eating_plant#cross;Eating Plant>  ·  Organic Toxic Powder"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "produce",
+      "title": "Animal products and defenses",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_egg_plant#cross;Egg Plant>  ·  Egg",
+            "§<link;mhera:crop_corpse_plant#cross;Corpse Plant>  ·  Rotten Flesh",
+            "§<link;mhera:crop_meat_rose#cross;Meat Rose>  ·  Raw Porkchop",
+            "§<link;mhera:crop_corium#cross;Corium>  ·  Leather",
+            "§<link;mhera:crop_spidernip#cross;Spidernip>  ·  Spider Eye",
+            "§<link;mhera:crop_slime_plant#cross;Slime Plant>  ·  Slimeball",
+            "§<link;mhera:crop_creeper_weed#cross;Creeper Weed>  ·  Gunpowder"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minerals",
+      "title": "Metals and diamonds",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_cyprium#cross;Cyprium>  ·  Tiny Pile of Copper Dust",
+            "§<link;mhera:crop_stagnium#cross;Stagnium>  ·  Tiny Pile of Tin Dust",
+            "§<link;mhera:crop_ferru#cross;Ferru>  ·  Iron Nugget",
+            "§<link;mhera:crop_plumbiscus#cross;Plumbiscus>  ·  Tiny Pile of Lead Dust",
+            "§<link;mhera:crop_aurelia#cross;Aurelia>  ·  Gold Nugget",
+            "§<link;mhera:crop_diareed#cross;Diareed>  ·  Tiny Pile of Diamond Dust or Diamond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exotic",
+      "title": "Warts and exotic crops",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_terra_wart#cross;Terra Wart>  ·  Terra Wart",
+            "§<link;mhera:crop_milk_wart#cross;Milk Wart>  ·  Milk Wart",
+            "§<link;mhera:crop_blazereed#cross;Blazereed>  ·  Blaze Powder",
+            "§<link;mhera:crop_withereed#cross;Withereed>  ·  Coal or Charcoal",
+            "§<link;mhera:crop_ender_blossom#cross;Ender Blossom>  ·  Ender Pearl",
+            "§<link;mhera:crop_tearstalks#cross;Tearstalks>  ·  Ghast Tear"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -201,7 +201,15 @@ final class WorldNative {
         return com.machinera.mhera.forge.content.CableBlock.paint(level, pos, state, color);
     }
 
+    static java.util.Set<String> journalKeys(Player player) {
+        return player.getPersistentData().getAllKeys();
+    }
+
     static Item supply(String name, Item.Properties props) {
+        if (name.equals("miners_ration"))
+            return new Item(
+                    props.food(
+                            new FoodProperties.Builder().nutrition(9).saturationMod(0.9f).build()));
         if (name.equals("terra_wart")) {
             return new TerraWart(props.food(new FoodProperties.Builder().alwaysEat().build()));
         }
@@ -316,6 +324,15 @@ final class WorldNative {
     }
 
     abstract static class CropBase extends Block implements EntityBlock {
+        @Override
+        public void entityInside(
+                BlockState state,
+                Level level,
+                BlockPos pos,
+                net.minecraft.world.entity.Entity entity) {
+            CropEffects.touch(state, level, pos, entity);
+        }
+
         CropBase(Properties settings) {
             super(settings);
         }

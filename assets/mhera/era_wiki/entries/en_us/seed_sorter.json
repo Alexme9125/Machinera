@@ -1,0 +1,53 @@
+{
+  "id": "seed_sorter",
+  "category": "world_machines",
+  "order": 101,
+  "title": "Seed Sorter",
+  "summary": "Identifies seed bags and separates matches, reserves and newly expressed traits.",
+  "icon": "mhera:seed_sorter",
+  "tags": [
+    "Seed Sorter",
+    "breeding",
+    "identification",
+    "seed bags"
+  ],
+  "item_bindings": [
+    "mhera:seed_sorter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Use and costs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:seed_sorter> sorts one bag every 10 ticks for 64 FE. It also pays the usual §<link;mhera:cropnalyzer#overview;Cropnalyzer> fee for each missing scan level. Its buffer holds 40,000 FE. Identification leaves the genome and breeding progress unchanged."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:seed_sorter",
+          "title": "Seed Sorter recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Operation and automation",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Load the four input slots at the top left. Place a reference bag by hand to filter by species, or leave the slot empty for all species. Pipes cannot replace or extract this bag.",
+            "Set minimum growth, gain and resistance with the plus and minus buttons. Click the trait button to cycle specializations. An identified reference bag reveals their names. A fully scanned sample also filters by its selected flavor. Stable mode requires every trait to be fixed.",
+            "Collect matches below and reserves from the sides. A bag with a specialization or flavor at 1/3 goes to the top unless it matches an explicit form or flavor filter and all other requirements. In that case it goes to the bottom.",
+            "When the target row is full the input stays in place and no power is spent. A redstone signal pauses the sorter. Put a stable sample in the §<link;mhera:seed_producer#overview;Seed Producer> by hand to multiply it."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_seed_bag#overview;Seed bags>  ·  §<link;mhera:crop_flavor#overview;Flavor in brewing crops>  ·  §<link;mhera:crop_automation#overview;Sorting and propagation>"
+        }
+      ]
+    }
+  ]
+}

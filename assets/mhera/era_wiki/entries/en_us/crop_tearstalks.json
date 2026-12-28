@@ -1,0 +1,100 @@
+{
+  "id": "crop_tearstalks",
+  "category": "crop_exotic",
+  "order": 60,
+  "title": "Tearstalks",
+  "summary": "Harvest Ghast Tear. Compare Twin drops and Pooled tears and check growing conditions.",
+  "icon": "minecraft:ghast_tear",
+  "tags": [
+    "Tearstalks",
+    "Twin drops",
+    "Pooled tears",
+    "Ghast Tear",
+    "crossbreeding",
+    "tearstalks"
+  ],
+  "item_bindings": [
+    "mhera:tearstalks_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tearstalks have two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_terra_wart#overview;Terra Wart> and §<link;mhera:crop_shining#overview;Shining Crop> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Crying Obsidian directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_ender_blossom#cross;Ender Blossom>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Twin drops",
+              "Ghast Tear × 2",
+              "0"
+            ],
+            [
+              "Pooled tears",
+              "Ghast Tear × 1–4",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Pooled tears starts with one drop when ripe. Leave it in place for one extra drop every eight random growth ticks, up to four. The harvester waits for all four. You can pick earlier by hand."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#exotic;Warts and exotic crops>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

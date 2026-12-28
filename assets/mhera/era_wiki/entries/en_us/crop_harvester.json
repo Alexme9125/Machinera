@@ -63,11 +63,23 @@
       "title": "Overflow protection and item collection",
       "blocks": [
         {
+          "type": "paragraph",
+          "text": "Marked parents stay on their sticks. Production plants yield produce. A mature, stable seed plant yields two bags for 124 FE, or four for the second specialization of flax and Ferru. Send the bags to the §<link;mhera:seed_sorter#overview;Seed Sorter> for selection."
+        },
+        {
+          "type": "paragraph",
+          "text": "By default only crop sticks are harvested. With Cultivera installed, use the mode button to include supported field crops. Plants undergoing pollination stay in the field."
+        },
+        {
           "type": "bullets",
           "items": [
             "Before harvesting a ripe crop, the machine checks that its 8 output slots can hold the full drop; if full, the crop stays on the stick and does not spill onto the ground.",
             "Attach hoppers below or on the sides, or connect bronze or steel item pipes with an extraction nozzle, to send harvested crops such as Ferru, Cyprium, Stickreed, or Terra Wart to storage or processing lines."
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_automation#overview;Sorting and propagation>"
         }
       ]
     }

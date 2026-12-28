@@ -1,0 +1,10 @@
+{
+  "id": "crop_fibers",
+  "parent": "crop_farming",
+  "order": 20,
+  "icon": "mhera:resin_fiber",
+  "title": {
+    "zh_cn": "纤维、树脂与果实",
+    "en_us": "Fibers, resin and fruit"
+  }
+}

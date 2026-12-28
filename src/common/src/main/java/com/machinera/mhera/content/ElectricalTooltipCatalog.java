@@ -138,6 +138,8 @@ public final class ElectricalTooltipCatalog {
         // World utility electric machines
         machine(map, "crop_harvester", 1);
         machine(map, "cropmatron", 1);
+        machine(map, "seed_sorter", 1);
+        machine(map, "seed_producer", 2);
         machine(map, "classic_cropmatron", 1);
         machine(map, "miner", 1);
         machine(map, "sorting_machine", 1);

@@ -1,0 +1,105 @@
+{
+  "id": "crop_bobs_yer_uncle_ranks_berries",
+  "category": "crop_fibers",
+  "order": 60,
+  "title": "Bobs-Yer-Uncle-Ranks Berries",
+  "summary": "Harvest Bobs-Yer-Uncle-Ranks Berry. Compare Early and Thick skin and check growing conditions.",
+  "icon": "mhera:bobs_yer_uncle_ranks_berry",
+  "tags": [
+    "Bobs-Yer-Uncle-Ranks Berries",
+    "Early",
+    "Thick skin",
+    "Bobs-Yer-Uncle-Ranks Berry",
+    "crossbreeding",
+    "bobs_yer_uncle_ranks_berries"
+  ],
+  "item_bindings": [
+    "mhera:bobs_yer_uncle_ranks_berries_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Bobs-Yer-Uncle-Ranks Berries have two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_founders#crops;Melon> and §<link;mhera:crop_founders#plants;Cocoa> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Block of Emerald directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_blackthorn#cross;Blackthorn>, §<link;mhera:crop_oil_berries#cross;Oil Berries>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Early",
+              "Bobs-Yer-Uncle-Ranks Berry × 1–3",
+              "0"
+            ],
+            [
+              "Thick skin",
+              "Bobs-Yer-Uncle-Ranks Berry × 3/6/9",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Early needs two thirds of the normal growth points per stage. Thick skin needs twice the normal points and yields three times as many berries. Extract the berries for emerald dust."
+        },
+        {
+          "type": "paragraph",
+          "text": "Both forms use three yield bands. Gain 0–11, 12–23 and 24–31 give the low, middle and high counts, respectively."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:bobs_yer_uncle_ranks_berry#overview;Bobs-Yer-Uncle-Ranks Berry>",
+            "§<link;mhera:crop_reference#fibers;Fibers, resin and fruit>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

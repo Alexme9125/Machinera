@@ -50,7 +50,7 @@ final class WorldFluidAccess {
                             Capabilities.FluidHandler.BLOCK,
                             WorldPlatform.machineType(),
                             (machine, side) ->
-                                    machine.kind == WorldMachineBlock.Kind.CROPMATRON
+                                    machine.kind.tankCount() > 0
                                                     && MachineAccess.connects(machine, side)
                                             ? MachinePorts.fluid(machine, side, new Port(machine))
                                             : null);
@@ -121,12 +121,14 @@ final class WorldFluidAccess {
 
         @Override
         public int getTanks() {
-            return 3;
+            return machine.kind.tankCount();
         }
 
         @Override
         public int getTankCapacity(int slot) {
-            return slot >= 0 && slot < 3 ? CropMatronLogic.TANK_CAPACITY_MB : 0;
+            return slot >= 0 && slot < machine.kind.tankCount()
+                    ? CropMatronLogic.TANK_CAPACITY_MB
+                    : 0;
         }
 
         @Override

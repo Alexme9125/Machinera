@@ -1,0 +1,100 @@
+{
+  "id": "crop_milk_wart",
+  "category": "crop_exotic",
+  "order": 20,
+  "title": "Milk Wart",
+  "summary": "Harvest Milk Wart. Compare Early buds and Many tubers and check growing conditions.",
+  "icon": "mhera:milk_wart",
+  "tags": [
+    "Milk Wart",
+    "Early buds",
+    "Many tubers",
+    "crossbreeding",
+    "milk_wart"
+  ],
+  "item_bindings": [
+    "mhera:milk_wart_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Milk Wart has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_founders#fungi;Nether Wart> and §<link;mhera:crop_founders#fungi;Red Mushroom> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Snow Block directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep both parents at light level 9–12 so the mushroom and its partner can both grow."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_terra_wart#cross;Terra Wart>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 2",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Early buds",
+              "Milk Wart × 1–16",
+              "1"
+            ],
+            [
+              "Many tubers",
+              "Milk Wart × 3–18",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:milk_wart#overview;Milk Wart>",
+            "§<link;mhera:crop_reference#exotic;Warts and exotic crops>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

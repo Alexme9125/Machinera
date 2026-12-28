@@ -1,0 +1,104 @@
+{
+  "id": "crop_egg_plant",
+  "category": "crop_produce",
+  "order": 10,
+  "title": "Egg Plant",
+  "summary": "Harvest Egg. Compare Staggered and Full bloom and check growing conditions.",
+  "icon": "minecraft:egg",
+  "tags": [
+    "Egg Plant",
+    "Staggered",
+    "Full bloom",
+    "Egg",
+    "crossbreeding",
+    "egg_plant"
+  ],
+  "item_bindings": [
+    "mhera:egg_plant_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Egg Plant has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_founders#crops;Pumpkin> and §<link;mhera:crop_founders#fungi;Brown Mushroom> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Hay Bale directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep both parents at light level 9–12 so the mushroom and its partner can both grow."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_corpse_plant#cross;Corpse Plant>, §<link;mhera:crop_meat_rose#cross;Meat Rose>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 2",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Staggered",
+              "Egg × 1",
+              "1"
+            ],
+            [
+              "Full bloom",
+              "Egg × 3–18",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Staggered gives exactly one egg and needs one more stage to flower again. Full bloom starts over after picking and gives a larger batch."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#produce;Animal products and defenses>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

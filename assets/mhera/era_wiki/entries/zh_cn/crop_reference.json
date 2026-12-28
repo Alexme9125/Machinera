@@ -1,0 +1,119 @@
+{
+  "id": "crop_reference",
+  "category": "crop_farming",
+  "order": 30,
+  "title": "杂交品种查阅",
+  "summary": "按收获物查找 33 种作物。各品种页列出确切的亲本和环境条件。",
+  "icon": "mhera:cropnalyzer",
+  "tags": [
+    "查阅",
+    "杂交表",
+    "亲本",
+    "杂交配方"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "按收获物找品种",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "这里收录 33 种杂交作物。点品种名可直接查到双亲、环境和两种专属性状。想自己试种，可先看§<link;mhera:crop_breeding#overview;入门指南>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_reference#fibers;纤维、树脂与果实>  ·  §<link;mhera:crop_reference#garden;花卉与田间感应>  ·  §<link;mhera:crop_reference#produce;动物产物与防护>  ·  §<link;mhera:crop_reference#minerals;金属与钻石>  ·  §<link;mhera:crop_reference#exotic;疣类与异界作物>"
+        }
+      ]
+    },
+    {
+      "id": "fibers",
+      "title": "纤维、树脂与果实",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_sticky_reed#cross;树脂甘蔗>  ·  黏性树脂",
+            "§<link;mhera:crop_flax#cross;亚麻>  ·  线",
+            "§<link;mhera:crop_resin_grass#cross;胶丝草>  ·  带胶纤维",
+            "§<link;mhera:crop_filter_cotton#cross;滤棉>  ·  滤棉絮",
+            "§<link;mhera:crop_oil_berries#cross;油浆果>  ·  油浆果",
+            "§<link;mhera:crop_bobs_yer_uncle_ranks_berries#cross;鲍勃叔叔浆果>  ·  鲍勃叔叔浆果",
+            "§<link;mhera:crop_blackthorn#cross;黑刺李>  ·  墨囊"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "花卉与田间感应",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_cyazint#cross;缤纷花>  ·  青色染料或品红色染料",
+            "§<link;mhera:crop_venomilia#cross;奇妙花>  ·  有机毒性粉末或长效除草花粉",
+            "§<link;mhera:crop_red_wheat#cross;红麦>  ·  红石粉",
+            "§<link;mhera:crop_shining#cross;闪光作物>  ·  荧石粉",
+            "§<link;mhera:crop_drought_flower#cross;报旱花>  ·  橙色染料",
+            "§<link;mhera:crop_field_bell#cross;守田铃>  ·  黄绿色染料",
+            "§<link;mhera:crop_eating_plant#cross;食人花>  ·  有机毒性粉末"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "produce",
+      "title": "动物产物与防护",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_egg_plant#cross;鸡蛋花>  ·  鸡蛋",
+            "§<link;mhera:crop_corpse_plant#cross;腐尸草>  ·  腐肉",
+            "§<link;mhera:crop_meat_rose#cross;肉玫瑰>  ·  生猪排",
+            "§<link;mhera:crop_corium#cross;皮革藤>  ·  皮革",
+            "§<link;mhera:crop_spidernip#cross;蛛丝花>  ·  蜘蛛眼",
+            "§<link;mhera:crop_slime_plant#cross;黏液草>  ·  黏液球",
+            "§<link;mhera:crop_creeper_weed#cross;苦力怕草>  ·  火药"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minerals",
+      "title": "金属与钻石",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_cyprium#cross;铜叶子>  ·  小撮铜粉",
+            "§<link;mhera:crop_stagnium#cross;锡叶子>  ·  小撮锡粉",
+            "§<link;mhera:crop_ferru#cross;铁叶草>  ·  铁粒",
+            "§<link;mhera:crop_plumbiscus#cross;铅叶子>  ·  小撮铅粉",
+            "§<link;mhera:crop_aurelia#cross;金叶草>  ·  金粒",
+            "§<link;mhera:crop_diareed#cross;钻石蔗>  ·  小撮钻石粉或钻石"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exotic",
+      "title": "疣类与异界作物",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_terra_wart#cross;大地疣>  ·  大地疣",
+            "§<link;mhera:crop_milk_wart#cross;牛奶疣>  ·  牛奶疣",
+            "§<link;mhera:crop_blazereed#cross;烈焰蔗>  ·  烈焰粉",
+            "§<link;mhera:crop_withereed#cross;凋灵蔗>  ·  煤炭或木炭",
+            "§<link;mhera:crop_ender_blossom#cross;末影花>  ·  末影珍珠",
+            "§<link;mhera:crop_tearstalks#cross;泪茎>  ·  恶魂之泪"
+          ]
+        }
+      ]
+    }
+  ]
+}

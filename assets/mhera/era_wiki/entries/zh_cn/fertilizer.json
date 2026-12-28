@@ -69,6 +69,10 @@
               "item": "mhera:bio_chaff"
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_care#overview;田间养护>"
         }
       ]
     }

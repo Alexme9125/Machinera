@@ -74,12 +74,20 @@
       "title": "Automated tending rules",
       "blocks": [
         {
+          "type": "paragraph",
+          "text": "The Crop-Matron tends marked parents, seed plants and production plants alike. Lines that depend on sustained irrigation or fertilization slow down or pause during a shortage and resume when supplies return."
+        },
+        {
           "type": "bullets",
           "items": [
             "When a planted non-weed crop drops below 20 nutrients, the machine prefers 200 mB of §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry> and 40 FE to add 100 nutrients (capped at 200). If slurry is unavailable, it uses 1 solid §<item;mhera:fertilizer>, 200 mB of Water, and 40 FE instead.",
             "When a planted non-weed crop drops below 50 hydration, the machine spends 200 mB of Water and 40 FE to restore hydration to 200. Empty sticks and weeds do not consume fertilizer or water.",
             "When the scan finds an empty or crossed breeding stick, a crop with protection below 20, or an active weed, the machine spends 100 mB of §<link;mhera:sodium_chlorate_solution#overview;Sodium Chlorate Solution> or 200 mB of §<link;mhera:organic_herbicide#overview;Organic Herbicide> plus 40 FE to clear any weed immediately and set protection to 100."
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_care#overview;Field care>  ·  §<link;mhera:crop_automation#overview;Sorting and propagation>"
         }
       ]
     }

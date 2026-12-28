@@ -48,6 +48,32 @@ final class CropCare {
             ServerLevel level, CropPlot plot, ItemStack stack, boolean automatic) {
         if (!plot.available() || stack.isEmpty()) return null;
         String id = WorldNative.itemId(stack);
+        if (!automatic
+                && stack.is(Items.BLAZE_POWDER)
+                && plot.species() == null
+                && plot.crossed()
+                && !plot.primed) {
+            var context = plot.context(level);
+            if (!com.machinera.mhera.api.crop.CropRoutes.preview(context).status().equals("powder")
+                    || !CropEngine.action(context, "care", id, Map.of()).allowed()) return null;
+            return new CropActions.Prepared(
+                    level,
+                    plot,
+                    context,
+                    Action.CARE,
+                    stack,
+                    1,
+                    31,
+                    List.of(),
+                    () -> {
+                        if (!com.machinera.mhera.api.crop.CropRoutes.preview(plot.context(level))
+                                .status()
+                                .equals("powder")) return false;
+                        plot.primed = true;
+                        plot.setChanged();
+                        return true;
+                    });
+        }
         var recipe = recipe(stack);
         if (recipe != null) {
             if (stack.getCount() < recipe.quantity()) return null;

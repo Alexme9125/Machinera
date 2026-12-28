@@ -1,0 +1,10 @@
+{
+  "id": "crop_minerals",
+  "parent": "crop_farming",
+  "order": 50,
+  "icon": "minecraft:gold_nugget",
+  "title": {
+    "zh_cn": "金属与钻石",
+    "en_us": "Metals and diamonds"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "crop_tearstalks",
+  "category": "crop_exotic",
+  "order": 60,
+  "title": "泪茎",
+  "summary": "收获恶魂之泪。比较双滴与蓄泪的用途，查阅移栽要求。",
+  "icon": "minecraft:ghast_tear",
+  "tags": [
+    "泪茎",
+    "泪茎作物",
+    "双滴",
+    "蓄泪",
+    "恶魂之泪",
+    "杂交",
+    "tearstalks"
+  ],
+  "item_bindings": [
+    "mhera:tearstalks_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "泪茎有两种专属性状。想选定一种，可先保留两株泪茎做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_terra_wart#overview;大地疣>，中间留空交叉架，右边种§<link;mhera:crop_shining#overview;闪光作物>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把哭泣的黑曜石放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_ender_blossom#cross;末影花>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 3 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "双滴",
+              "恶魂之泪 × 2",
+              "0"
+            ],
+            [
+              "蓄泪",
+              "恶魂之泪 × 1–4",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "蓄泪型成熟时先有一滴。继续留株，每过 8 次随机生长刻再蓄一滴，最多四滴。收割机会等蓄满再收，手采可以提前。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#exotic;疣类与异界作物>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

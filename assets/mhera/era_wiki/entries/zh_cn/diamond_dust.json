@@ -68,6 +68,10 @@
               "item": "mhera:ender_pearl_dust"
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_diareed#production;钻石蔗>  ·  §<link;mhera:crop_bobs_yer_uncle_ranks_berries#production;鲍勃叔叔浆果>。"
         }
       ]
     }

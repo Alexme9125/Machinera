@@ -37,15 +37,22 @@ public final class CropRenderer implements BlockEntityRenderer<CropPlot> {
             int light,
             int overlay) {
         if (!plot.usesCarrier()) return;
-        draw(true, pose.last(), buffers.getBuffer(mesh.frame(plot)), light, overlay);
+        draw(true, 0, pose.last(), buffers.getBuffer(mesh.frame(plot)), light, overlay);
         var plant = mesh.plant(plot);
-        if (plant != null) draw(false, pose.last(), buffers.getBuffer(plant), light, overlay);
+        if (plant != null)
+            draw(false, CropMesh.lean(plot), pose.last(), buffers.getBuffer(plant), light, overlay);
     }
 
     private static void draw(
-            boolean frame, PoseStack.Pose entry, VertexConsumer vertices, int light, int overlay) {
+            boolean frame,
+            int lean,
+            PoseStack.Pose entry,
+            VertexConsumer vertices,
+            int light,
+            int overlay) {
         CropMesh.draw(
                 frame,
+                lean,
                 (x, y, z, u, v, nx, nz) ->
                         vertices.vertex(entry.pose(), x, y, z)
                                 .color(255, 255, 255, 255)

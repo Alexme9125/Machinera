@@ -1,0 +1,93 @@
+{
+  "id": "crop_automation",
+  "category": "crop_guide",
+  "order": 70,
+  "title": "Sorting, harvesting and propagation",
+  "summary": "Choose the parents, then automate care, harvesting and sorting. Multiply stable lines in the field or in a machine.",
+  "icon": "mhera:seed_sorter",
+  "tags": [
+    "sorting",
+    "harvesting",
+    "propagation",
+    "automation",
+    "seed production"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Separate breeding from harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Place a Crop-Matron and a Crop Harvester side by side near the field center. Each reaches four blocks horizontally in either direction and one block above or below. Keep production plants in the overlap and crossings outside the harvester’s reach so new offspring can ripen undisturbed."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sneak and right-click a plant with the Cropnalyzer to change roles. The harvester skips both marked parents while the Crop-Matron still tends them. Only stable plants can enter seed production."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:cropmatron#overview;Crop-Matron>  ·  §<link;mhera:crop_harvester#overview;Crop Harvester>  ·  §<link;mhera:cropnalyzer#overview;Cropnalyzer>"
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "title": "A sorting example",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Place a reference bag by hand, set minimum Gain to 12 and leave the stable-only filter off. Feed in candidate bags. Select a specialization with the trait button if desired. A fully scanned flavored reference also filters by flavor."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Extract from",
+            "Bags"
+          ],
+          "rows": [
+            [
+              "Bottom",
+              "Selected bags matching the filter"
+            ],
+            [
+              "Sides",
+              "Reserve bags"
+            ],
+            [
+              "Top",
+              "New specialization or flavor at 1/3"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "An explicit specialization or flavor match that meets every requirement takes priority at the bottom. Other new traits go to the top first. The sorter handles one bag per 10 ticks for 64 FE fully scanned or 2,224 FE unscanned. A full destination leaves the input in place."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:seed_sorter#overview;Seed Sorter>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_flavor#overview;Flavor in brewing crops>"
+        }
+      ]
+    },
+    {
+      "id": "multiply",
+      "title": "Two ways to multiply a stable line",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "In the field, mark stable plants for seed production. At maturity the harvester spends 124 FE for two bags and resets the plant to stage 0. Many shoots Flax and Division Ferru yield four bags.",
+            "In a Seed Producer, insert a stable bag manually and supply water and slurry. The sample stays in place. Each batch runs for 128 ticks at 128 FE/t and consumes 1,000 mB water and 400 mB slurry when four bags are ready.",
+            "The machines sort and multiply seed. To advance a trait, choose parents and raise the next generation on a crossing."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:seed_producer#overview;Seed Producer>  ·  §<link;mhera:crop_seed_bag#overview;Seed bags>  ·  §<link;mhera:crop_breeding#overview;Crop breeding guide>"
+        }
+      ]
+    }
+  ]
+}

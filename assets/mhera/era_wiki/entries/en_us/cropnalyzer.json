@@ -1,7 +1,7 @@
 {
   "id": "cropnalyzer",
-  "category": "crops_construction",
-  "order": 20,
+  "category": "crop_guide",
+  "order": 30,
   "title": "Cropnalyzer",
   "summary": "Scans crop species and traits in the field or inside seed bags, with a 400,000 FE energy capacity.",
   "icon": "mhera:cropnalyzer",
@@ -20,7 +20,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:cropnalyzer> stores 400,000 FE and charges at 512 FE/t. Right-click a planted crop to inspect its traits. Built-in species track Growth, Gain, and Resistance, and a standard seed bag requires 4 scans to reveal all details. Added species can define different traits and scan counts; scroll the mouse wheel when more than three lines appear."
+          "text": "Right-click a plant with the §<item;mhera:cropnalyzer> to inspect its species, stage and trait stability. Standard seed bags take four scans. Scroll to see additional traits. Scanning, copying and transplanting never advance a generation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sneak and right-click a plant to cycle roles. One bar marks the main parent, two bars the pollen parent and a sprout a seed mother. Harvesters skip parents. Unstable plants cannot produce seed batches."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the analyzer on an empty lattice to check its parents and conditions. Sneak to request a clue. Successful crosses record the parents and conditions. With no seed bag in the other hand, sneak and use the analyzer in air to read your journal."
         },
         {
           "type": "table",
@@ -51,6 +59,24 @@
           "type": "recipe",
           "item": "mhera:cropnalyzer",
           "title": "Cropnalyzer recipe"
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "title": "Field controls and journal",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use normally on a plant to read its traits without advancing the scan level of future bags. Sneak and use it again to cycle through Produce, Main parent, Pollen parent and Seed production. Unstable plants skip seed production."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sneak and inspect an empty crossing for one undiscovered condition. Check again after a successful cross to see the recorded condition and species. Put away the bag in your other hand before opening the journal."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_breeding#overview;Crop breeding guide>  ·  §<link;mhera:crop_stick#overview;Crop Stick>  ·  §<link;mhera:crop_seed_bag#overview;Seed bags>  ·  §<link;mhera:crop_selection#overview;Selecting a line>"
         }
       ]
     }

@@ -3,10 +3,10 @@ package orchard;
 import com.machinera.mhera.api.crop.minecraft.CropAccess;
 import com.machinera.mhera.api.crop.minecraft.CropFrameAccess;
 import com.machinera.mhera.api.crop.minecraft.CropSeedAccess;
-import com.machinera.mhera.power.EuBuffer;
 import com.machinera.mhera.power.WorldPowerPort;
 import java.util.Properties;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -25,6 +25,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** Exercise real machine ticks, without calls into the private world implementation. */
 final class OrchardMachines {
+    private static final int HARVEST_FE = 124;
+    private static final int CARE_DOSE_FE = 40;
     private final AbstractContainerMenu[] menus = new AbstractContainerMenu[4];
     private CropAccess.Plan stale;
     private int elapsed;
@@ -60,16 +62,17 @@ final class OrchardMachines {
                     ((MenuProvider) device).createMenu(10 + row, player.getInventory(), player);
             int charge =
                     switch (row) {
-                        case 1 -> 30;
-                        case 3 -> 20;
-                        default -> 31;
+                        case 1 -> HARVEST_FE - 1;
+                        case 3 -> 2 * CARE_DOSE_FE;
+                        default -> HARVEST_FE;
                     };
-            check(((WorldPowerPort) device).receive(charge) == charge, "initial power");
+            check(((WorldPowerPort) device).receiveFe(charge, false) == charge, "initial power");
         }
         for (int index = 1; index < 8; index++) {
             menus[0].getSlot(index).set(new ItemStack(Items.STONE, 64));
         }
         stale = CropAccess.planHarvest(level, plant(0)).orElseThrow();
+        check(stale.costFe() == HARVEST_FE, "harvest FE");
         stale.outputs().get(0).setCount(1);
         check(stale.outputs().get(0).getCount() == 2, "preview alias");
         menus[3].getSlot(0).set(new ItemStack(Items.KELP));
@@ -84,16 +87,21 @@ final class OrchardMachines {
     }
 
     boolean checkTick(ServerLevel level, Properties report) {
-        if (++elapsed > 120) throw new AssertionError("Crop machines did not tick");
+        if (++elapsed > 120)
+            throw new AssertionError(
+                    "Unfinished crop work, harvester FE="
+                            + energy(level, 2)
+                            + ", matron FE="
+                            + energy(level, 3));
         if (elapsed == 1) check(!stale.commit(), "stale operation");
         if (energy(level, 2) != 0 || energy(level, 3) != 0) return false;
         check(
-                energy(level, 0) == 31
+                energy(level, 0) == HARVEST_FE
                         && menus[0].getSlot(0).getItem().isEmpty()
                         && age(level, 0) == 9,
                 "two outputs cannot fit one slot");
         check(
-                energy(level, 1) == 30
+                energy(level, 1) == HARVEST_FE - 1
                         && menus[1].getSlot(0).getItem().isEmpty()
                         && age(level, 1) == 9,
                 "insufficient power");
@@ -127,14 +135,54 @@ final class OrchardMachines {
                 "matron persisted fluid");
     }
 
+    static SeedMachineChecks seedChecks(ServerLevel level, boolean restart, Properties report) {
+        return new SeedMachineChecks(
+                level,
+                FakePlayerFactory.getMinecraft(level),
+                restart,
+                path -> ForgeRegistries.BLOCKS.getValue(ResourceLocation.tryParse("mhera:" + path)),
+                path -> ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse("mhera:" + path)),
+                pos -> verifySeedPorts(level, pos, report),
+                (name, ok) -> {
+                    check(ok, name);
+                    report.setProperty(name, "passed");
+                });
+    }
+
+    private static void verifySeedPorts(ServerLevel level, BlockPos pos, Properties report) {
+        var machine = level.getBlockEntity(pos);
+        for (var side : Direction.values()) {
+            var handler =
+                    machine.getCapability(ForgeCapabilities.ITEM_HANDLER, side)
+                            .orElseThrow(() -> new AssertionError("missing item port " + side));
+            check(
+                    handler.extractItem(0, 1, false).isEmpty(),
+                    "reference bag extracted from " + side);
+        }
+        report.setProperty("seed-sample-pipe-protected", "passed");
+        var port =
+                machine.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.EAST)
+                        .orElseThrow(() -> new AssertionError("missing fluid port"));
+        var water = new FluidStack(Fluids.WATER, 1000);
+        check(
+                port.fill(water, IFluidHandler.FluidAction.SIMULATE) == 1000
+                        && port.getFluidInTank(0).getAmount() == 1000,
+                "simulated water fill");
+        check(
+                port.fill(water, IFluidHandler.FluidAction.EXECUTE) == 1000
+                        && port.getFluidInTank(0).getAmount() == 2000,
+                "committed water fill");
+        report.setProperty("seed-water-pipe-transfer", "passed");
+    }
+
     private static IFluidHandler tank(ServerLevel level) {
         return level.getBlockEntity(machine(3))
                 .getCapability(ForgeCapabilities.FLUID_HANDLER)
                 .orElseThrow(() -> new AssertionError("Missing care fluid handler"));
     }
 
-    private static double energy(ServerLevel level, int row) {
-        return ((EuBuffer) level.getBlockEntity(machine(row))).bufferedEu().stored();
+    private static long energy(ServerLevel level, int row) {
+        return ((WorldPowerPort) level.getBlockEntity(machine(row))).feStored();
     }
 
     private static int age(ServerLevel level, int row) {

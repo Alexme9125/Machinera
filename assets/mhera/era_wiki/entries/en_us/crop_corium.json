@@ -1,0 +1,104 @@
+{
+  "id": "crop_corium",
+  "category": "crop_produce",
+  "order": 40,
+  "title": "Corium",
+  "summary": "Harvest Leather. Compare Bushy and Climbing and check growing conditions.",
+  "icon": "minecraft:leather",
+  "tags": [
+    "Corium",
+    "Bushy",
+    "Climbing",
+    "Leather",
+    "crossbreeding",
+    "corium"
+  ],
+  "item_bindings": [
+    "mhera:corium_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Corium has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_flax#overview;Flax> and §<link;mhera:crop_venomilia#overview;Venomilia> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Brown Wool directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_eating_plant#cross;Eating Plant>, §<link;mhera:crop_spidernip#cross;Spidernip>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Bushy",
+              "Leather × 2–17",
+              "0"
+            ],
+            [
+              "Climbing",
+              "Leather × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The table assumes no support. Stack one to three fences or iron bars directly above the plant. Both forms then regrow from stage 2. Bushy yields 2–4 leather and Climbing yields 1–3 plus the support height. At stage 2, pick a supported Climbing plant by hand for one leather and leave it at stage 1."
+        },
+        {
+          "type": "paragraph",
+          "text": "Supported plants use three yield bands. Gain 0–11, 12–23 and 24–31 give the low, middle and high counts, respectively."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#produce;Animal products and defenses>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

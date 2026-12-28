@@ -1,0 +1,36 @@
+{
+  "id": "wash_filter",
+  "category": "crops_construction",
+  "order": 144,
+  "title": "洗矿滤芯",
+  "summary": "放入洗矿机升级槽。",
+  "icon": "mhera:wash_filter",
+  "tags": [
+    "洗矿滤芯",
+    "育种"
+  ],
+  "item_bindings": [
+    "mhera:wash_filter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "来源与使用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "放入洗矿机升级槽。每完成一批洗矿消耗一片，净耗水量减半，余数向上取整。输出阻塞时不消耗滤芯。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:wash_filter",
+          "title": "合成方法"
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_filter_cotton#production;滤棉>。"
+        }
+      ]
+    }
+  ]
+}

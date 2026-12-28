@@ -8,10 +8,15 @@
   "traits": [
     "mhera:growth",
     "mhera:gain",
-    "mhera:resistance"
+    "mhera:resistance",
+    "mhera:form",
+    "mhera:growth_steps",
+    "mhera:gain_steps",
+    "mhera:resistance_steps",
+    "mhera:form_steps"
   ],
   "weed": false,
-  "tier_pool": true,
+  "tier_pool": false,
   "growth": {
     "min_light": 9
   },
@@ -28,5 +33,12 @@
   "name_key": "block.mhera.terra_wart_crop",
   "appearance": {
     "reuse": "mhera:terra_wart"
+  },
+  "cross": {
+    "parents": [
+      "mhera:nether_wart",
+      "mhera:red_mushroom"
+    ],
+    "condition": "minecraft:dirt"
   }
 }

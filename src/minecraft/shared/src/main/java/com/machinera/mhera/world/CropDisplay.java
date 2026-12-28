@@ -2,6 +2,7 @@ package com.machinera.mhera.world;
 
 import com.machinera.mhera.api.crop.CropCatalog;
 import com.machinera.mhera.api.crop.CropGenome;
+import com.machinera.mhera.api.crop.CropLineage;
 import com.machinera.mhera.network.CropDisplayPacket;
 import com.machinera.mhera.platform.NetworkFacade;
 import java.util.ArrayList;
@@ -87,6 +88,13 @@ public final class CropDisplay {
         return Component.translatable(key);
     }
 
+    private static Component progress(CropGenome genes, String id) {
+        int steps = CropLineage.progress(genes, id);
+        return steps == CropLineage.GENERATIONS
+                ? Component.translatable("crop.mhera.stable")
+                : Component.literal("  " + steps + "/" + CropLineage.GENERATIONS);
+    }
+
     static List<Component> traits(String speciesId, CropGenome genes, int scan) {
         var catalog = snapshot();
         var plant = catalog.species().get(speciesId);
@@ -99,13 +107,46 @@ public final class CropDisplay {
                 continue;
             }
             if (trait.visibleAt() > scan) continue;
+            if (id.startsWith("mhera:") && id.endsWith("_steps")) continue;
+            if (id.equals(CropLineage.FLAVOR)) {
+                int flavor = CropLineage.flavor(genes);
+                var value =
+                        Component.translatable(
+                                flavor == 0
+                                        ? "crop.mhera.flavor.none"
+                                        : "crop."
+                                                + speciesId.replace(':', '.')
+                                                + ".flavor."
+                                                + flavor);
+                if (flavor != 0) value.append(progress(genes, id));
+                lines.add(
+                        Component.translatable(
+                                "mhera.world.analyzer.trait", label(trait.key(), id), value));
+                continue;
+            }
+            if (id.equals(CropLineage.FORM)) {
+                int form = CropLineage.form(speciesId, genes);
+                lines.add(
+                        Component.translatable(
+                                        form == 0
+                                                ? "crop.mhera.form.none"
+                                                : "crop."
+                                                        + speciesId.replace(':', '.')
+                                                        + ".form."
+                                                        + form)
+                                .append(progress(genes, id)));
+                continue;
+            }
             String value = genes.values().get(id);
             if (value == null) continue;
             var key = trait.key();
             if (key.equals("mhera.world.analyzer.growth")
                     || key.equals("mhera.world.analyzer.gain")
                     || key.equals("mhera.world.analyzer.resistance")) {
-                lines.add(Component.translatable(key, value));
+                var description = Component.translatable(key, value);
+                if (plant.traits().contains(CropLineage.FORM))
+                    description.append(progress(genes, id));
+                lines.add(description);
             } else {
                 lines.add(
                         Component.translatable(

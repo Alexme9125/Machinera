@@ -1,0 +1,101 @@
+{
+  "id": "crop_milk_wart",
+  "category": "crop_exotic",
+  "order": 20,
+  "title": "牛奶疣",
+  "summary": "收获牛奶疣。比较早发与多球茎的用途，查阅移栽要求。",
+  "icon": "mhera:milk_wart",
+  "tags": [
+    "牛奶疣",
+    "牛奶疣作物",
+    "早发",
+    "多球茎",
+    "杂交",
+    "milk_wart"
+  ],
+  "item_bindings": [
+    "mhera:milk_wart_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "牛奶疣有两种专属性状。想选定一种，可先保留两株牛奶疣做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_founders#fungi;下界疣>，中间留空交叉架，右边种§<link;mhera:crop_founders#fungi;红蘑菇>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把雪块放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把亲本处的亮度控制在 9 至 12，两株都能生长。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_terra_wart#cross;大地疣>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 2 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "早发",
+              "牛奶疣 × 1–16",
+              "1"
+            ],
+            [
+              "多球茎",
+              "牛奶疣 × 3–18",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:milk_wart#overview;牛奶疣>",
+            "§<link;mhera:crop_reference#exotic;疣类与异界作物>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "crop_care",
+  "category": "crop_guide",
+  "order": 60,
+  "title": "Field care and weed control",
+  "summary": "Check light, farmland, water, nutrients and weed protection. A transplanted crop may have different needs from the crossing.",
+  "icon": "mhera:hydration_cell",
+  "tags": [
+    "irrigation",
+    "fertilizer",
+    "water",
+    "weeds",
+    "light",
+    "transplant"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Check light and soil first",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Most crops need light level 9 or higher. Both mushrooms grow at 0–12. Keep them at 9–12 alongside a light-loving parent. Direct daylight needs open sky with sky light of at least 12 after dimming. Glass also blocks direct sun."
+        },
+        {
+          "type": "paragraph",
+          "text": "Moist farmland helps growth. Water and nutrients stored in the stick each add four growth points when present. Random growth ticks use up both stores and weed protection, even on ripe plants."
+        },
+        {
+          "type": "paragraph",
+          "text": "Read the production requirements before moving a plant. Metal crops check their support for the final stage. Some resource crops need it at every stage. Changing the block under an existing plant cannot change its species."
+        }
+      ]
+    },
+    {
+      "id": "supplies",
+      "title": "Manual care",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Use on a stick",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "Water bucket or Hydration Cell",
+              "Fill to 200 water and moisten the farmland"
+            ],
+            [
+              "Fertilizer, slurry bucket or slurry cell",
+              "Add 100 nutrients when at 100 or less"
+            ],
+            [
+              "Sodium Chlorate Solution or Organic Herbicide",
+              "Clear weeds or protect a bare stick with 100 points"
+            ],
+            [
+              "Long-lasting Weedkiller Pollen",
+              "Add 200 weed protection"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Right-click with an empty hand to clear weeds. Empty single sticks can sprout weeds, which spread to neighboring production plants. Resistance reduces that risk. Crossings, marked parents and seed plants are protected against spread."
+        },
+        {
+          "type": "paragraph",
+          "text": "See §<link;mhera:hydration_cell#overview;Hydration Cell>, §<link;mhera:fertilizer#overview;Fertilizer>, §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry> and §<link;mhera:potent_pollen#overview;weedkiller pollen> for supplies."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:weed#overview;Weeds>  ·  §<link;mhera:cropmatron#overview;Crop-Matron>  ·  §<link;mhera:crop_troubleshooting#overview;Troubleshooting>"
+        }
+      ]
+    }
+  ]
+}

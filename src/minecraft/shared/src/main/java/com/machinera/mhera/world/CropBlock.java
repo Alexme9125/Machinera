@@ -16,6 +16,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A plot is a pair of crop sticks, a crossing lattice, or a growing crop. */
 final class CropBlock extends WorldNative.CropBase {
+    static final net.minecraft.world.level.block.state.properties.IntegerProperty ROLE =
+            net.minecraft.world.level.block.state.properties.IntegerProperty.create("role", 0, 3);
+    static final BooleanProperty ACTIVE = BlockStateProperties.POWERED;
     static final BooleanProperty CROSSED = BooleanProperty.create("crossed");
     static final net.minecraft.world.level.block.state.properties.IntegerProperty AGE =
             BlockStateProperties.AGE_7;
@@ -25,7 +28,12 @@ final class CropBlock extends WorldNative.CropBase {
     CropBlock(Properties properties, String binding) {
         super(properties);
         this.binding = binding;
-        registerDefaultState(defaultBlockState().setValue(CROSSED, false).setValue(AGE, 0));
+        registerDefaultState(
+                defaultBlockState()
+                        .setValue(CROSSED, false)
+                        .setValue(AGE, 0)
+                        .setValue(ACTIVE, false)
+                        .setValue(ROLE, 0));
     }
 
     boolean carrier() {
@@ -38,7 +46,7 @@ final class CropBlock extends WorldNative.CropBase {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(CROSSED, AGE);
+        builder.add(CROSSED, AGE, ACTIVE, ROLE);
     }
 
     @Override
@@ -69,6 +77,30 @@ final class CropBlock extends WorldNative.CropBase {
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!canSurvive(state, level, pos)) level.destroyBlock(pos, true);
+        else if (level.getBlockEntity(pos) instanceof CropPlot plot)
+            CropEffects.refresh(level, plot);
+    }
+
+    @Override
+    public boolean isSignalSource(BlockState state) {
+        return carrier()
+                || "mhera:red_wheat".equals(binding)
+                || "mhera:creeper_weed".equals(binding);
+    }
+
+    @Override
+    public int getSignal(
+            BlockState state, BlockGetter level, BlockPos pos, net.minecraft.core.Direction face) {
+        if (!state.getValue(ACTIVE) || !isSignalSource(state)) return 0;
+        if (!carrier()) return 15;
+        if (level.getBlockEntity(pos) instanceof CropPlot plot) {
+            String id = plot.speciesId().isEmpty() ? plot.clientSpeciesId() : plot.speciesId();
+            if (id.equals("mhera:drought_flower")
+                    || id.equals("mhera:field_bell")
+                    || id.equals("mhera:red_wheat")
+                    || id.equals("mhera:creeper_weed")) return 15;
+        }
+        return 0;
     }
 
     @Override

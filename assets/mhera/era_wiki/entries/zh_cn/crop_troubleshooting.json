@@ -1,0 +1,107 @@
+{
+  "id": "crop_troubleshooting",
+  "category": "crop_guide",
+  "order": 90,
+  "title": "育种排错",
+  "summary": "交叉架不出苗、植株不成熟或机器不出种时，按分析器读数逐项检查。",
+  "icon": "minecraft:shears",
+  "tags": [
+    "排错",
+    "不出苗",
+    "无亲本",
+    "不成熟",
+    "不稳定",
+    "未鉴定",
+    "无输出"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "交叉架不出苗",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "先拿分析器右击中间的架子。看见植株信息就说明这格已有作物。要继续试种，潜行用剪刀右击移走它。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "检查结果",
+            "处理方法"
+          ],
+          "rows": [
+            [
+              "还是普通架",
+              "对空架再用一根作物架"
+            ],
+            [
+              "缺亲本或未成熟",
+              "检查同层四邻。等两株成熟，别用制种株"
+            ],
+            [
+              "亲本过多",
+              "只标一株主亲本和一株副亲本"
+            ],
+            [
+              "要求主亲本",
+              "双亲有稳定但相反的分型或风味。指定要保留的一株"
+            ],
+            [
+              "无配对",
+              "换一株亲本。只换环境没有用"
+            ],
+            [
+              "条件不足",
+              "潜行检查空架，根据提示换底块、棚顶或补材料"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "提示就绪后让地块保持加载，等待随机生长刻。有两株同种亲本时，交叉架只会做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;作物架>  ·  §<link;mhera:cropnalyzer#overview;作物分析器>  ·  §<link;mhera:crop_reference#overview;杂交品种查阅>"
+        }
+      ]
+    },
+    {
+      "id": "growing",
+      "title": "移栽后停止生长",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "先看当前阶段和成熟阶段。蘑菇怕太亮，其他作物大多需要亮度至少 9。",
+            "最后一阶迟迟不动，查该品种页的移栽要求。核对耕地正下方的支撑方块，再检查天气和直射日光。",
+            "耕地湿润不代表架内有水。需要持续供水肥的品系，分别补水和养分。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_care#overview;田间养护>  ·  §<link;mhera:cropmatron#overview;作物监管机>"
+        }
+      ]
+    },
+    {
+      "id": "machines",
+      "title": "机器没有预期产出",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "收割机跳过亲本。制种株只出种子，部分积存型植株要等蓄满。还要检查电力和整批存放空间。",
+            "分选机先看顶部新性状出口，再查品种样本、风味和最低数值。预留一次补完全部鉴定阶段的电量。",
+            "制种机要看每项性状是否稳定。鉴定到第 4 阶只表示能看清性状。检查水和肥浆是否够一批，撤掉暂停机器的红石信号。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_automation#overview;分选与制种>  ·  §<link;mhera:crop_seed_bag#overview;种子袋>  ·  §<link;mhera:crop_breeding#overview;作物育种入门>"
+        }
+      ]
+    }
+  ]
+}

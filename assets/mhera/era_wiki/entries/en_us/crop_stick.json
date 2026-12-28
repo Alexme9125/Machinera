@@ -1,15 +1,16 @@
 {
   "id": "crop_stick",
-  "category": "crops_construction",
+  "category": "crop_guide",
   "order": 10,
   "title": "Crop Stick",
-  "summary": "Frame for growing and crossbreeding crops. Machinera includes 50 built-in species, and data packs or add-ons can add more species and breeding rules.",
+  "summary": "Plant on single sticks. Add a second stick to an empty one to cross neighbors on the four cardinal sides.",
   "icon": "mhera:crop_stick",
   "tags": [
     "crop stick",
-    "crossbreeding",
-    "crops",
-    "ferru"
+    "lattice",
+    "crossing",
+    "farmland",
+    "substrate"
   ],
   "item_bindings": [
     "mhera:crop_stick"
@@ -17,45 +18,106 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview",
+      "title": "Setting up Crop Sticks",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Place a §<item;mhera:crop_stick> on farmland and right-click with seeds, a sapling, sugar cane, or Terra Wart to plant it. Place a second stick onto an empty frame between mature plants for a chance to crossbreed a new crop."
+          "text": "Use a §<item;mhera:crop_stick> on farmland, then plant a starter item or a seed bag on it. For a crossing, leave the stick empty and use a second Crop Stick on it."
         },
         {
-          "type": "table",
-          "headers": [
-            "Mechanic",
-            "Rules"
-          ],
-          "rows": [
-            [
-              "Built-in traits",
-              "Growth, Gain, and Resistance"
-            ],
-            [
-              "Default crossing rules",
-              "Sugar Cane and Wheat can cross directly into resin-producing Sticky Reed; general crosses target the rounded-up average of both parent tiers plus 1 (with a +/- 1 range)"
-            ],
-            [
-              "Under-farmland block",
-              "Aurelia (Gold), Ferru (Iron), Cyprium (Copper), Stagnium (Tin), Plumbiscus (Lead), and Diareed (Diamond) require their matching storage block beneath the farmland to mature"
-            ],
-            [
-              "Care and harvest",
-              "Empty-hand right-click harvests ripe drops without uprooting; maintain plots with Fertilizer or Fertilizer Slurry, Hydration Cells, and Sodium Chlorate Solution or Organic Herbicide, or automate care and harvesting with Crop-Matrons and Crop Harvesters"
-            ],
-            [
-              "Added species",
-              "Custom frames can specify their own breeding algorithm; if a species's data pack or add-on is temporarily removed, the plant stays in place and resumes growing once it returns"
-            ]
-          ]
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_breeding#overview;Crop breeding guide>  ·  §<link;mhera:crop_founders#overview;Starter crops>  ·  §<link;mhera:crop_seed_bag#overview;Seed bags>"
         },
         {
           "type": "recipe",
           "item": "mhera:crop_stick",
           "title": "Crop Stick recipe"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "Top and side views",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "West",
+            "Center",
+            "East"
+          ],
+          "rows": [
+            [
+              "Empty",
+              "Parent A",
+              "Empty"
+            ],
+            [
+              "Empty",
+              "Empty crossing",
+              "Parent B"
+            ],
+            [
+              "Empty",
+              "Empty",
+              "Empty"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Parents can face each other across the crossing or form a corner as shown. Each must touch the center on the same level. Diagonals do not count. Lift any seedling already in the center."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Top to bottom",
+            "Where to look"
+          ],
+          "rows": [
+            [
+              "Canopy",
+              "One or two blocks above, or open sky"
+            ],
+            [
+              "Crossing",
+              "Parents on the same level"
+            ],
+            [
+              "Farmland",
+              "Keep in place"
+            ],
+            [
+              "Substrate",
+              "Directly under the farmland"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dig a shallow trench alongside the row to swap the block under the center. Keep the farmland intact. If the analyzer asks for open sky, remove glass and leaves as well."
+        }
+      ]
+    },
+    {
+      "id": "parents",
+      "title": "Choosing the parents",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "With just two plants, let both ripen. With three or four, sneak and right-click with the Cropnalyzer to mark one main parent and one pollen parent. Duplicate marks for the same role stop the crossing. Seed plants are excluded."
+        },
+        {
+          "type": "paragraph",
+          "text": "The parents and surroundings determine the species. Parent order only affects inheritance. Inspect the empty crossing to check the pair."
+        },
+        {
+          "type": "paragraph",
+          "text": "Data packs and add-ons can supply their own sticks and breeding rules. Keep plants with missing definitions in place until those definitions are restored. A Machinera crop that was ripe before upgrading retains one harvest under its previous rules. Shearing or transplanting forfeits that harvest."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:cropnalyzer#overview;Cropnalyzer>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_troubleshooting#overview;Troubleshooting>"
         }
       ]
     }

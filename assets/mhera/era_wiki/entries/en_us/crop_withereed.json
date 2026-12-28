@@ -1,0 +1,95 @@
+{
+  "id": "crop_withereed",
+  "category": "crop_exotic",
+  "order": 40,
+  "title": "Withereed",
+  "summary": "Harvest Coal or Charcoal. Compare Coal and Charcoal and check growing conditions.",
+  "icon": "minecraft:coal",
+  "tags": [
+    "Withereed",
+    "Coal",
+    "Charcoal",
+    "crossbreeding",
+    "withereed"
+  ],
+  "item_bindings": [
+    "mhera:withereed_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Withereed has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_sticky_reed#overview;Stickreed> and §<link;mhera:crop_founders#fungi;Nether Wart> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Soul Soil directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_blazereed#cross;Blazereed>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Coal",
+              "Coal × 1–16",
+              "0"
+            ],
+            [
+              "Charcoal",
+              "Charcoal × 1–16",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#exotic;Warts and exotic crops>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "crop_filter_cotton",
+  "category": "crop_fibers",
+  "order": 40,
+  "title": "滤棉",
+  "summary": "收获滤棉絮。比较丰絮与再生的用途，查阅移栽要求。",
+  "icon": "mhera:cotton_tuft",
+  "tags": [
+    "滤棉",
+    "丰絮",
+    "再生",
+    "滤棉絮",
+    "杂交",
+    "filter_cotton"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "滤棉有两种专属性状。想选定一种，可先保留两株滤棉做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_sticky_reed#overview;树脂甘蔗>，中间留空交叉架，右边种§<link;mhera:crop_flax#overview;亚麻>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把沙砾放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_resin_grass#cross;胶丝草>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 3 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "丰絮",
+              "滤棉絮 × 3–18",
+              "0"
+            ],
+            [
+              "再生",
+              "滤棉絮 × 1–16",
+              "2"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "用滤棉絮围住一根线制作§<link;mhera:wash_filter#overview;洗矿滤芯>。装入洗矿机升级槽，每批用一片，耗水减半。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:cotton_tuft#overview;滤棉絮>",
+            "§<link;mhera:crop_reference#fibers;纤维、树脂与果实>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

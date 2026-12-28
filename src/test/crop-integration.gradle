@@ -112,3 +112,73 @@ tasks.register('runCropIntegration') {
     description='Cold-start a packaged crop SPI provider, remove it, and restore it in the same world.'
     dependsOn prior
 }
+
+// The baseline is only opened by the old artifact. Upgrade a fresh copy on the next launch.
+def runId=providers.gradleProperty('mhera.breeding.run').getOrElse('test')
+if(!(runId ==~ /[a-zA-Z0-9_-]+/))throw new GradleException('Invalid breeding run ID')
+def breedingRoot = layout.buildDirectory.dir("run/breeding-" + runId)
+def previousBreedingRun = null
+['Old','First','Second'].each { step ->
+    def phase = 'breeding' + step
+    def folder = breedingRoot.map { it.dir(step=='Old'?'baseline':'copy') }
+    neoForge.runs.create(phase) {
+        server()
+        programArgument '--nogui'
+        sourceSet.set(sourceSets.cropProbe)
+        loadedMods.set([checker])
+        gameDirectory.set(folder)
+        systemProperty 'mhera.crop.phase',phase
+        systemProperty 'mhera.breeding.dual',providers.gradleProperty('mhera.breeding.kitchen').isPresent().toString()
+        jvmArgument '-XX:ActiveProcessorCount=4'
+    }
+    def predecessor=previousBreedingRun
+    previousBreedingRun=tasks.named("runBreeding"+step,JavaExec) {
+        dependsOn 'jar'
+        if(predecessor!=null)dependsOn predecessor
+        timeout.set(Duration.ofMinutes(4))
+        doFirst {
+            def dir=folder.get().asFile
+            dir.mkdirs()
+            def mods=new File(dir,'mods')
+            def previous=rootProject.file(providers.gradleProperty('mhera.breeding.old').get())
+            def old=new File(previous,production.get().asFile.name)
+            def kitchen=providers.gradleProperty('mhera.breeding.kitchen').orNull
+            if(!old.isFile()) throw new GradleException("Missing old game artifact " + old.name)
+            if(step=='Old') {
+                if(new File(dir,'world').exists()) throw new GradleException('Use a fresh -Pmhera.breeding.run value')
+                new File(dir,'eula.txt').text='eula=true\n'
+                new File(dir,'server.properties').text='''server-ip=127.0.0.1
+server-port=0
+online-mode=false
+level-name=world
+level-type=minecraft:flat
+level-seed=20261120
+generator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains","structure_overrides":[]}
+generate-structures=false
+spawn-protection=0
+view-distance=2
+simulation-distance=2
+pause-when-empty-seconds=0
+'''
+            }
+            if(step=='First') copy { from breedingRoot.get().dir('baseline'); into dir; exclude 'mods/**','logs/**','*.passed','*.tsv' }
+            def artifacts=[step=='Old'?old:production.get().asFile]
+            if(kitchen!=null){
+                def name=old.name.replaceFirst('mhera-', 'cvera-')
+                artifacts.add(step=='Old'?new File(previous.parentFile,'cultivera/'+name):new File(rootProject.file(kitchen),"src/neoforge/"+minecraftVersion+"/build/libs/"+name))
+            }
+            artifacts.each { artifact ->
+                if(!artifact.isFile())throw new GradleException("No breeding fixture jar "+artifact)
+                copy {from artifact;into mods}
+                if(Files.mismatch(artifact.toPath(),new File(mods,artifact.name).toPath())!=-1)throw new GradleException("Wrong breeding fixture "+artifact.name)
+            }
+            if(mods.listFiles().findAll{it.name.endsWith('.jar')}.size()!=artifacts.size())throw new GradleException("Unexpected fixture mods")
+            if(new File(dir,phase+'.passed').exists())throw new GradleException("Stale report "+phase)
+        }
+        doLast {
+            def dir=folder.get().asFile
+            if(!new File(dir,phase+'.passed').isFile()||!new File(dir,'world/level.dat').isFile())throw new GradleException("Missing breeding evidence "+phase)
+            logger.lifecycle("Breeding integration "+minecraftVersion+" "+step+" passed")
+        }
+    }
+}

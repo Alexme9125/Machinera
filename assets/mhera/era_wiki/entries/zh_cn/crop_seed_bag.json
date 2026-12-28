@@ -1,0 +1,82 @@
+{
+  "id": "crop_seed_bag",
+  "category": "crop_guide",
+  "order": 40,
+  "title": "种子袋",
+  "summary": "用剪刀保留整株的品种、性状和选育进度。幼苗也能移走。",
+  "icon": "mhera:crop_seed_bag",
+  "tags": [
+    "种子袋",
+    "留种",
+    "剪刀",
+    "移苗",
+    "移栽",
+    "鉴定"
+  ],
+  "item_bindings": [
+    "mhera:crop_seed_bag"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "留种、移苗还是采收",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "想保留刚冒出来的优良幼苗，直接潜行用剪刀右击。用种子袋右击另一座空作物架即可重新种下。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "右击操作",
+            "得到什么",
+            "原来位置"
+          ],
+          "rows": [
+            [
+              "空手，已成熟",
+              "收获物",
+              "按品系再生"
+            ],
+            [
+              "剪刀，已成熟",
+              "一袋种子",
+              "母株退到第 0 阶"
+            ],
+            [
+              "潜行用剪刀，任意阶段",
+              "一袋种子",
+              "空架，保留交叉状态"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "用剪刀会放弃当茬产物。种子袋保留原株的鉴定等级和每项性状的稳定度。重新种下后从头生长，要重新标记用途。"
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "title": "鉴定与存放",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "主手拿有电的作物分析器，副手放一袋种子，对空使用。每次鉴定一袋的一个阶段。副手留空时，普通右击打开分析界面，潜行右击查育种记录。"
+        },
+        {
+          "type": "paragraph",
+          "text": "四次鉴定共耗 2,160 FE。即使手里有已鉴定的种子袋，也不会自动获得对应的杂交记录。要复现条件，得亲自试种。"
+        },
+        {
+          "type": "paragraph",
+          "text": "鉴定等级或性状不同的种子袋要分开放。缺少某个品种的定义时，先保留种子和原株，恢复对应模组或数据包后再种。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:cropnalyzer#overview;作物分析器>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_automation#overview;分选与制种>"
+        }
+      ]
+    }
+  ]
+}

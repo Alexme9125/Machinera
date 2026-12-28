@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "stages": 4,
+  "tier": 4,
+  "seeds": [],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance",
+    "mhera:form",
+    "mhera:growth_steps",
+    "mhera:gain_steps",
+    "mhera:resistance_steps",
+    "mhera:form_steps"
+  ],
+  "weed": false,
+  "tier_pool": false,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "minecraft:lime_dye",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 0,
+    "scale_gain": true
+  },
+  "name_key": "crop.mhera.field_bell",
+  "appearance": {
+    "textures": [
+      "mhera:blocks/crop/field_bell_0",
+      "mhera:blocks/crop/field_bell_1",
+      "mhera:blocks/crop/field_bell_2",
+      "mhera:blocks/crop/field_bell_3"
+    ]
+  },
+  "cross": {
+    "parents": [
+      "mhera:red_wheat",
+      "mhera:cyazint"
+    ],
+    "condition": "minecraft:moss_block"
+  }
+}

@@ -45,6 +45,7 @@ final class WorkshopAutomation {
             return false;
         }
         return switch (WorkshopPlatform.itemId(item)) {
+            case "mhera:wash_filter" -> kind == WorkshopKind.ORE_WASHER;
             case "mhera:fluid_pulling_upgrade" ->
                     kind != WorkshopKind.PUMP && kind.inputVolume() > 0;
             case "mhera:fluid_ejector_upgrade" ->

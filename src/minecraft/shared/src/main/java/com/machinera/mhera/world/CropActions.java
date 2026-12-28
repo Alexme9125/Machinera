@@ -4,13 +4,17 @@ import com.machinera.mhera.api.crop.CropContext;
 import com.machinera.mhera.api.crop.CropEngine;
 import com.machinera.mhera.api.crop.CropEnvironment;
 import com.machinera.mhera.api.crop.CropGenome;
+import com.machinera.mhera.api.crop.CropLineage;
 import com.machinera.mhera.api.crop.CropRandom;
 import com.machinera.mhera.api.crop.HarvestResult;
 import com.machinera.mhera.api.crop.PlotSnapshot;
 import com.machinera.mhera.api.crop.minecraft.CropAccess;
 import com.machinera.mhera.api.crop.minecraft.CropAccess.Action;
 import com.machinera.mhera.api.crop.minecraft.CropAccess.Plan;
+import com.machinera.mhera.api.crop.minecraft.FieldAccess;
+import com.machinera.mhera.crop.CropMilestone;
 import com.machinera.mhera.industrial.WorkshopPlatform;
+import com.machinera.mhera.progress.IndustrialProgress;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -67,7 +71,8 @@ public final class CropActions {
                     case PLANT -> plant(level, plot, input);
                     case CARE -> CropCare.item(level, plot, input, false);
                     case CLEAR_WEED -> clear(level, plot);
-                    case HARVEST -> harvest(level, plot);
+                    case HARVEST ->
+                            player == null ? machineHarvest(level, plot) : harvest(level, plot);
                 };
         if (result != null && player != null) {
             result.player = player;
@@ -134,12 +139,64 @@ public final class CropActions {
         return new Random(seed)::nextInt;
     }
 
+    static Prepared machineHarvest(ServerLevel level, CropPlot plot) {
+        if (!plot.available() || plot.species() == null) return null;
+        if (!plot.oldHarvest
+                && plot.role == com.machinera.mhera.api.crop.CropRoutes.Role.PRODUCTION
+                && CropEngine.storesHarvest(CropData.catalog(), plot.speciesId(), plot.form())
+                && plot.reserves < (plot.speciesId().equals("mhera:tearstalks") ? 3 : 1))
+            return null;
+        return switch (plot.role) {
+            case PRIMARY, SECONDARY -> null;
+            case SEED ->
+                    CropLineage.stable(plot.speciesId(), plot.genes)
+                            ? saveSeed(level, plot, false, true)
+                            : null;
+            case PRODUCTION -> harvest(level, plot);
+        };
+    }
+
+    static Prepared saveSeed(ServerLevel level, CropPlot plot, boolean lift, boolean batch) {
+        if (!plot.available()
+                || plot.species() == null
+                || plot.species().weed()
+                || (!lift && !plot.ripe())) return null;
+        var context = plot.context(level);
+        int amount = batch ? CropEngine.seedYield(context.catalog(), context.plot()) : 1;
+        if (amount <= 0) return null;
+        var action =
+                CropEngine.action(
+                        context,
+                        lift ? "transplant" : "save_seed",
+                        plot.speciesId(),
+                        Map.of("cost", 31));
+        int cost = action.values().getOrDefault("cost", 31);
+        if (!action.allowed() || cost < 0) return null;
+        var bag = seed(plot);
+        bag.setCount(amount);
+        return new Prepared(
+                level,
+                plot,
+                context,
+                Action.HARVEST,
+                ItemStack.EMPTY,
+                0,
+                cost,
+                List.of(bag),
+                () -> {
+                    if (lift) return plot.lift(level);
+                    if (!plot.setStage(level, 0)) return false;
+                    plot.harvested();
+                    return true;
+                });
+    }
+
     static Prepared harvest(ServerLevel level, CropPlot plot) {
         if (!plot.available() || plot.species() == null) return null;
         var context = plot.context(level);
         var result = CropEngine.harvest(context, false, random(level, plot));
         if (result.outputs().isEmpty() && !result.dropSeed()) return null;
-        var outputs = produce(result.outputs());
+        var outputs = harvestItems(plot, result);
         if (outputs == null) return null;
         if (result.dropSeed()) outputs.add(seed(plot));
         var action =
@@ -163,9 +220,7 @@ public final class CropActions {
                 outputs,
                 () -> {
                     if (!plot.setStage(level, stage)) return false;
-                    plot.growthPoints = 0;
-                    plot.harvestSerial++;
-                    plot.setChanged();
+                    plot.harvested();
                     return true;
                 });
     }
@@ -175,7 +230,7 @@ public final class CropActions {
         if (!plot.available() || !(plot.getLevel() instanceof ServerLevel level))
             return List.of(seed(plot));
         var result = CropEngine.harvest(plot.context(level), true, random(level, plot));
-        var outputs = produce(result.outputs());
+        var outputs = harvestItems(plot, result);
         if (outputs == null) return List.of(seed(plot));
         if (result.dropSeed()) outputs.add(seed(plot));
         return outputs;
@@ -183,6 +238,15 @@ public final class CropActions {
 
     private static ItemStack seed(CropPlot plot) {
         return CropSeed.forCrop(new CropSeed.SeedData(plot.speciesId(), plot.genes, plot.scan));
+    }
+
+    private static List<ItemStack> harvestItems(CropPlot plot, HarvestResult result) {
+        var stacks = produce(result.outputs());
+        if (stacks != null && plot.species().traits().contains(CropLineage.FLAVOR)) {
+            int flavor = CropLineage.flavor(plot.genes);
+            for (var stack : stacks) FieldAccess.applyFlavor(plot.speciesId(), flavor, stack);
+        }
+        return stacks;
     }
 
     static List<ItemStack> produce(List<HarvestResult.Output> items) {
@@ -294,7 +358,7 @@ public final class CropActions {
         }
     }
 
-    private static CropContext bagContext(CropSeed.SeedData seed) {
+    static CropContext bagContext(CropSeed.SeedData seed) {
         var plot =
                 new PlotSnapshot(
                         seed.speciesId(),
@@ -347,6 +411,7 @@ public final class CropActions {
                         "mhera.world.scan_stage", CropDisplay.name(seed.speciesId()), scan, max));
         if (scan >= max) describe(player, seed.speciesId(), seed.genes(), scan);
         CropEngine.committed(context, "scan");
+        IndustrialProgress.crops(player, CropMilestone.scanned(seed.speciesId(), scan, max));
         return result;
     }
 
@@ -355,7 +420,8 @@ public final class CropActions {
             missing(player, plot.unavailableId());
             return;
         }
-        if (plot.species() == null) return;
+        BreedingJournal.inspect(level, plot, player);
+        if (plot.species() == null || player.isShiftKeyDown()) return;
         int max = CropDisplay.maxScan(plot.speciesId());
         int cost = 60 + 30 * Math.min(max, plot.scan + 1);
         var context = plot.context(level);

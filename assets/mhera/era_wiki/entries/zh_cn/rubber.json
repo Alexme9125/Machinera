@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:resin>采集自橡胶树树干上的树脂孔或杂交作物黏性芦苇，加工后得到§<item;mhera:rubber>，可用于包覆导线，也用于制作橡胶靴、防化服和热传导器。从熔炉烧炼升级到提取机和化学硫化后，每份黏性树脂的橡胶产出可从 1 份提高至 4 份。"
+          "text": "§<item;mhera:resin>采集自橡胶树树干上的树脂孔或杂交作物树脂甘蔗，加工后得到§<item;mhera:rubber>，可用于包覆导线，也用于制作橡胶靴、防化服和热传导器。从熔炉烧炼升级到提取机和化学硫化后，每份黏性树脂的橡胶产出可从 1 份提高至 4 份。"
         },
         {
           "type": "table",
@@ -71,6 +71,10 @@
           "fluid_output": "",
           "progress_style": "extract",
           "energy_unit": "FE"
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_sticky_reed#production;树脂甘蔗>。"
         }
       ]
     }

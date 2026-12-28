@@ -1,0 +1,10 @@
+{
+  "id": "crop_garden",
+  "parent": "crop_farming",
+  "order": 30,
+  "icon": "minecraft:cyan_dye",
+  "title": {
+    "zh_cn": "花卉与田间感应",
+    "en_us": "Flowers and field sensors"
+  }
+}

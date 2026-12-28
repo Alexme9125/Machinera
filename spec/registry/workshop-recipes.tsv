@@ -296,6 +296,7 @@ macerator	macerator/plates_lapis_to_lapis_dust	#forge:plates/lapis@1	mhera:lapis
 macerator	macerator/plates_lead_to_lead_dust	#forge:plates/lead@1	mhera:lead_dust@1	{}
 macerator	macerator/plates_obsidian_to_obsidian_dust	#forge:plates/obsidian@1	mhera:obsidian_dust@1	{}
 macerator	macerator/plates_tin_to_tin_dust	#forge:plates/tin@1	mhera:tin_dust@1	{}
+macerator	macerator/oil_berry_to_bio_chaff	mhera:oil_berry@4	mhera:bio_chaff@1	{}
 macerator	macerator/poisonous_potato_to_organic_toxic_powder	minecraft:poisonous_potato@1	mhera:organic_toxic_powder@1	{}
 macerator	macerator/potato_to_bio_chaff	#forge:crops/potato@8	mhera:bio_chaff@1	{}
 macerator	macerator/prismarine_bricks_to_prismarine_shard	minecraft:prismarine_bricks@1	minecraft:prismarine_shard@9	{}

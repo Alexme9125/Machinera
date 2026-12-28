@@ -34,6 +34,8 @@ final class ElectricalTooltipCatalogTest {
         assertEntry("mhera:tesla_coil", ElectricalTooltipCatalog.KEY_MACHINE, "4096");
         assertEntry("mhera:energy_o_mat", ElectricalTooltipCatalog.KEY_MACHINE, "4096");
         assertEntry("mhera:advanced_miner", ElectricalTooltipCatalog.KEY_MACHINE, "4096");
+        assertEntry("mhera:seed_sorter", ElectricalTooltipCatalog.KEY_MACHINE, "4096");
+        assertEntry("mhera:seed_producer", ElectricalTooltipCatalog.KEY_MACHINE, "4096");
         assertEntry("mhera:creative_generator", ElectricalTooltipCatalog.KEY_MACHINE, "128–131072");
         assertEntry("mhera:nuclear_reactor", ElectricalTooltipCatalog.KEY_REACTOR);
         assertEntry("mhera:reactor_chamber", ElectricalTooltipCatalog.KEY_REACTOR);
@@ -78,7 +80,7 @@ final class ElectricalTooltipCatalogTest {
         assertNull(ElectricalTooltipCatalog.lookup("mhera:wind_kinetic_generator"));
         assertNull(ElectricalTooltipCatalog.lookup("mhera:classic_mfe"));
         assertNull(ElectricalTooltipCatalog.lookup("mhera:classic_mfsu"));
-        assertEquals(108, ElectricalTooltipCatalog.all().size());
+        assertEquals(110, ElectricalTooltipCatalog.all().size());
     }
 
     private static void assertEntry(String id, String expectedKey, String... expectedArgs) {

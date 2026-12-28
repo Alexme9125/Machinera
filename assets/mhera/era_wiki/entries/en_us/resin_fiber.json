@@ -1,0 +1,31 @@
+{
+  "id": "resin_fiber",
+  "category": "crops_construction",
+  "order": 141,
+  "title": "Resin Fiber",
+  "summary": "Harvested from Resin Grass. Combine two fibers and one string to make eight lengths of insulation tape.",
+  "icon": "mhera:resin_fiber",
+  "tags": [
+    "Resin Fiber",
+    "Breeding"
+  ],
+  "item_bindings": [
+    "mhera:resin_fiber"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Source and use",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Harvested from Resin Grass. Combine two fibers and one string to make eight lengths of insulation tape."
+        },
+        {
+          "type": "paragraph",
+          "text": "See also §<link;mhera:crop_resin_grass#production;Resin Grass>."
+        }
+      ]
+    }
+  ]
+}

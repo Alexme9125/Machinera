@@ -1,0 +1,99 @@
+{
+  "id": "crop_diareed",
+  "category": "crop_minerals",
+  "order": 60,
+  "title": "钻石蔗",
+  "summary": "收获小撮钻石粉或钻石。比较粉末型与完整结晶型的用途，查阅移栽要求。",
+  "icon": "minecraft:diamond",
+  "tags": [
+    "钻石蔗",
+    "钻石蔗作物",
+    "粉末型",
+    "完整结晶型",
+    "小撮钻石粉",
+    "钻石",
+    "杂交",
+    "diareed"
+  ],
+  "item_bindings": [
+    "mhera:diareed_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "钻石蔗有两种专属性状。想选定一种，可先保留两株钻石蔗做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_blazereed#overview;烈焰蔗>，中间留空交叉架，右边种§<link;mhera:crop_aurelia#overview;金叶草>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把钻石块放在中间那块耕地的正下方，距离交叉架两格。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 3 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。每一阶都要在耕地下保留钻石块，带 c:storage_blocks/diamond 标签的方块也能支撑生长。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "粉末型",
+              "小撮钻石粉 × 1",
+              "0"
+            ],
+            [
+              "完整结晶型",
+              "钻石 × 1",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "粉末型每阶需要通常生长点数的 3 倍，完整结晶型需要 24 倍。完整结晶型的架内水分和养分都要大于 0，任一耗尽就暂停生长。产量性状再高，每茬也只收一份。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:diamond_dust#overview;小撮钻石粉>",
+            "§<link;mhera:crop_reference#minerals;金属与钻石>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

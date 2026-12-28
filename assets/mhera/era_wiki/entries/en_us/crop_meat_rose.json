@@ -1,0 +1,104 @@
+{
+  "id": "crop_meat_rose",
+  "category": "crop_produce",
+  "order": 30,
+  "title": "Meat Rose",
+  "summary": "Harvest Raw Porkchop. Compare Thin petals and Thick petals and check growing conditions.",
+  "icon": "minecraft:porkchop",
+  "tags": [
+    "Meat Rose",
+    "Thin petals",
+    "Thick petals",
+    "Raw Porkchop",
+    "crossbreeding",
+    "meat_rose"
+  ],
+  "item_bindings": [
+    "mhera:meat_rose_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Meat Rose has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_founders#crops;Pumpkin> and §<link;mhera:crop_founders#fungi;Brown Mushroom> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Red Wool directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep both parents at light level 9–12 so the mushroom and its partner can both grow."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_corpse_plant#cross;Corpse Plant>, §<link;mhera:crop_egg_plant#cross;Egg Plant>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Thin petals",
+              "Raw Porkchop × 1–16",
+              "0"
+            ],
+            [
+              "Thick petals",
+              "Raw Porkchop × 3–48",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Thin petals needs two thirds of the usual growth points per stage. Thick petals needs twice the usual points and triples the normal harvest, up to 48 raw porkchops."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#produce;Animal products and defenses>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

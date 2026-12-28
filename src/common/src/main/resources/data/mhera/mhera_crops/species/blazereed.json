@@ -6,10 +6,15 @@
   "traits": [
     "mhera:growth",
     "mhera:gain",
-    "mhera:resistance"
+    "mhera:resistance",
+    "mhera:form",
+    "mhera:growth_steps",
+    "mhera:gain_steps",
+    "mhera:resistance_steps",
+    "mhera:form_steps"
   ],
   "weed": false,
-  "tier_pool": true,
+  "tier_pool": false,
   "growth": {
     "min_light": 9
   },
@@ -26,5 +31,12 @@
   "name_key": "block.mhera.blazereed_crop",
   "appearance": {
     "reuse": "mhera:blazereed"
+  },
+  "cross": {
+    "parents": [
+      "mhera:sticky_reed",
+      "mhera:nether_wart"
+    ],
+    "condition": "minecraft:magma_block"
   }
 }

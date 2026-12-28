@@ -8,6 +8,11 @@
       176,
       166
     ],
+    "slots": 45,
+    "clicks": [
+      {"at": [90, 60], "blockData": {"harvest_fields": "1.0d"}, "snapshot": "crop_harvester_fields"},
+      {"at": [90, 60], "blockData": {"harvest_fields": "0.0d"}}
+    ],
     "anchors": [
       [
         8,
@@ -36,6 +41,59 @@
       [
         8,
         168
+      ]
+    ]
+  },
+  {
+    "id": "seed_sorter",
+    "kind": "block",
+    "screen": "WorldScreen",
+    "atlas": "common",
+    "size": [
+      224,
+      222
+    ],
+    "slots": 54,
+    "setup": ["data merge block {target} {fe:36000L}"],
+    "clicks": [
+      {"at": [208, 33], "blockData": {"min_growth": "1.0d"}},
+      {"at": [208, 49], "blockData": {"min_gain": "1.0d"}},
+      {"at": [208, 65], "blockData": {"min_resistance": "1.0d"}},
+      {"at": [35, 63], "blockData": {"form_filter": "1.0d"}},
+      {"at": [90, 63], "blockData": {"stable_only": "1.0d"}, "snapshot": "seed_sorter_stable"},
+      {"at": [35, 63], "blockData": {"form_filter": "2.0d"}, "snapshot": "seed_sorter_second_form"},
+      {"at": [174, 49], "blockData": {"min_gain": "0.0d"}}
+    ],
+    "anchors": [
+      [
+        32,
+        140
+      ],
+      [
+        32,
+        198
+      ]
+    ]
+  },
+  {
+    "id": "seed_producer",
+    "kind": "block",
+    "screen": "WorldScreen",
+    "atlas": "common",
+    "size": [
+      224,
+      210
+    ],
+    "slots": 45,
+    "setup": ["data merge block {target} {fe:180000L,water:2500.0d,fertilizer_slurry:1250.0d}"],
+    "anchors": [
+      [
+        32,
+        128
+      ],
+      [
+        32,
+        186
       ]
     ]
   },

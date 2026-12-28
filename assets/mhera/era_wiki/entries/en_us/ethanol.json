@@ -31,7 +31,11 @@
         },
         {
           "type": "paragraph",
-          "text": "With Cultivera installed, a Rectifier can also extract ethanol from finished drinks, yielding 40 mB per 250 mB of red wine or 100 mB per 250 mB of sorghum spirit."
+          "text": "With Cultivera installed, feed crops to an Industrial Brewer and send its output to a Rectifier. Each 250 mB of Industrial Fruit Wine, Industrial Grain Wine or Industrial Molasses Wine yields 40, 60 or 80 mB of ethanol, respectively. Concentrating the brew into Industrial Spirit before rectification yields 25% more ethanol per batch at the cost of time and power. The Rectifier does not accept bottled drinks."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_flavor#overview;Flavor in brewing crops>"
         }
       ]
     }

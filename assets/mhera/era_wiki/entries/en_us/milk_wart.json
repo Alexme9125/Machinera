@@ -23,6 +23,10 @@
           "text": "§<item;mhera:milk_wart> is harvested from crossbred Tier 4 Milk Wart plants (max age 2) grown on Crop Sticks and composts in vanilla Composters at a 65% fill chance."
         },
         {
+          "type": "paragraph",
+          "text": "Combine Milk Wart with bread and dried kelp for a ration that restores 9 hunger points."
+        },
+        {
           "type": "table",
           "headers": [
             "Property",
@@ -38,6 +42,10 @@
               "65%"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "See also §<link;mhera:crop_milk_wart#production;Milk Wart>."
         }
       ]
     }

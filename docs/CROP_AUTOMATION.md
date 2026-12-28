@@ -24,6 +24,20 @@ else reservation.cancel();
 - `outputs()` 每次返回物品副本，包含物品容器返还。预览不收取电量、不扣料。地块、输入栈、服务器刻或定义版本变化后，提交会失败。提交过的计划不能重用。
 - 收获的随机结果由世界、位置和植株的收获序号确定。满仓后重试不会借此反复抽取新产物。若使用自定义采摘算法，请使用传入的随机源，避免读取全局随机数或自行写入世界。
 
+## 亲本保护和制种
+
+`CropAccess.planHarvest` 会跳过主亲本和副亲本。制种株须通过 `CropLineage.stable` 校验。`CropEngine.seedYield` 返回同品系可制取的袋数。批量留种使用与普通收割相同的预览与提交机制。留株积存的品系在积存前不机收，蓄泪型泪茎等到三轮再收。玩家可以提前手采。
+
+普通农田由农厨纪元在启动时向 `FieldAccess.register` 提供收割预览。收割机打开农田选项后才会查询 `FieldAccess.planHarvest`。已授粉母株、受保护亲本、高秆上半部、尚未满足晚收时间的耐挂葡萄不作为普通产物收割。收割机先检查电力和整批出路，再由种植方提交复种状态。
+
+| 设备 | 运行条件 | 结算 |
+| --- | --- | --- |
+| 作物收割机 | 成熟生产株或合格制种株，整批可入库 | 默认每次 124 FE，制种收 2 袋或 4 袋 |
+| 种子分选机 | 每 10 刻处理一袋，缺少的鉴定阶段须能一次付清 | 64 FE 加鉴定费。下方取入选，侧面取备选，上方取新性状 |
+| 专用制种机 | 基础性状、分型和已选出的风味都稳定，水肥和出料空间充足 | 每批 128 刻，每刻 128 FE。完成时扣 1,000 mB 水与 400 mB 肥浆，产 4 袋 |
+
+专用制种机换样本会重置进度。断电暂停，已用的电量不退，水肥只在整批完成时扣一次。样本槽不作为出料口。普通培育仓继续使用普通物品样本，不能复制遗传记录。
+
 ## 数据包养护材料
 
 例如，在 `data/garden/mhera_crops/care/compost.json` 登记一种养护配方。每次消耗一个蜂蜜瓶，返还一个玻璃瓶。也可以使用 125 mB 的已注册堆肥液代替。只对物品输入返还配方声明的容器。
@@ -93,3 +107,31 @@ else reservation.cancel();
 | `restored-provider` | 放回原 JAR，确认暂停时的生长阶段和养分仍在，随后验证成熟、采收和再生。 |
 | `missing` | 保留两个 JAR，移出附属数据包，确认缺失定义的地块不会被改写或补种。 |
 | `recovered` | 恢复原数据包，验证原地块保留性状和鉴定进度，可以继续生长和采摘。 |
+
+## 育种与旧世界回归
+
+用上一个版本的真实包在测试目录建新档。将两仓旧包分别存到同一目录下的 `machinera/` 和 `cultivera/`，保留原来的文件名。示例使用 4.1.0 的两个构建。同一轮的机电单装与双装分别建档，旧档只交给旧包启动。新包只打开它的同平台副本。
+
+```bash
+./gradlew :neoforge:1.21.1:runBreedingSecond \
+  -Pmhera.breeding.old=build/breeding-evidence/baseline/machinera \
+  -Pmhera.breeding.run=solo1
+./gradlew :neoforge:1.21.1:runBreedingSecond \
+  -Pmhera.breeding.old=build/breeding-evidence/baseline/machinera \
+  -Pmhera.breeding.kitchen=../Cultivera -Pmhera.breeding.run=dual1
+./gradlew :forge:1.20.1:runBreedingSecond \
+  -Pmhera.breeding.old=build/breeding-evidence/baseline/machinera \
+  -Pmhera.compat.forgeServer="$FORGE_1201" -Pmhera.crop.eula="$EULA_1201"
+```
+
+两个 26.x 目标沿用 NeoForge 命令，重跑时换一个未使用过的 `mhera.breeding.run`。Forge 每次创建新目录，双装时增加相同的 `mhera.breeding.kitchen` 参数。首次在旧包中准备成熟株、差一级的植株、已采收植株和待拆植株。第二次打开副本，比较首收、抢收、拆架、破坏耕地、缺水肥暂停和旧葡萄留藤。第三次检查跨重启的首收资格、再生、逐品种出苗和收获、传感植物复位。
+
+[专服用例](../src/test/crop-addon/probe/java/orchardprobe/BreedingProbe.java)会单独记录 1、81、243 株的生长回调耗时。每组预热 25 轮后记录 100 轮，采收在计时区间外。报告里的随机刻次数只表示测试驱动调用生长逻辑的次数。传送、网络同步和服务器其他工作未纳入这组计时。
+
+运行[汇总脚本](../src/test/breeding_evidence.py)前，准备农厨纪元五端田间日志提取的制表符文件。字段为 `mc host_sha256 mother pollen condition child form generations produce count costFe`，每项以制表符分隔。脚本按实际装入的新旧包哈希筛选完整的三次进程记录，并核对同一轮的依赖锁、田间与作物架结果。
+
+```bash
+python3 -B src/test/breeding_evidence.py \
+  --fields ../Cultivera/build/fields-dev/verified/field-harvest.tsv \
+  --baseline build/breeding-evidence/baseline --out build/breeding-evidence/verified
+```

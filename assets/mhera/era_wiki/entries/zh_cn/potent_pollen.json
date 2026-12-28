@@ -1,0 +1,31 @@
+{
+  "id": "potent_pollen",
+  "category": "crops_construction",
+  "order": 145,
+  "title": "长效除草花粉",
+  "summary": "从长效花粉品系的奇妙花采得。",
+  "icon": "mhera:potent_pollen",
+  "tags": [
+    "长效除草花粉",
+    "育种"
+  ],
+  "item_bindings": [
+    "mhera:potent_pollen"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "来源与使用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "从长效花粉品系的奇妙花采得。对作物架使用一份可补充 200 点除草防护。"
+        },
+        {
+          "type": "paragraph",
+          "text": "相关作物可查§<link;mhera:crop_venomilia#production;奇妙花>。"
+        }
+      ]
+    }
+  ]
+}

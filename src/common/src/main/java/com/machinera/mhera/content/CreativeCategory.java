@@ -174,12 +174,13 @@ public enum CreativeCategory {
             "rubber_sapling",
             """
             rubber_sapling rubber_log rubber_wood rubber_leaves rubber_planks crop_stick crop_seed_bag
-            fertilizer cropmatron crop_harvester wooden_scaffold iron_scaffold reinforced_stone
+            fertilizer cropmatron crop_harvester seed_sorter seed_producer wooden_scaffold iron_scaffold reinforced_stone
             gypsum_block gypsum_board reinforced_glass basalt black_wall blank_tfbp blue_wall bobs_yer_uncle_ranks_berry
             brown_wall cf_powder chilling_tfbp
             cultivation_tfbp cyan_wall desertification_tfbp
             flatification_tfbp foam gray_wall green_wall iron_fence irrigation_tfbp itnt lava_sheet
             light_blue_wall light_gray_wall lime_wall magenta_wall milk_wart mushroom_tfbp oil_berry
+            resin_fiber cotton_tuft insulation_tape wash_filter potent_pollen miners_ration
             orange_wall pink_wall purple_wall red_wall refractory_bricks reinforced_door
             reinforced_iron_scaffold reinforced_wooden_scaffold resin_sheet rubber_button rubber_door
             rubber_fence rubber_fence_gate rubber_pressure_plate rubber_sheet rubber_sign rubber_slab

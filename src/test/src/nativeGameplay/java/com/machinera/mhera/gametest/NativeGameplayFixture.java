@@ -77,6 +77,7 @@ public final class NativeGameplayFixture {
     private com.machinera.mhera.windtest.WindKineticChecks wind;
     private com.machinera.mhera.watertest.WaterKineticChecks water;
     private com.machinera.mhera.watertest.WaterNaturalChecks naturalWater;
+    private orchard.SeedMachineChecks seeds;
     private WorldChecks worldProgram;
     private com.machinera.mhera.worldtest.FoodPaintChecks worldDetails;
     private int ticks;
@@ -207,6 +208,16 @@ public final class NativeGameplayFixture {
                     return;
                 }
                 worldProgram.setup(level, FakePlayerFactory.getMinecraft(level));
+            } else if (phase.equals("seedWrite") || phase.equals("seedRead")) {
+                seeds =
+                        new orchard.SeedMachineChecks(
+                                level,
+                                FakePlayerFactory.getMinecraft(level),
+                                phase.equals("seedRead"),
+                                NativeGameplayFixture::block,
+                                NativeGameplayFixture::item,
+                                pos -> verifySeedPorts(level, pos),
+                                this::check);
             } else if (phase.startsWith("soloLine")) {
                 soloLine.start(level, phase.equals("soloLineRead"), this::check);
             } else if (phase.startsWith("power")) {
@@ -500,6 +511,25 @@ public final class NativeGameplayFixture {
         transport.readStart(level, this::check);
     }
 
+    private void verifySeedPorts(ServerLevel level, BlockPos pos) {
+        for (Direction side : Direction.values()) {
+            check(
+                    "seed-sample-pipe-protected-" + side.getName(),
+                    NativeTransferAccess.extract(level, pos, side, 1, false) == 0);
+        }
+        var water =
+                new net.neoforged.neoforge.fluids.FluidStack(
+                        net.minecraft.world.level.material.Fluids.WATER, 1000);
+        check(
+                "seed-water-pipe-simulation",
+                NativeTransferAccess.fillAny(level, pos, Direction.EAST, water, true) == 1000
+                        && NativeTransferAccess.volume(level, pos, Direction.EAST) == 1000);
+        check(
+                "seed-water-pipe-transfer",
+                NativeTransferAccess.fillAny(level, pos, Direction.EAST, water, false) == 1000
+                        && NativeTransferAccess.volume(level, pos, Direction.EAST) == 2000);
+    }
+
     private void sample(ServerTickEvent.Post event) {
         if (finished) {
             return;
@@ -540,6 +570,7 @@ public final class NativeGameplayFixture {
             }
             boolean done =
                     switch (phase) {
+                        case "seedWrite", "seedRead" -> seeds.tick();
                         case "soloLineWrite", "soloLineRead" ->
                                 soloLine.tick(
                                         server.overworld(),

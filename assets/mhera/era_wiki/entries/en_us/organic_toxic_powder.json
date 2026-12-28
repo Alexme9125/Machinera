@@ -69,6 +69,10 @@
           "fluid_output": "",
           "progress_style": "macerate",
           "energy_unit": "FE"
+        },
+        {
+          "type": "paragraph",
+          "text": "See also §<link;mhera:crop_venomilia#production;Venomilia>  ·  §<link;mhera:crop_eating_plant#production;Eating Plant>."
         }
       ]
     }

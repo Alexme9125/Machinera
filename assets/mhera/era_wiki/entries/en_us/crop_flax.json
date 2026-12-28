@@ -1,0 +1,106 @@
+{
+  "id": "crop_flax",
+  "category": "crop_fibers",
+  "order": 20,
+  "title": "Flax",
+  "summary": "Harvest String. Compare Long fiber and Many shoots and check growing conditions.",
+  "icon": "minecraft:string",
+  "tags": [
+    "Flax",
+    "Flax Crop",
+    "Long fiber",
+    "Many shoots",
+    "String",
+    "crossbreeding",
+    "flax"
+  ],
+  "item_bindings": [
+    "mhera:flax_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Flax has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_founders#crops;Wheat> and §<link;mhera:crop_founders#plants;Reed> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Clay directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_sticky_reed#cross;Stickreed>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Long fiber",
+              "String × 3–18",
+              "0"
+            ],
+            [
+              "Many shoots",
+              "String × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Pick Long fiber for string or Many shoots for seed stock. With Cultivera installed, keep the two flax lines separate. Machinera flax gives string and Cultivera flax yields stalks."
+        },
+        {
+          "type": "paragraph",
+          "text": "After stabilization, the Crop Harvester collects four bags from a Many shoots seed plant and two from the other form."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Use this parent to breed §<link;mhera:crop_corium#cross;Corium>, §<link;mhera:crop_eating_plant#cross;Eating Plant>, §<link;mhera:crop_filter_cotton#cross;Filter Cotton>, §<link;mhera:crop_resin_grass#cross;Resin Grass>, §<link;mhera:crop_spidernip#cross;Spidernip>.",
+            "§<link;mhera:crop_reference#fibers;Fibers, resin and fruit>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

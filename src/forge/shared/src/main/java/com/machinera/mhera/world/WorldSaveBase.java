@@ -32,8 +32,7 @@ abstract class WorldSaveBase extends WorldStateBase {
         if (!isRemoved() && this instanceof WorldMachine node) {
             if (cap == ForgeCapabilities.ITEM_HANDLER)
                 return automation.item(side, () -> itemPort(node.inventory, side)).cast();
-            if (cap == ForgeCapabilities.FLUID_HANDLER
-                    && node.kind == WorldMachineBlock.Kind.CROPMATRON)
+            if (cap == ForgeCapabilities.FLUID_HANDLER && node.kind.tankCount() > 0)
                 return automation.fluid(side, () -> new WorldFluidAccess.Port(node)).cast();
         }
         return super.getCapability(cap, side);

@@ -1,0 +1,101 @@
+{
+  "id": "crop_spidernip",
+  "category": "crop_produce",
+  "order": 50,
+  "title": "蛛丝花",
+  "summary": "收获蜘蛛眼。比较多眼与吐丝的用途，查阅移栽要求。",
+  "icon": "minecraft:spider_eye",
+  "tags": [
+    "蛛丝花",
+    "蛛丝花作物",
+    "多眼",
+    "吐丝",
+    "蜘蛛眼",
+    "杂交",
+    "spidernip"
+  ],
+  "item_bindings": [
+    "mhera:spidernip_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "蛛丝花有两种专属性状。想选定一种，可先保留两株蛛丝花做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_flax#overview;亚麻>，中间留空交叉架，右边种§<link;mhera:crop_venomilia#overview;奇妙花>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把蜘蛛网放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_corium#cross;皮革藤>、§<link;mhera:crop_eating_plant#cross;食人花>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 3 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "多眼",
+              "蜘蛛眼 × 3–18",
+              "0"
+            ],
+            [
+              "吐丝",
+              "蜘蛛眼 × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "吐丝型成熟后会像蛛网一样拖慢穿过的生物。两种花都收蜘蛛眼。需要线时请种机电纪元的亚麻。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#produce;动物产物与防护>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

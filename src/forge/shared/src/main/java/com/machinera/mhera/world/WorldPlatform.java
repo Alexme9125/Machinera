@@ -31,6 +31,12 @@ public final class WorldPlatform {
                     "hydration_cell",
                     "bobs_yer_uncle_ranks_berry",
                     "organic_toxic_powder",
+                    "resin_fiber",
+                    "cotton_tuft",
+                    "insulation_tape",
+                    "wash_filter",
+                    "potent_pollen",
+                    "miners_ration",
                     "milk_wart",
                     "oil_berry",
                     "terra_wart",
@@ -135,6 +141,12 @@ public final class WorldPlatform {
                         .noOcclusion()
                         .strength(0.1F)
                         .sound(SoundType.CROP)
+                        .lightLevel(
+                                state ->
+                                        "mhera:shining".equals(species)
+                                                        && state.getValue(CropBlock.ACTIVE)
+                                                ? 13
+                                                : 0)
                         .randomTicks(),
                 species);
     }

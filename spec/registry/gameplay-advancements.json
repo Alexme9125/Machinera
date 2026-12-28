@@ -633,6 +633,273 @@
         "zh_cn": "在物品栏备齐复制机、模式存储机和扫描仪。",
         "en_us": "Have a Replicator, a Pattern Storage, and a Scanner in your inventory."
       }
+    },
+    {
+      "id": "mhera:industry/crops/crossing",
+      "parent": "mhera:industry/world/crop_sticks",
+      "icon": "mhera:crop_stick",
+      "frame": "task",
+      "xp": 10,
+      "trigger": {
+        "kind": "action",
+        "event": "crop_breeding",
+        "criteria": [
+          "done"
+        ],
+        "require": "all"
+      },
+      "title": {
+        "zh_cn": "中间留个空位",
+        "en_us": "Room for One More"
+      },
+      "description": {
+        "zh_cn": "在空作物架上再架一根作物架，搭成交叉架。",
+        "en_us": "Add a second Crop Stick to an empty one to make a crossing."
+      }
+    },
+    {
+      "id": "mhera:industry/crops/first_hybrid",
+      "parent": "mhera:industry/crops/crossing",
+      "icon": "mhera:resin",
+      "frame": "task",
+      "xp": 10,
+      "trigger": {
+        "kind": "action",
+        "event": "crop_breeding",
+        "criteria": [
+          "done"
+        ],
+        "require": "all"
+      },
+      "title": {
+        "zh_cn": "长得都不像",
+        "en_us": "Takes After Neither"
+      },
+      "description": {
+        "zh_cn": "让两株不同的亲本在你的交叉架上育出一种机电纪元杂交作物。",
+        "en_us": "Breed a Machinera hybrid from two different species on your crossing."
+      }
+    },
+    {
+      "id": "mhera:industry/crops/save_seed",
+      "parent": "mhera:industry/crops/crossing",
+      "icon": "mhera:crop_seed_bag",
+      "frame": "task",
+      "xp": 10,
+      "trigger": {
+        "kind": "action",
+        "event": "crop_breeding",
+        "criteria": [
+          "done"
+        ],
+        "require": "all"
+      },
+      "title": {
+        "zh_cn": "明年还种它",
+        "en_us": "Save Some for Spring"
+      },
+      "description": {
+        "zh_cn": "用剪刀给成熟的机电纪元作物留种，保留母株。",
+        "en_us": "Use shears to save seed from a ripe Machinera crop without lifting the plant."
+      }
+    },
+    {
+      "id": "mhera:industry/crops/analysis",
+      "parent": "mhera:industry/crops/save_seed",
+      "icon": "mhera:cropnalyzer",
+      "frame": "goal",
+      "xp": 25,
+      "trigger": {
+        "kind": "action",
+        "event": "crop_breeding",
+        "criteria": [
+          "done"
+        ],
+        "require": "all"
+      },
+      "title": {
+        "zh_cn": "底细摸清了",
+        "en_us": "Under the Lens"
+      },
+      "description": {
+        "zh_cn": "亲手用作物分析器把一袋机电纪元种子鉴定到第 4 阶。",
+        "en_us": "Scan a Machinera seed bag to level 4 with the Cropnalyzer."
+      }
+    },
+    {
+      "id": "mhera:industry/crops/stable_line",
+      "parent": "mhera:industry/crops/analysis",
+      "icon": "mhera:seed_sorter",
+      "frame": "goal",
+      "xp": 35,
+      "trigger": {
+        "kind": "action",
+        "event": "crop_breeding",
+        "criteria": [
+          "done"
+        ],
+        "require": "all"
+      },
+      "title": {
+        "zh_cn": "三代同堂",
+        "en_us": "It Runs in the Family"
+      },
+      "description": {
+        "zh_cn": "在你的交叉架上同种选育，育出各项性状都已稳定的机电纪元作物。",
+        "en_us": "Select within one Machinera species on your crossing until every trait in the offspring is stable."
+      }
+    },
+    {
+      "id": "mhera:industry/crops/multiply",
+      "parent": "mhera:industry/crops/stable_line",
+      "icon": "mhera:seed_producer",
+      "frame": "goal",
+      "xp": 30,
+      "trigger": {
+        "kind": "action",
+        "event": "crop_breeding",
+        "criteria": [
+          "done"
+        ],
+        "require": "all"
+      },
+      "title": {
+        "zh_cn": "一袋变一田",
+        "en_us": "A Field from One Bag"
+      },
+      "description": {
+        "zh_cn": "从专用制种机的出料槽取出扩繁好的机电纪元种子袋。",
+        "en_us": "Collect a Machinera seed bag from a Seed Producer’s output slot."
+      }
+    },
+    {
+      "id": "mhera:industry/crops/full_tears",
+      "parent": "mhera:industry/crops/first_hybrid",
+      "icon": "mhera:hydration_cell",
+      "frame": "challenge",
+      "xp": 70,
+      "trigger": {
+        "kind": "action",
+        "event": "crop_breeding",
+        "criteria": [
+          "done"
+        ],
+        "require": "all"
+      },
+      "title": {
+        "zh_cn": "再忍一会儿",
+        "en_us": "Hold Back the Tears"
+      },
+      "description": {
+        "zh_cn": "等蓄泪型泪茎蓄满，空手一次采下四滴恶魂之泪。",
+        "en_us": "Let Pooled tears Tearstalks fill up, then pick four ghast tears at once with an empty hand."
+      }
+    },
+    {
+      "id": "mhera:industry/crops/five_metals",
+      "parent": "mhera:industry/crops/first_hybrid",
+      "icon": "mhera:small_gold_dust",
+      "frame": "challenge",
+      "xp": 90,
+      "trigger": {
+        "kind": "action",
+        "event": "crop_breeding",
+        "criteria": [
+          "aurelia",
+          "cyprium",
+          "ferru",
+          "plumbiscus",
+          "stagnium"
+        ],
+        "require": "all"
+      },
+      "title": {
+        "zh_cn": "五金店开张",
+        "en_us": "The Hardware Store"
+      },
+      "description": {
+        "zh_cn": "在你的交叉架上用红麦和蒲公英育出铜、锡、铁、铅、金五种作物。",
+        "en_us": "Cross Redwheat and Dandelion to grow all five metal crops on your crossings."
+      }
+    },
+    {
+      "id": "mhera:industry/crops/diamond_harvest",
+      "parent": "mhera:industry/crops/five_metals",
+      "icon": "mhera:small_diamond_dust",
+      "frame": "challenge",
+      "xp": 120,
+      "trigger": {
+        "kind": "action",
+        "event": "crop_breeding",
+        "criteria": [
+          "powder",
+          "crystal"
+        ],
+        "require": "all"
+      },
+      "title": {
+        "zh_cn": "一撮，一颗",
+        "en_us": "Dust and Diamonds"
+      },
+      "description": {
+        "zh_cn": "空手采收两型钻石蔗，分别收获一小撮钻石粉和一颗钻石。",
+        "en_us": "Pick both forms of Diareed by hand for a tiny pile of diamond dust and a whole diamond."
+      }
+    },
+    {
+      "id": "mhera:industry/crops/catalogue",
+      "parent": "mhera:industry/crops/first_hybrid",
+      "icon": "mhera:potent_pollen",
+      "frame": "challenge",
+      "xp": 150,
+      "trigger": {
+        "kind": "action",
+        "event": "crop_breeding",
+        "criteria": [
+          "aurelia",
+          "blackthorn",
+          "blazereed",
+          "bobs_yer_uncle_ranks_berries",
+          "corium",
+          "corpse_plant",
+          "creeper_weed",
+          "cyazint",
+          "cyprium",
+          "diareed",
+          "drought_flower",
+          "eating_plant",
+          "egg_plant",
+          "ender_blossom",
+          "ferru",
+          "field_bell",
+          "filter_cotton",
+          "flax",
+          "meat_rose",
+          "milk_wart",
+          "oil_berries",
+          "plumbiscus",
+          "red_wheat",
+          "resin_grass",
+          "shining",
+          "slime_plant",
+          "spidernip",
+          "stagnium",
+          "sticky_reed",
+          "tearstalks",
+          "terra_wart",
+          "venomilia",
+          "withereed"
+        ],
+        "require": "all"
+      },
+      "title": {
+        "zh_cn": "一本田野志",
+        "en_us": "A Field Guide of My Own"
+      },
+      "description": {
+        "zh_cn": "在你的交叉架上育出机电纪元全部 33 种杂交作物。",
+        "en_us": "Breed all 33 Machinera hybrids on your crossings."
+      }
     }
   ]
 }

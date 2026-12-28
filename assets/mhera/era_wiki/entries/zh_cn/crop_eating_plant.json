@@ -1,0 +1,102 @@
+{
+  "id": "crop_eating_plant",
+  "category": "crop_garden",
+  "order": 70,
+  "title": "食人花",
+  "summary": "收获有机毒性粉末。比较毒腺与捕草的用途，查阅移栽要求。",
+  "icon": "mhera:organic_toxic_powder",
+  "tags": [
+    "食人花",
+    "食人花作物",
+    "毒腺",
+    "捕草",
+    "有机毒性粉末",
+    "杂交",
+    "eating_plant"
+  ],
+  "item_bindings": [
+    "mhera:eating_plant_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "食人花有两种专属性状。想选定一种，可先保留两株食人花做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_flax#overview;亚麻>，中间留空交叉架，右边种§<link;mhera:crop_venomilia#overview;奇妙花>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把骨块放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_corium#cross;皮革藤>、§<link;mhera:crop_spidernip#cross;蛛丝花>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 5 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "毒腺",
+              "有机毒性粉末 × 3–18",
+              "1"
+            ],
+            [
+              "捕草",
+              "有机毒性粉末 × 1–16",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "成熟的捕草型每 40 刻检查四个正方向相邻的作物架。吃掉一株杂草后退回第 1 阶。想靠它除草，就别让收割机抢先摘掉。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:organic_toxic_powder#overview;有机毒性粉末>",
+            "§<link;mhera:crop_reference#garden;花卉与田间感应>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

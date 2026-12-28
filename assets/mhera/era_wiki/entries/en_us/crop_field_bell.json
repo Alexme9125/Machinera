@@ -1,0 +1,98 @@
+{
+  "id": "crop_field_bell",
+  "category": "crop_garden",
+  "order": 60,
+  "title": "Field Bell",
+  "summary": "Harvest Lime Dye. Compare Local regrowth and Wide watch and check growing conditions.",
+  "icon": "minecraft:lime_dye",
+  "tags": [
+    "Field Bell",
+    "Local regrowth",
+    "Wide watch",
+    "Lime Dye",
+    "crossbreeding",
+    "field_bell"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choosing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Field Bell has two specializations. Keep two plants of this species to select the one you want."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;Setting up a crossing>  ·  §<link;mhera:crop_seed_bag#overview;Saving seed>  ·  §<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_selection#yield;Yield rules>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "Parents and crossing layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant §<link;mhera:crop_red_wheat#overview;Redwheat> and §<link;mhera:crop_cyazint#overview;Cyazint> on either side of an empty crossing. Let both parents ripen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place Moss Block directly under the middle farmland block, two blocks below the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lift the seedling and keep the parents. Other conditions give §<link;mhera:crop_drought_flower#cross;Drought Bloom>."
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Growing and picking · ripe at stage 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provide light level 9 or higher. After transplanting, ordinary farmland works without the crossing setup."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Specialization",
+            "Ripe harvest",
+            "Regrows from"
+          ],
+          "rows": [
+            [
+              "Local regrowth",
+              "Lime Dye × 1–16",
+              "2"
+            ],
+            [
+              "Wide watch",
+              "Lime Dye × 1–16",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Once ripe, the bell checks Crop Sticks on its level every 40 ticks. It looks two blocks each way for Local regrowth and four for Wide watch. It points toward the nearest weed and emits a redstone signal of 15."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#garden;Flowers and field sensors>",
+            "§<link;mhera:crop_breeding#overview;Crop breeding guide>"
+          ]
+        }
+      ]
+    }
+  ]
+}

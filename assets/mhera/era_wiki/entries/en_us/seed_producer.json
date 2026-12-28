@@ -1,0 +1,52 @@
+{
+  "id": "seed_producer",
+  "category": "world_machines",
+  "order": 102,
+  "title": "Seed Producer",
+  "summary": "Keeps one stable sample and uses power, water and fertilizer slurry to produce four matching bags per batch.",
+  "icon": "mhera:seed_producer",
+  "tags": [
+    "Seed Producer",
+    "propagation",
+    "breeding",
+    "seed bags"
+  ],
+  "item_bindings": [
+    "mhera:seed_producer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Use and costs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:seed_producer> requires stable growth, gain, resistance, specialization and any selected flavor. One batch takes 128 ticks at 128 FE/t, or 16,384 FE in total. At completion it draws 1,000 mB of water and 400 mB of §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry> and produces four bags with the same genome, scan level and breeding progress. The crop still needs its usual production conditions once planted."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:seed_producer",
+          "title": "Seed Producer recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Operation and automation",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Choose a sample from the §<link;mhera:seed_sorter#overview;Seed Sorter> and place it by hand in the left slot. It stays there throughout production. Pipes cannot extract or replace it. Changing the line restarts the batch.",
+            "The power buffer holds 240,000 FE. Each tank holds 4,000 mB. Use pipes or place full buckets or cells below the appropriate tanks. Empty containers return to the two lower slots.",
+            "The three central slots hold the seeds. Bags stack when their genomes and scan levels match. A redstone signal, insufficient power or fluids, or too little room for a whole batch pauses work without losing progress."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_selection#overview;Selecting a line>  ·  §<link;mhera:crop_automation#overview;Sorting and propagation>"
+        }
+      ]
+    }
+  ]
+}

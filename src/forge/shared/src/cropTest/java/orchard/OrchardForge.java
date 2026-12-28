@@ -19,6 +19,8 @@ public final class OrchardForge {
     private final String phase = System.getProperty("mhera.crop.phase", "");
     private boolean finished;
     private OrchardMachines machines;
+    private SeedMachineChecks seeds;
+    private final Properties report = new Properties();
 
     /** Only the isolated integration launch requests an automatic test and shutdown. */
     public OrchardForge() {
@@ -28,14 +30,18 @@ public final class OrchardForge {
     private void tick(TickEvent.ServerTickEvent event) {
         if (finished || event.phase != TickEvent.Phase.END) return;
         var server = event.getServer();
-        var report = new Properties();
-        report.setProperty("phase", phase);
-        report.setProperty("pid", Long.toString(ProcessHandle.current().pid()));
         try {
-            checkInstalled("mhera", report);
-            checkInstalled("orchard", report);
+            if (report.isEmpty()) {
+                report.setProperty("phase", phase);
+                report.setProperty("pid", Long.toString(ProcessHandle.current().pid()));
+                checkInstalled("mhera", report);
+                checkInstalled("orchard", report);
+            }
             var level = server.overworld();
-            if (machines == null) {
+            if (seeds != null) {
+                if (!seeds.tick()) return;
+                level.setChunkForced(4, 4, false);
+            } else if (machines == null) {
                 if ("restored-provider".equals(phase)) {
                     var center = new BlockPos(8, 110, 8);
                     level.getChunkAt(center);
@@ -68,8 +74,12 @@ public final class OrchardForge {
                     if (result <= 0)
                         throw new AssertionError("Config without crops section rejected");
                     report.setProperty("legacy-config-reload", "passed");
+                    seeds = OrchardMachines.seedChecks(level, true, report);
+                    return;
                 }
-            } else if (!machines.checkTick(level, report)) {
+            } else {
+                if (!machines.checkTick(level, report)) return;
+                seeds = OrchardMachines.seedChecks(level, false, report);
                 return;
             }
             if (!server.saveEverything(false, true, true))

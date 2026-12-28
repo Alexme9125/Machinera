@@ -1,0 +1,95 @@
+{
+  "id": "crop_automation",
+  "category": "crop_guide",
+  "order": 70,
+  "title": "分选、机收与批量制种",
+  "summary": "选出亲本后安排养护、采收和分选。稳定品系可以留在田里制种，也能用机器批量扩种。",
+  "icon": "mhera:seed_sorter",
+  "tags": [
+    "分选",
+    "机收",
+    "制种",
+    "自动化",
+    "留种",
+    "扩种",
+    "亲本保护"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "把试验田与生产田分开",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把作物监管机和收割机放在生产田中间的两个相邻位置。它们各自检查水平前后左右 4 格、上下各 1 格。生产株放在两台机器的共同范围内，试验用的空交叉架留在收割范围外，避免新苗成熟就被采收。"
+        },
+        {
+          "type": "paragraph",
+          "text": "用分析器潜行右击植株切换用途。主亲本和副亲本受机收保护，监管机仍会正常补水施肥。稳定后才能把植株切到制种田。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:cropmatron#overview;作物监管机>  ·  §<link;mhera:crop_harvester#overview;作物收割机>  ·  §<link;mhera:cropnalyzer#overview;作物分析器>"
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "title": "分选示例",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "手动放入品种样本，把产量下限调到 12，先关闭“仅稳定”。输入待选种子袋。要指定某一分型，用性状按钮选择。完全鉴定的带风味样本还会筛选相同风味。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "取出方向",
+            "种子去向"
+          ],
+          "rows": [
+            [
+              "底部",
+              "符合筛选条件的入选种子"
+            ],
+            [
+              "侧面",
+              "未入选的备选种子"
+            ],
+            [
+              "顶部",
+              "专属性状或风味刚到 1/3 的种子"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "指定了分型或风味且种子符合所有条件时，优先送入底部。否则新性状先走顶部。机器每 10 刻处理一袋，已鉴定完收 64 FE，未鉴定过的普通种子共收 2,224 FE。对应出口满时保留输入。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:seed_sorter#overview;种子分选机>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_flavor#overview;酿酒作物的风味>"
+        }
+      ]
+    },
+    {
+      "id": "multiply",
+      "title": "两种制种方式",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "田间制种。把成熟稳定植株标成制种株，收割机每次用 124 FE 收两袋种子，母株退回第 0 阶。多分蘖亚麻和可分株铁叶草每次出四袋。",
+            "专用制种机。手动放入一袋稳定样本，接水和肥浆。机器保留样本，运行 128 刻，每刻 128 FE。整批出四袋时扣 1,000 mB 水和 400 mB 肥浆。",
+            "机器能帮助挑选和扩繁。要把性状传给下一代，仍要自己挑亲本，在交叉架上选育。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:seed_producer#overview;专用制种机>  ·  §<link;mhera:crop_seed_bag#overview;种子袋>  ·  §<link;mhera:crop_breeding#overview;作物育种入门>"
+        }
+      ]
+    }
+  ]
+}

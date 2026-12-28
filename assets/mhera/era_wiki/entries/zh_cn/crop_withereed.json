@@ -1,0 +1,98 @@
+{
+  "id": "crop_withereed",
+  "category": "crop_exotic",
+  "order": 40,
+  "title": "凋灵蔗",
+  "summary": "收获煤炭或木炭。比较煤质与炭化茎的用途，查阅移栽要求。",
+  "icon": "minecraft:coal",
+  "tags": [
+    "凋灵蔗",
+    "凋灵蔗作物",
+    "煤质",
+    "炭化茎",
+    "煤炭",
+    "木炭",
+    "杂交",
+    "withereed"
+  ],
+  "item_bindings": [
+    "mhera:withereed_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "凋灵蔗有两种专属性状。想选定一种，可先保留两株凋灵蔗做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_sticky_reed#overview;树脂甘蔗>，中间留空交叉架，右边种§<link;mhera:crop_founders#fungi;下界疣>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把灵魂土放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_blazereed#cross;烈焰蔗>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 3 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "煤质",
+              "煤炭 × 1–16",
+              "0"
+            ],
+            [
+              "炭化茎",
+              "木炭 × 1–16",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:crop_reference#exotic;疣类与异界作物>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

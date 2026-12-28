@@ -1,0 +1,99 @@
+{
+  "id": "crop_resin_grass",
+  "category": "crop_fibers",
+  "order": 30,
+  "title": "胶丝草",
+  "summary": "收获带胶纤维。比较多纤维与再生的用途，查阅移栽要求。",
+  "icon": "mhera:resin_fiber",
+  "tags": [
+    "胶丝草",
+    "多纤维",
+    "再生",
+    "带胶纤维",
+    "杂交",
+    "resin_grass"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "选育方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "胶丝草有两种专属性状。想选定一种，可先保留两株胶丝草做同种选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_stick#overview;交叉架>  ·  §<link;mhera:crop_seed_bag#overview;留种与移苗>  ·  §<link;mhera:crop_selection#overview;同种选育>  ·  §<link;mhera:crop_selection#yield;产量算法>"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "亲本与交叉架摆法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "并排放三座架子。左边种§<link;mhera:crop_sticky_reed#overview;树脂甘蔗>，中间留空交叉架，右边种§<link;mhera:crop_flax#overview;亚麻>。等双亲都成熟。"
+        },
+        {
+          "type": "paragraph",
+          "text": "把黏土块放在中间那块耕地的正下方，距离交叉架两格。"
+        },
+        {
+          "type": "paragraph",
+          "text": "保留双亲，移出幼苗。换个环境还可育出§<link;mhera:crop_filter_cotton#cross;滤棉>。"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "移栽与收获 · 第 3 阶成熟",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "亮度至少为 9。移栽后可用普通耕地，不必重现杂交环境。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "专属性状",
+            "成熟采收",
+            "退回阶段"
+          ],
+          "rows": [
+            [
+              "多纤维",
+              "带胶纤维 × 3–18",
+              "0"
+            ],
+            [
+              "再生",
+              "带胶纤维 × 1–16",
+              "2"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "用两份带胶纤维和一根线制作八段§<link;mhera:insulation_tape#overview;绝缘带>。需要频繁采收时选再生型。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关查阅",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:resin_fiber#overview;带胶纤维>",
+            "§<link;mhera:crop_reference#fibers;纤维、树脂与果实>",
+            "§<link;mhera:crop_breeding#overview;作物育种入门>"
+          ]
+        }
+      ]
+    }
+  ]
+}

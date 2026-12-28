@@ -23,6 +23,10 @@
           "text": "§<item;mhera:ore_washing_plant>是矿物精炼中游的水洗选矿设备。它以 64 FE/t 运行 500 刻（25.0 秒，消耗 32,000 FE）并消耗 100 mB 清水，将§<link;mhera:macerator#overview;打粉机>产出的粉碎矿石洗选为纯净的粉碎矿石、小撮金属粉（或硫粉）与§<item;mhera:stone_dust>。"
         },
         {
+          "type": "paragraph",
+          "text": "在升级槽放入洗矿滤芯，每批用一片。每批原需 100 mB 水的配方只消耗 50 mB。"
+        },
+        {
           "type": "table",
           "headers": [
             "参数",

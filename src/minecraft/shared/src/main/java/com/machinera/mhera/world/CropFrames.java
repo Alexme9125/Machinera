@@ -2,6 +2,9 @@ package com.machinera.mhera.world;
 
 import com.machinera.mhera.api.crop.CropEngine;
 import com.machinera.mhera.api.crop.FrameDefinition;
+import com.machinera.mhera.crop.CropMilestone;
+import com.machinera.mhera.progress.IndustrialProgress;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -52,8 +55,11 @@ public final class CropFrames {
                         && level.setBlockAndUpdate(
                                 pos, plot.getBlockState().setValue(CropBlock.CROSSED, true))) {
                     if (!player.isCreative()) stack.shrink(1);
+                    plot.breeder = player.getUUID().toString();
                     plot.crossedWith(id);
                     CropEngine.committed(context, "cross_sticks");
+                    if (plot.frameId().equals(CropLegacy.FRAME))
+                        IndustrialProgress.crops(player, List.of(CropMilestone.CROSSING));
                 }
             }
             return true;

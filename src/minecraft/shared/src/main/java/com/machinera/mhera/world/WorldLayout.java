@@ -52,6 +52,8 @@ final class WorldLayout {
                     case CROP_HARVESTER ->
                             new WorldLayout("guicropharvester", 176, 166, 84, 142, 9, 1);
                     case CROPMATRON -> new WorldLayout("guicropmatron", 176, 192, 110, 168, 18, 1);
+                    case SEED_SORTER -> new WorldLayout(null, 224, 222, 32, 140, 198, 18, 1);
+                    case SEED_PRODUCER -> new WorldLayout(null, 224, 210, 32, 128, 186, 9, 1);
                     case TERRAFORMER -> new WorldLayout(null, 176, 166, 84, 142, 9, 1);
                     case MINER -> new WorldLayout("guiminer", 176, 166, 84, 142, 9, 1);
                     case ADVANCED_MINER ->
@@ -70,6 +72,21 @@ final class WorldLayout {
             case CROP_HARVESTER -> {
                 for (int i = 0; i < 8; i++) l.at(i, 48 + 18 * (i % 5), 17 + 18 * (i / 5));
                 l.at(8, 16, 53);
+            }
+            case SEED_SORTER -> {
+                for (int i = 0; i < 4; i++) l.at(i, 10 + i * 18, 35);
+                l.at(SeedMachine.REFERENCE, 97, 35);
+                for (int i = 0; i < 12; i++) l.at(5 + i, 144 + 18 * (i % 4), 79 + 18 * (i / 4));
+                l.at(kind.batterySlot(), 199, 7);
+            }
+            case SEED_PRODUCER -> {
+                l.at(0, 15, 43);
+                l.at(1, 157, 88);
+                l.at(2, 192, 88);
+                for (int i = 0; i < 3; i++) l.at(3 + i, 86 + i * 18, 43);
+                l.at(SeedMachine.EMPTIES, 95, 88);
+                l.at(SeedMachine.EMPTIES + 1, 113, 88);
+                l.at(kind.batterySlot(), 199, 7);
             }
             case MINER -> {
                 for (int i = 0; i < 3; i++) l.at(i, 8, 22 + 18 * i);

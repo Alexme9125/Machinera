@@ -1,9 +1,11 @@
 package com.machinera.mhera.world;
 
+import com.machinera.mhera.crop.CropMilestone;
 import com.machinera.mhera.gui.DeviceAccessMenu;
 import com.machinera.mhera.industrial.PowerSettings;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import com.machinera.mhera.power.FeItems;
+import com.machinera.mhera.progress.IndustrialProgress;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 final class WorldMenu extends DeviceAccessMenu {
     final WorldMachineBlock.Kind kind;
     final WorldLayout layout;
-    final SimpleContainerData data = new SimpleContainerData(12);
+    final SimpleContainerData data;
     final ChunkLoaderData loader;
     private final WorldInventory live;
     private final Container contents;
@@ -35,6 +37,7 @@ final class WorldMenu extends DeviceAccessMenu {
             WorldInventory inventory) {
         super(type, id, player, inventory == null ? null : inventory.owner());
         this.kind = kind;
+        data = new SimpleContainerData(isSeedMachine() ? 19 : 12);
         loader = kind == WorldMachineBlock.Kind.CHUNK_LOADER ? new ChunkLoaderData() : null;
         live = inventory;
         layout = WorldLayout.of(kind);
@@ -53,12 +56,28 @@ final class WorldMenu extends DeviceAccessMenu {
                         public boolean mayPlace(ItemStack stack) {
                             if (!isActive()) return false;
                             if (live != null) return live.canPlaceItem(index, stack);
+                            if (isSeedMachine()) return WorldInventory.seedSlot(kind, index, stack);
                             return loader == null || FeItems.canDischarge(stack);
                         }
 
                         @Override
                         public boolean mayPickup(Player player) {
                             return isActive();
+                        }
+
+                        @Override
+                        public void onTake(Player taker, ItemStack taken) {
+                            super.onTake(taker, taken);
+                            if (live == null
+                                    || kind != WorldMachineBlock.Kind.SEED_PRODUCER
+                                    || index < 3
+                                    || index >= SeedMachine.EMPTIES
+                                    || taken.isEmpty()) return;
+                            var seed = CropSeed.read(taken);
+                            if (seed != null && seed.available())
+                                IndustrialProgress.crops(
+                                        taker,
+                                        CropMilestone.multiplied(seed.speciesId(), seed.genes()));
                         }
                     });
         }
@@ -76,6 +95,11 @@ final class WorldMenu extends DeviceAccessMenu {
         addAccessData();
         if (loader != null) addDataSlots(loader);
         measure();
+    }
+
+    boolean isSeedMachine() {
+        return kind == WorldMachineBlock.Kind.SEED_SORTER
+                || kind == WorldMachineBlock.Kind.SEED_PRODUCER;
     }
 
     private void measure() {
@@ -96,6 +120,18 @@ final class WorldMenu extends DeviceAccessMenu {
                 (kind == WorldMachineBlock.Kind.MINER ? machine.withdrawing : machine.blacklist)
                         ? 1
                         : 0);
+        if (kind == WorldMachineBlock.Kind.CROP_HARVESTER)
+            data.set(4, machine.harvestFields ? 1 : 0);
+        if (machine.seeds != null) {
+            var filter = machine.seeds.filter;
+            data.set(12, machine.seeds.status.ordinal());
+            data.set(13, machine.seeds.progress);
+            data.set(14, filter.growth());
+            data.set(15, filter.gain());
+            data.set(16, filter.resistance());
+            data.set(17, filter.form());
+            data.set(18, filter.stableOnly() ? 1 : 0);
+        }
         if (loader != null) {
             data.set(5, machine.ticketX + ChunkLoaderGrid.RADIUS);
             data.set(6, machine.ticketZ + ChunkLoaderGrid.RADIUS);
@@ -151,6 +187,12 @@ final class WorldMenu extends DeviceAccessMenu {
             machine.scanDepth = 1;
         } else if (kind == WorldMachineBlock.Kind.MINER && id == 21) {
             machine.withdrawing = !machine.withdrawing;
+        } else if (kind == WorldMachineBlock.Kind.CROP_HARVESTER
+                && id == SeedMachine.FIELDS
+                && canEdit(player)) {
+            machine.harvestFields = !machine.harvestFields;
+        } else if (kind == WorldMachineBlock.Kind.SEED_SORTER && canEdit(player)) {
+            if (!machine.seeds.adjust(id)) return false;
         } else if (loader != null && canEdit(player)) {
             if (id == ChunkLoaderGrid.TOGGLE) {
                 machine.chunkEnabled = !machine.chunkEnabled;
@@ -182,11 +224,22 @@ final class WorldMenu extends DeviceAccessMenu {
                                 true,
                                 WorldNative::sameStack)
                         : com.machinera.mhera.gui.MenuTransfer.move(
-                                stack, slots, 0, deviceSlots, false, WorldNative::sameStack);
+                                stack,
+                                slots,
+                                0,
+                                kind == WorldMachineBlock.Kind.SEED_SORTER
+                                                && stack.getItem() instanceof CropSeed
+                                        ? SeedMachine.REFERENCE
+                                        : deviceSlots,
+                                false,
+                                WorldNative::sameStack);
         if (!moved) return ItemStack.EMPTY;
         if (stack.isEmpty()) slot.set(ItemStack.EMPTY);
         else slot.setChanged();
-        slot.onTake(player, stack);
+        // A successful quick move can leave an empty source. Pass the items actually taken.
+        var taken = prior.copy();
+        taken.setCount(prior.getCount() - stack.getCount());
+        slot.onTake(player, taken);
         return prior;
     }
 }

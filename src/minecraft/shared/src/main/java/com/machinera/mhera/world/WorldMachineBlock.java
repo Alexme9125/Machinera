@@ -66,7 +66,9 @@ public final class WorldMachineBlock extends WorldNative.MachineBase implements 
         ITEM_BUFFER("item_buffer", 0),
         SORTING_MACHINE("sorting_machine", 32),
         WEIGHTED_DISTRIBUTOR("weighted_item_distributor", 0),
-        CHUNK_LOADER("chunk_loader", 128);
+        CHUNK_LOADER("chunk_loader", 128),
+        SEED_SORTER("seed_sorter", 32),
+        SEED_PRODUCER("seed_producer", 128);
 
         final String path;
         final int packet;
@@ -79,7 +81,7 @@ public final class WorldMachineBlock extends WorldNative.MachineBase implements 
         int size() {
             return switch (this) {
                 case BATCH_CRAFTER, ITEM_BUFFER, SORTING_MACHINE, WEIGHTED_DISTRIBUTOR -> 27;
-                case ADVANCED_MINER, CROPMATRON -> 18;
+                case ADVANCED_MINER, CROPMATRON, SEED_SORTER -> 18;
                 default -> 9;
             };
         }
@@ -97,8 +99,8 @@ public final class WorldMachineBlock extends WorldNative.MachineBase implements 
             return packet <= 32 ? 40_000 : 240_000;
         }
 
-        boolean matron() {
-            return this == CROPMATRON;
+        int tankCount() {
+            return this == CROPMATRON ? 3 : this == SEED_PRODUCER ? 2 : 0;
         }
     }
 }
