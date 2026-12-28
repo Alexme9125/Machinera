@@ -75,6 +75,7 @@ Machinera (`mhera`) provides the FE power grid and industrial foundation for the
 | [Chemiera (`chera`)](https://github.com/Alexme9125/Chemiera) | Ore leaching, fertilizer production, oil refining, and construction vehicles | Basically playable |
 | Kinetics Era | Integration with Create | Planned |
 | [Advera (`avera`)](https://github.com/Alexme9125/Advera) | Monster mana fluid processing, mold-based gear replication, and optional adventure mod integration | Basically playable |
+| [Advera Combat Expansion (`aif`)](https://github.com/Alexme9125/Advera-Combat-Expansion) | Epic Fight add-on with poise, executions, 12 skill books, and support for Machinera sabers | Basically playable |
 | [Computera (`cpera`)](https://github.com/MongolslingoNavy/computera-minecraft-mod) | Programmable computer clusters, terminal scripting, and container network logistics (currently NeoForge 26.1.2) | Basically playable |
 | [Wikiera (`wikiera`)](https://github.com/Alexme9125/Wikiera) | Interactive in-game handbook shared across the Era ecosystem | Actively maintained |
 

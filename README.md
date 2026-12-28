@@ -57,6 +57,7 @@
 | [化工纪元 (Chemiera)](https://github.com/Alexme9125/Chemiera) | 矿石浸出、化肥生产、石油精炼与工程机械 | 基本可玩 |
 | 动力纪元 | 与机械动力（Create）联动 | 已出计划 |
 | [冒险纪元 (Advera)](https://github.com/Alexme9125/Advera) | 怪物魔力流体转化、装备模具复刻与冒险模组可选联动 | 基本可玩 |
+| [冒险纪元：战斗扩展 (Advera Combat Expansion)](https://github.com/Alexme9125/Advera-Combat-Expansion) | 为史诗战斗加入韧性、处决和 12 本技能书，支持机电纪元的能量剑 | 基本可玩 |
 | [计算纪元 (Computera)](https://github.com/MongolslingoNavy/computera-minecraft-mod) | 可编程计算机集群、终端脚本与容器网络物流（当前支持 NeoForge 26.1.2） | 基本可玩 |
 | [百科纪元 (Wikiera)](https://github.com/Alexme9125/Wikiera) | 纪元生态通用的游戏内交互式百科手册 | 正常维护 |
 
