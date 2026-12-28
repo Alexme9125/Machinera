@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 80,
   "title": "Chunk Loader",
-  "summary": "Chunk-loading machine that consumes 32 FE/t to keep its own chunk and one configurable target chunk within ±4 chunks loaded.",
+  "summary": "Keeps its own chunk and one selected target chunk loaded at a default cost of 32 FE/t.",
   "icon": "mhera:chunk_loader",
   "tags": [
     "chunk loader",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chunk_loader> holds a 40,000 FE buffer. While powered at 32 FE/t, it keeps both its own chunk and one selected target chunk offset up to 4 chunks away on the X and Z axes (up to 2 chunks in total) loaded on the server."
+          "text": "While running, the §<item;mhera:chunk_loader> keeps its own chunk and the selected target chunk loaded after players leave the area. Select the center of the map to keep just the loader's own chunk loaded."
         },
         {
           "type": "table",
@@ -31,15 +31,15 @@
           "rows": [
             [
               "Power and storage",
-              "Uses FE, with a 40,000 FE buffer"
+              "240,000 FE buffer"
             ],
             [
               "Continuous draw",
-              "32 FE/t (0 FE/t when switched off, unpowered, or paused by redstone)"
+              "32 FE/t by default. The loader stops loading chunks and drawing power when disabled, short of power, or paused by redstone."
             ],
             [
               "Loaded chunks",
-              "Its own chunk plus 1 target chunk offset from -4 to +4 chunks on X and Z"
+              "Choose one target in a 9×9 area centered on the loader's own chunk."
             ],
             [
               "Inventory slots",
@@ -61,9 +61,10 @@
         {
           "type": "bullets",
           "items": [
-            "Shift-right-click the top face to reset the target offset to (0, 0), loading only the machine's own chunk.",
-            "Shift-right-click the North, South, East, or West face to move the target chunk 1 chunk in that direction (clamped to ±4 chunks on each axis); the status bar displays the updated target chunk coordinates.",
-            "Shift-right-click the bottom face to toggle the loader on or off, or apply a neighbor redstone signal to temporarily stop loading and cut FE draw to zero."
+            "Right-click the loader to open the map. North is up and each square represents one chunk. The cyan cross marks the loader and the yellow outline marks the target. Hover over a square to see its chunk coordinates and offset, then left-click to select it.",
+            "The map shows surface terrain received by your client. You can still select striped squares where terrain data is unavailable.",
+            "Use the switch at the lower right to control loading. Changing the target while the loader is off leaves it off. A redstone signal pauses loading until the signal stops and the loader has enough power.",
+            "Shift-right-click the top face to select the loader's own chunk, a side face to move the target one chunk in that direction, or the bottom face to toggle loading."
           ]
         }
       ]

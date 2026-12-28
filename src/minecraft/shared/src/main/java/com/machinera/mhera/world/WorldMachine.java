@@ -66,6 +66,15 @@ public final class WorldMachine extends WorldSaveBase
     int ticketX = 1;
     int ticketZ;
     boolean chunkEnabled = true;
+
+    enum LoaderState {
+        OFF,
+        REDSTONE,
+        NO_POWER,
+        RUNNING
+    }
+
+    LoaderState loaderState = LoaderState.OFF;
     private net.minecraft.world.level.ChunkPos hostTicket;
     private net.minecraft.world.level.ChunkPos targetTicket;
 
@@ -160,7 +169,10 @@ public final class WorldMachine extends WorldSaveBase
                     default -> WorldAutomation.tick(this, server, time);
                 };
         if (running) lastWork = time;
-        boolean active = lastWork != Long.MIN_VALUE && time - lastWork < 20;
+        boolean active =
+                kind == WorldMachineBlock.Kind.CHUNK_LOADER
+                        ? running
+                        : lastWork != Long.MIN_VALUE && time - lastWork < 20;
         var state = getBlockState();
         if (state.getValue(WorldMachineBlock.ACTIVE) != active)
             server.setBlock(
@@ -176,8 +188,8 @@ public final class WorldMachine extends WorldSaveBase
             ticketX = 0;
             ticketZ = 0;
         } else {
-            ticketX = Math.max(-4, Math.min(4, ticketX + face.getStepX()));
-            ticketZ = Math.max(-4, Math.min(4, ticketZ + face.getStepZ()));
+            ticketX = ChunkLoaderGrid.clampOffset(ticketX + face.getStepX());
+            ticketZ = ChunkLoaderGrid.clampOffset(ticketZ + face.getStepZ());
         }
         WorldNative.reply(
                 player,
@@ -189,9 +201,12 @@ public final class WorldMachine extends WorldSaveBase
     }
 
     boolean loadChunks(ServerLevel level) {
-        if (!chunkEnabled
-                || level.hasNeighborSignal(worldPosition)
-                || !pay(com.machinera.mhera.industrial.PowerSettings.chunkLoaderFe())) {
+        if (!chunkEnabled) loaderState = LoaderState.OFF;
+        else if (level.hasNeighborSignal(worldPosition)) loaderState = LoaderState.REDSTONE;
+        else if (!pay(com.machinera.mhera.industrial.PowerSettings.chunkLoaderFe()))
+            loaderState = LoaderState.NO_POWER;
+        else loaderState = LoaderState.RUNNING;
+        if (loaderState != LoaderState.RUNNING) {
             releaseChunks(level);
             return false;
         }
@@ -556,7 +571,7 @@ public final class WorldMachine extends WorldSaveBase
 
     @Override
     public EuBuffer.Reading bufferedEu() {
-        return new EuBuffer.Reading(storedEnergy(), kind.packet > 0 ? capacity() : 0);
+        return new EuBuffer.Reading(storedEnergy(), kind.packet > 0 ? kind.capacity() : 0);
     }
 
     double storedEnergy() {
@@ -574,10 +589,6 @@ public final class WorldMachine extends WorldSaveBase
         return true;
     }
 
-    private double capacity() {
-        return kind.packet <= 32 ? 40_000 : 240_000;
-    }
-
     @Override
     public long maxReceive() {
         return kind.packet > 0 ? 4096L : 0;
@@ -592,7 +603,7 @@ public final class WorldMachine extends WorldSaveBase
     public double receive(double offered) {
         if (kind.packet == 0) return 0;
         if (!Double.isFinite(offered) || offered <= 0) return 0;
-        double accepted = Math.min(offered, capacity() - energy);
+        double accepted = Math.min(offered, kind.capacity() - energy);
         if (accepted > 0) {
             energy += accepted;
             setChanged();
@@ -656,7 +667,7 @@ public final class WorldMachine extends WorldSaveBase
     @Override
     void readFields(ToDoubleFunction<String> state) {
         double saved = state.applyAsDouble("fe");
-        energy = Double.isFinite(saved) ? Math.max(0, Math.min(capacity(), saved)) : 0;
+        energy = Double.isFinite(saved) ? Math.max(0, Math.min(kind.capacity(), saved)) : 0;
         water = Math.min(CropMatronLogic.TANK_CAPACITY_MB, integer(state, "water"));
         fertilizerSlurry =
                 Math.min(CropMatronLogic.TANK_CAPACITY_MB, integer(state, "fertilizer_slurry"));
@@ -671,8 +682,8 @@ public final class WorldMachine extends WorldSaveBase
         blacklist = integer(state, "blacklist") != 0;
         withdrawing = integer(state, "withdrawing") != 0;
         if (state.applyAsDouble("chunk_x") > 0) {
-            ticketX = Math.max(-4, Math.min(4, integer(state, "chunk_x") - 5));
-            ticketZ = Math.max(-4, Math.min(4, integer(state, "chunk_z") - 5));
+            ticketX = ChunkLoaderGrid.clampOffset(integer(state, "chunk_x") - 5);
+            ticketZ = ChunkLoaderGrid.clampOffset(integer(state, "chunk_z") - 5);
         }
         chunkEnabled = integer(state, "chunk_disabled") == 0;
     }

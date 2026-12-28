@@ -1,7 +1,9 @@
 package com.machinera.mhera.world;
 
 import com.machinera.mhera.gui.DeviceAccessMenu;
+import com.machinera.mhera.industrial.PowerSettings;
 import com.machinera.mhera.industrial.WorkshopPlatform;
+import com.machinera.mhera.power.FeItems;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -16,6 +18,7 @@ final class WorldMenu extends DeviceAccessMenu {
     final WorldMachineBlock.Kind kind;
     final WorldLayout layout;
     final SimpleContainerData data = new SimpleContainerData(12);
+    final ChunkLoaderData loader;
     private final WorldInventory live;
     private final Container contents;
     final int deviceSlots;
@@ -32,6 +35,7 @@ final class WorldMenu extends DeviceAccessMenu {
             WorldInventory inventory) {
         super(type, id, player, inventory == null ? null : inventory.owner());
         this.kind = kind;
+        loader = kind == WorldMachineBlock.Kind.CHUNK_LOADER ? new ChunkLoaderData() : null;
         live = inventory;
         layout = WorldLayout.of(kind);
         deviceSlots = kind.size();
@@ -47,7 +51,9 @@ final class WorldMenu extends DeviceAccessMenu {
 
                         @Override
                         public boolean mayPlace(ItemStack stack) {
-                            return isActive() && (live == null || live.canPlaceItem(index, stack));
+                            if (!isActive()) return false;
+                            if (live != null) return live.canPlaceItem(index, stack);
+                            return loader == null || FeItems.canDischarge(stack);
                         }
 
                         @Override
@@ -62,12 +68,13 @@ final class WorldMenu extends DeviceAccessMenu {
                         new Slot(
                                 player,
                                 9 + row * 9 + col,
-                                8 + col * 18,
+                                layout.playerX + col * 18,
                                 layout.playerY + row * 18));
         for (int col = 0; col < 9; col++)
-            addSlot(new Slot(player, col, 8 + col * 18, layout.hotbarY));
+            addSlot(new Slot(player, col, layout.playerX + col * 18, layout.hotbarY));
         addDataSlots(data);
         addAccessData();
+        if (loader != null) addDataSlots(loader);
         measure();
     }
 
@@ -89,9 +96,13 @@ final class WorldMenu extends DeviceAccessMenu {
                 (kind == WorldMachineBlock.Kind.MINER ? machine.withdrawing : machine.blacklist)
                         ? 1
                         : 0);
-        data.set(5, machine.ticketX + 4);
-        data.set(6, machine.ticketZ + 4);
-        data.set(7, machine.chunkEnabled ? 1 : 0);
+        if (loader != null) {
+            data.set(5, machine.ticketX + ChunkLoaderGrid.RADIUS);
+            data.set(6, machine.ticketZ + ChunkLoaderGrid.RADIUS);
+            data.set(7, machine.chunkEnabled ? 1 : 0);
+            loader.measure(
+                    machine.getBlockPos(), PowerSettings.chunkLoaderFe(), machine.loaderState);
+        }
     }
 
     int careFluidId() {
@@ -100,6 +111,18 @@ final class WorldMenu extends DeviceAccessMenu {
 
     int storedEnergy() {
         return (data.get(1) & 0xffff) | ((data.get(8) & 0xffff) << 16);
+    }
+
+    int targetColumn() {
+        return data.get(5);
+    }
+
+    int targetRow() {
+        return data.get(6);
+    }
+
+    boolean loaderEnabled() {
+        return data.get(7) != 0;
     }
 
     @Override
@@ -116,11 +139,7 @@ final class WorldMenu extends DeviceAccessMenu {
     @Override
     protected boolean clickDeviceButton(Player player, int id) {
         if (!stillValid(player)) return false;
-        // Forge 1.19.2 reads container button IDs from a signed byte on the wire.
-        if (kind == WorldMachineBlock.Kind.CHUNK_LOADER && id >= Byte.MIN_VALUE && id < 0) {
-            id = Byte.toUnsignedInt((byte) id);
-        }
-        if (id >= 0 && id < layout.pages) {
+        if (layout.pages > 1 && id >= 0 && id < layout.pages) {
             data.set(0, id);
             return true;
         }
@@ -132,13 +151,15 @@ final class WorldMenu extends DeviceAccessMenu {
             machine.scanDepth = 1;
         } else if (kind == WorldMachineBlock.Kind.MINER && id == 21) {
             machine.withdrawing = !machine.withdrawing;
-        } else if (kind == WorldMachineBlock.Kind.CHUNK_LOADER && id >= 100 && id < 181) {
-            int cell = id - 100;
-            machine.ticketX = cell % 9 - 4;
-            machine.ticketZ = cell / 9 - 4;
-            machine.chunkEnabled = true;
-        } else if (kind == WorldMachineBlock.Kind.CHUNK_LOADER && id == 22) {
-            machine.chunkEnabled = !machine.chunkEnabled;
+        } else if (loader != null && canEdit(player)) {
+            if (id == ChunkLoaderGrid.TOGGLE) {
+                machine.chunkEnabled = !machine.chunkEnabled;
+            } else {
+                int cell = ChunkLoaderGrid.decodeCell(id);
+                if (cell < 0) return false;
+                machine.ticketX = ChunkLoaderGrid.offsetX(cell);
+                machine.ticketZ = ChunkLoaderGrid.offsetZ(cell);
+            }
         } else return false;
         machine.setChanged();
         measure();

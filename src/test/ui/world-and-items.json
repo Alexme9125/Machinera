@@ -219,20 +219,55 @@
     "id": "chunk_loader",
     "kind": "block",
     "screen": "WorldScreen",
-    "atlas": "guichunkloader",
+    "atlas": "common",
+    "slots": 37,
     "size": [
-      176,
+      256,
       250
     ],
     "anchors": [
       [
-        8,
+        161,
+        116
+      ],
+      [
+        48,
         168
       ],
       [
-        8,
+        48,
         226
       ]
+    ],
+    "setup": [
+      "data merge block {target} {fe:180000L}"
+    ],
+    "clicks": [
+      {
+        "at": [9, 18],
+        "blockData": {"chunk_x": "1.0d", "chunk_z": "1.0d"},
+        "snapshot": "chunk_loader_northwest"
+      },
+      {
+        "at": [204, 151],
+        "blockData": {"chunk_disabled": "1.0d"},
+        "snapshot": "chunk_loader_off"
+      },
+      {
+        "at": [152, 161],
+        "blockData": {"chunk_x": "9.0d", "chunk_z": "9.0d", "chunk_disabled": "1.0d"},
+        "snapshot": "chunk_loader_southeast_off"
+      },
+      {
+        "at": [81, 90],
+        "blockData": {"chunk_x": "5.0d", "chunk_z": "5.0d", "chunk_disabled": "1.0d"},
+        "snapshot": "chunk_loader_home"
+      },
+      {
+        "at": [204, 151],
+        "blockData": {"chunk_disabled": "0.0d"},
+        "snapshot": "chunk_loader_on"
+      }
     ]
   },
   {

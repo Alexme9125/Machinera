@@ -3,15 +3,28 @@ package com.machinera.mhera.world;
 /** Native pixel coordinates measured from the authored Machinera GUI atlases. */
 final class WorldLayout {
     final String texture;
-    final int width, height, playerY, hotbarY;
+    final int width, height, playerX, playerY, hotbarY;
     final int[] x, y, page;
     final int pages;
 
     private WorldLayout(
             String texture, int width, int height, int playerY, int hotbarY, int size, int pages) {
+        this(texture, width, height, 8, playerY, hotbarY, size, pages);
+    }
+
+    private WorldLayout(
+            String texture,
+            int width,
+            int height,
+            int playerX,
+            int playerY,
+            int hotbarY,
+            int size,
+            int pages) {
         this.texture = texture;
         this.width = width;
         this.height = height;
+        this.playerX = playerX;
         this.playerY = playerY;
         this.hotbarY = hotbarY;
         this.pages = pages;
@@ -51,8 +64,7 @@ final class WorldLayout {
                     case WEIGHTED_DISTRIBUTOR ->
                             new WorldLayout(
                                     "guiweighteditemdistributor", 176, 211, 129, 187, 27, 3);
-                    case CHUNK_LOADER ->
-                            new WorldLayout("guichunkloader", 176, 250, 168, 226, 9, 1);
+                    case CHUNK_LOADER -> new WorldLayout(null, 256, 250, 48, 168, 226, 9, 1);
                 };
         switch (kind) {
             case CROP_HARVESTER -> {
@@ -112,7 +124,7 @@ final class WorldLayout {
                 for (int i = 18; i < 24; i++) l.at(i, 146, 10 + 16 * (i - 18), 2);
                 l.at(25, 8, 89, 2);
             }
-            case CHUNK_LOADER -> l.at(8, 8, 143);
+            case CHUNK_LOADER -> l.at(kind.batterySlot(), 161, 116);
         }
         return l;
     }

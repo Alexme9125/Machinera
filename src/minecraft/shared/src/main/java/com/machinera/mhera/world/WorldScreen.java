@@ -9,16 +9,34 @@ import net.minecraft.world.entity.player.Inventory;
 
 /** Uses the artist's original atlas and the same physical slots as its native menu. */
 final class WorldScreen extends AuthoredScreen<WorldMenu> {
+    private final ChunkLoaderPanel loader;
+
     WorldScreen(WorldMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, menu.layout.width, menu.layout.height);
+        loader = menu.loader == null ? null : new ChunkLoaderPanel(menu);
+    }
+
+    @Override
+    public void removed() {
+        if (loader != null) loader.release();
+        super.removed();
     }
 
     @Override
     protected void paint(PanelCanvas c) {
+        paint(c, -1, -1);
+    }
+
+    @Override
+    protected void paint(PanelCanvas c, int mouseX, int mouseY) {
+        if (loader != null) {
+            loader.draw(c, title, mouseX, mouseY);
+            return;
+        }
         var l = menu.layout;
         if (l.texture == null) {
             c.frame(0, 0, l.width, l.height);
-            c.inventory(8, l.playerY, l.hotbarY);
+            c.inventory(l.playerX, l.playerY, l.hotbarY);
             c.slot(l.x[0], l.y[0]);
             c.slot(l.x[8], l.y[8]);
             c.text(Component.translatable("mhera.world.blueprint"), 53, 23, 0xff303030, false);
@@ -79,23 +97,6 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
                 c.blit("guicropmatron", 135, 58 + dy, 176, dy, 14, lit);
             }
         }
-        if (menu.kind == WorldMachineBlock.Kind.CHUNK_LOADER) {
-            int x = 24 + 16 * menu.data.get(5), y = 15 + 16 * menu.data.get(6);
-            int color = menu.data.get(7) == 0 ? 0xffa34747 : 0xff65e06e;
-            c.fill(x, y, x + 15, y + 1, color);
-            c.fill(x, y + 14, x + 15, y + 15, color);
-            c.fill(x, y, x + 1, y + 15, color);
-            c.fill(x + 14, y, x + 15, y + 15, color);
-            c.text(
-                    Component.translatable(
-                            menu.data.get(7) == 0
-                                    ? "mhera.world.toggle.off"
-                                    : "mhera.world.toggle.on"),
-                    14,
-                    121,
-                    color,
-                    true);
-        }
         if (menu.kind == WorldMachineBlock.Kind.MINER) {
             c.fill(111, 4, 169, 17, 0xff536a7a);
             c.text(
@@ -129,7 +130,7 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
                             ? "mhera.world.page.weights"
                             : "mhera.world.page.buffer";
             c.text(Component.translatable(role, menu.data.get(0) + 1), 52, 6, 0xff303030, false);
-        } else if (menu.kind != WorldMachineBlock.Kind.CHUNK_LOADER) {
+        } else {
             c.text(
                     Component.translatable("block.mhera." + menu.kind.path),
                     8,
@@ -141,6 +142,7 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
 
     @Override
     protected Component tooltipAt(int x, int y) {
+        if (loader != null) return loader.tooltipAt(x, y);
         if (menu.kind != WorldMachineBlock.Kind.CROPMATRON) return null;
         if (x >= 10 && x < 26 && y >= 22 && y < 70) {
             return tankTip(
@@ -198,11 +200,7 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
             int page = (x - 5) / 15;
             if ((x - 5) % 15 < 12) return page;
         }
-        if (menu.kind == WorldMachineBlock.Kind.CHUNK_LOADER) {
-            if (x >= 24 && x < 168 && y >= 15 && y < 159)
-                return 100 + (x - 24) / 16 + 9 * ((y - 15) / 16);
-            if (x >= 7 && x < 23 && y >= 116 && y < 138) return 22;
-        }
+        if (loader != null) return loader.actionAt(x, y);
         if (menu.kind == WorldMachineBlock.Kind.MINER && x >= 111 && x < 169 && y >= 4 && y < 17)
             return 21;
         if (menu.kind == WorldMachineBlock.Kind.ADVANCED_MINER
