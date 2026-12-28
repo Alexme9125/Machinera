@@ -33,6 +33,7 @@ public record ForgePlatform(
         var capabilities = new ForgeCapabilities(modBus, gameBus);
         var network = new ForgeNetwork(modBus);
         com.machinera.mhera.world.CropDisplay.install(network.channel());
+        com.machinera.mhera.industrial.ReactionSync.install(network.channel());
         gameBus.addListener(network::syncCrops);
         var echo =
                 new EchoProtocol(

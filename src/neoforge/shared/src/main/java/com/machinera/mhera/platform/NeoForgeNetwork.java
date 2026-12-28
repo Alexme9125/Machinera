@@ -30,7 +30,17 @@ final class NeoForgeNetwork implements MessageChannel.Transport {
     record Bindings(List<Binding> serverbound, List<Binding> clientbound) {}
 
     private record Endpoint(NeoForgeNetwork owner, IPayloadContext context)
-            implements NetworkFacade.Peer {}
+            implements com.machinera.mhera.industrial.ReactionSync.Endpoint {
+        @Override
+        public boolean local() {
+            return context.connection().isMemoryConnection();
+        }
+
+        @Override
+        public ServerPlayer player() {
+            return context.player() instanceof ServerPlayer p ? p : null;
+        }
+    }
 
     private final MessageChannel channel = new MessageChannel(this);
     private volatile Map<String, CustomPacketPayload.Type<Wire>> types = Map.of();
@@ -134,6 +144,13 @@ final class NeoForgeNetwork implements MessageChannel.Transport {
                 wire(
                         com.machinera.mhera.network.CropDisplayPacket.TYPE.id(),
                         com.machinera.mhera.world.CropDisplay.encoded());
-        for (var player : players) PacketDistributor.sendToPlayer(player, packet);
+        var frames = com.machinera.mhera.industrial.ReactionSync.frames();
+        for (var player : players) {
+            PacketDistributor.sendToPlayer(player, packet);
+            for (var frame : frames)
+                PacketDistributor.sendToPlayer(
+                        player,
+                        wire(com.machinera.mhera.network.ReactionPackets.CATALOG.id(), frame));
+        }
     }
 }

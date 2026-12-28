@@ -3,6 +3,7 @@ package com.machinera.mhera.industrial;
 import com.machinera.mhera.content.ChemicalReactionRecipe;
 import com.machinera.mhera.content.ChemicalReactionRecipes;
 import com.machinera.mhera.content.CompatMaterialVisibility;
+import com.machinera.mhera.content.IndustrialRecipeOverrides;
 import com.machinera.mhera.content.MheraDataRecipes;
 import com.machinera.mhera.content.MheraDataRecipes.BlastFurnaceEntry;
 import com.machinera.mhera.content.MheraDataRecipes.ChemicalSprayEntry;
@@ -46,6 +47,8 @@ public final class MheraRecipeLoader {
 
     private static final Logger LOG = LoggerFactory.getLogger(MheraRecipeLoader.class);
     private static volatile RawBundle lastBundle;
+    private static Set<String> explicit = Set.of();
+    private static Set<String> disabled = Set.of();
 
     /** Parsed pre-pruning snapshot retained for fast in-memory re-pruning after tag updates. */
     public record RawBundle(
@@ -186,6 +189,59 @@ public final class MheraRecipeLoader {
      * data-driven recipe registries without disturbing built-in or programmatic addon recipes.
      */
     public static synchronized void applyBundle(RawBundle bundle, RecipePresenceFilter filter) {
+        applyBundle(bundle, filter, Set.of());
+    }
+
+    /**
+     * Parses explicit world-pack edits before disturbing the active catalogue. In a linked
+     * installation, a single disabled flag also shadows a built-in or addon default.
+     */
+    public static void reload(
+            Map<String, String> pool,
+            Map<String, Map<String, String>> byCategory,
+            RecipePresenceFilter filter,
+            Set<String> external) {
+        var deleted = new java.util.LinkedHashSet<String>();
+        if (IndustrialRecipeOverrides.active()) {
+            pool = new LinkedHashMap<>(pool);
+            for (String id : external) {
+                try {
+                    if (pool.containsKey(id)) {
+                        var json =
+                                com.google.gson.JsonParser.parseString(pool.get(id))
+                                        .getAsJsonObject();
+                        if (json.has("disabled") && json.get("disabled").getAsBoolean()) {
+                            pool.remove(id);
+                            deleted.add(id);
+                        } else {
+                            ChemicalReactionRecipes.parseJson(id, pool.get(id));
+                        }
+                    }
+                    var blast =
+                            byCategory.getOrDefault(
+                                    MheraDataRecipes.CATEGORY_BLAST_FURNACE, Map.of());
+                    if (blast.containsKey(id))
+                        MheraDataRecipes.parseBlastFurnace(id, blast.get(id));
+                } catch (RuntimeException problem) {
+                    throw new IllegalArgumentException(
+                            "Invalid explicit machine recipe " + id, problem);
+                }
+            }
+        }
+        applyBundle(parseBundle(pool, byCategory), filter, external, deleted);
+    }
+
+    /** Publishes a parsed catalogue with the IDs whose winning pack is external. */
+    public static synchronized void applyBundle(
+            RawBundle bundle, RecipePresenceFilter filter, Set<String> external) {
+        applyBundle(bundle, filter, external, Set.of());
+    }
+
+    private static synchronized void applyBundle(
+            RawBundle bundle,
+            RecipePresenceFilter filter,
+            Set<String> external,
+            Set<String> removed) {
         if (bundle == null) {
             return;
         }
@@ -194,8 +250,17 @@ public final class MheraRecipeLoader {
                         filter == null ? RecipePresenceFilter.ALLOW_ALL : filter,
                         bundle.processing(),
                         problem -> LOG.warn("Ore processing: {}", problem));
+        var next = Set.copyOf(external);
+        IndustrialRecipeOverrides.serverOverrides(next, removed);
+        try {
+            ChemicalReactionRecipes.applyDatapack(bundle.chemicalReactions(), filter);
+        } catch (RuntimeException failure) {
+            IndustrialRecipeOverrides.serverOverrides(explicit, disabled);
+            throw failure;
+        }
         lastBundle = bundle;
-        ChemicalReactionRecipes.applyDatapack(bundle.chemicalReactions(), filter);
+        explicit = next;
+        disabled = Set.copyOf(removed);
         ThermalProcessRegistry.applyDatapackElectrolyzer(
                 MheraDataRecipes.pruneElectrolyzer(bundle.electrolyzer(), filter));
         ThermalProcessRegistry.applyDatapackFermenter(
@@ -225,7 +290,7 @@ public final class MheraRecipeLoader {
     public static synchronized void reapplyFilter(RecipePresenceFilter filter) {
         RawBundle bundle = lastBundle;
         if (bundle != null) {
-            applyBundle(bundle, filter);
+            applyBundle(bundle, filter, explicit, disabled);
         } else {
             ChemicalReactionRecipes.setPresenceFilter(filter);
             UuValues.setPresenceFilter(filter);
@@ -235,6 +300,9 @@ public final class MheraRecipeLoader {
     /** Clears datapack overlays and cached raw bundle; intended strictly for isolated tests. */
     public static synchronized void clearForTest() {
         lastBundle = null;
+        explicit = Set.of();
+        disabled = Set.of();
+        IndustrialRecipeOverrides.serverOverrides(explicit, disabled);
         CompatMaterialVisibility.publish(
                 new CompatMaterialVisibility.Snapshot(Map.of(), Map.of(), Map.of()));
         ChemicalReactionRecipes.resetToBuiltin();

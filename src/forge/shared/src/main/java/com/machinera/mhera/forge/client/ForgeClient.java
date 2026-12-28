@@ -77,6 +77,7 @@ public final class ForgeClient {
                 (ClientPlayerNetworkEvent.LoggingOut event) -> {
                     client.playConnection = null;
                     com.machinera.mhera.world.CropDisplay.disconnected();
+                    com.machinera.mhera.industrial.ReactionSync.disconnected();
                     echo.disconnected();
                 });
     }

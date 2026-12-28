@@ -91,6 +91,7 @@ public final class WorkshopNode extends WorkshopSaveBase
     long handledAt = Long.MIN_VALUE;
     long kineticAt = Long.MIN_VALUE;
     String lastRecipe = "";
+    final WorkshopBatch batch = new WorkshopBatch();
     private long lastServerTick = Long.MIN_VALUE;
     private long flowDisplayUntil = Long.MIN_VALUE;
     private long generatedHeatAt = Long.MIN_VALUE;
@@ -125,6 +126,10 @@ public final class WorkshopNode extends WorkshopSaveBase
 
     void tick(ServerLevel level) {
         lastServerTick = level.getGameTime();
+        if (!batch.before(this)) {
+            setActive(level, false);
+            return;
+        }
         servicePowerItem();
         WorkshopAutomation.tick(this, level);
         if (kind == WorkshopKind.ORE_WASHER) {
@@ -170,6 +175,10 @@ public final class WorkshopNode extends WorkshopSaveBase
                         : kind == WorkshopKind.INDUCTION
                                 ? inductionOutputs(job)
                                 : packed(job.products());
+        if (!batch.validate(this, job, outputs != null)) {
+            setActive(level, false);
+            return;
+        }
         if (kind == WorkshopKind.BLAST_FURNACE) {
             heatBlastFurnace(level);
         }
@@ -211,7 +220,10 @@ public final class WorkshopNode extends WorkshopSaveBase
                 energy -= 4;
             }
             if (job.gasPerTick().amount() > 0) {
-                inlet.drain(job.gasPerTick().amount(), false);
+                int metered = inlet.drain(job.gasPerTick().amount(), false);
+                if (batch.enabled(this))
+                    batch.gasSpent =
+                            (int) Math.min(Integer.MAX_VALUE, (long) batch.gasSpent + metered);
             }
             int advances = kind == WorkshopKind.INDUCTION ? Math.max(1, heat / 500) : 1;
             progress += advances;
@@ -221,6 +233,7 @@ public final class WorkshopNode extends WorkshopSaveBase
                     applyAdditionalOperations(level, job, stats.operations() - 1);
                 }
                 progress = 0;
+                batch.release();
             }
             setChanged();
         }
@@ -386,6 +399,7 @@ public final class WorkshopNode extends WorkshopSaveBase
     }
 
     private void resetProgress() {
+        batch.release();
         if (progress != 0 || !lastRecipe.isEmpty()) {
             progress = 0;
             lastRecipe = "";
@@ -397,6 +411,12 @@ public final class WorkshopNode extends WorkshopSaveBase
     int bladeHardness() {
         return WorkshopRecipeRegistry.bladeHardness(
                 WorkshopPlatform.itemId(inventory.getItem(WorkshopInventory.AUX_SLOT)));
+    }
+
+    void releaseSuspendedBatch() {
+        if (!batch.reason.held()) return;
+        resetProgress();
+        setChanged();
     }
 
     void cycleMode() {

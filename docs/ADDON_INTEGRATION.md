@@ -4,6 +4,18 @@
 
 ---
 
+## 条件式工业配方修订
+
+本轮配套版本增加 [IndustrialRecipeOverrides](../src/common/src/main/java/com/machinera/mhera/content/IndustrialRecipeOverrides.java) 与反应目录同步。保留原有注册方法。附属在扩展初始化期间按自己的模组 ID 安装规则，未安装规则的世界继续采用机电默认配方。
+
+- `install(owner, pool, workshop, hints, retired)` 接受反应池和工坊两个转换函数、迁移翻译键、停用 ID。返回原对象保留配方，返回同 ID 的新定义替换，返回 `null` 停用。函数需同时核对原始物料、用量、时长、功率和条件，避免误改其他数据包。工坊缓存建立后注册的规则需主动使缓存失效。
+- 反应池使用完整 ID。工坊按原始条目使用短 ID 或数据资源的完整 ID。提示键由提供规则的模组附带中英文翻译。只有结算语义确实变化的配方才应出现在变更提示中，避免无意义地重开批次。
+- 服务器包中显式覆盖的默认配方优先。启用联动层后，在同一反应 JSON 位置写入 `{"disabled":true}` 可停用默认条目。显式反应或高炉定义解析失败时拒绝该次目录，保留已有目录。测试见 [IndustrialRecipeOverridesTest](../src/test/src/test/java/com/machinera/mhera/content/IndustrialRecipeOverridesTest.java)。
+- `ChemicalReactionRecipes.revision()` 代表完整有序目录的当前修订。多人服务器通过分片发送有效列表。远程客户端收齐、核对后整体替换，断开时清理。使用旧数字序号作为持久键会导致错选，固定工艺应保存完整配方 ID。
+- 机电负责在扣料或耗气前检查旧批次，配方改变仅使受影响通道重选或暂停。兼容附属应在新增副产物时检查既有槽位，不能静默排空流体。
+
+当前化工纪元使用此入口。旧版机电的兼容保护在化工端提供。化工、环保均无需加入机电的编译依赖。
+
 ## 4.x 供电接口
 
 `main` 维护 4.x，3.9.9 的源码和联动接口保留在 `Legacy`。所有附属需重新编译。世界升级只能在同端副本上进行。

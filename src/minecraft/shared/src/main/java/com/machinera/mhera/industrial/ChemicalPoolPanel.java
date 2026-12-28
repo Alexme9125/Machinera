@@ -1,6 +1,7 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.access.MachineAccess;
+import com.machinera.mhera.content.BatchMigration.State;
 import com.machinera.mhera.content.ChemicalOutputRouting;
 import com.machinera.mhera.content.ChemicalPoolLogic;
 import com.machinera.mhera.content.ChemicalReactionRecipe;
@@ -385,7 +386,7 @@ final class ChemicalPoolPanel {
                 return true;
             }
             if (SINGLE_PREV.contains(x, y)) {
-                sendButton.accept(ChemicalPoolMenu.BTN_PREV_RECIPE_BASE);
+                menu.request(sendButton, 0, -1);
                 return true;
             }
             if (SINGLE_PICK.contains(x, y) || SINGLE_STATUS_LCD.contains(x, y)) {
@@ -393,7 +394,7 @@ final class ChemicalPoolPanel {
                 return true;
             }
             if (SINGLE_NEXT.contains(x, y)) {
-                sendButton.accept(ChemicalPoolMenu.BTN_NEXT_RECIPE_BASE);
+                menu.request(sendButton, 0, 1);
                 return true;
             }
         } else {
@@ -411,7 +412,7 @@ final class ChemicalPoolPanel {
                     return true;
                 }
                 if (DUAL_PREV[ch].contains(x, y)) {
-                    sendButton.accept(ChemicalPoolMenu.BTN_PREV_RECIPE_BASE + ch);
+                    menu.request(sendButton, ch, -1);
                     return true;
                 }
                 if (DUAL_PICK[ch].contains(x, y)) {
@@ -419,7 +420,7 @@ final class ChemicalPoolPanel {
                     return true;
                 }
                 if (DUAL_NEXT[ch].contains(x, y)) {
-                    sendButton.accept(ChemicalPoolMenu.BTN_NEXT_RECIPE_BASE + ch);
+                    menu.request(sendButton, ch, 1);
                     return true;
                 }
             }
@@ -436,7 +437,7 @@ final class ChemicalPoolPanel {
 
     private boolean clickRecipeModal(ChemicalPoolMenu menu, int x, int y, IntConsumer sendButton) {
         if (REC_AUTO.contains(x, y)) {
-            sendButton.accept(ChemicalPoolMenu.BTN_AUTO_CHANNEL_BASE + recipeChannel);
+            menu.request(sendButton, recipeChannel, 0);
             modal = Modal.NONE;
             return true;
         }
@@ -466,9 +467,7 @@ final class ChemicalPoolPanel {
                 var chosen = list.get(start + row);
                 int globalIndex = ChemicalReactionRecipes.indexOf(chosen.id());
                 if (globalIndex >= 0) {
-                    sendButton.accept(ChemicalPoolMenu.BTN_SET_EDIT_CHANNEL_BASE + recipeChannel);
-                    ChemicalPoolMenu.sendIndex(
-                            sendButton, ChemicalPoolMenu.BTN_SELECT_RECIPE_BASE, globalIndex);
+                    menu.request(sendButton, recipeChannel, chosen);
                     modal = Modal.NONE;
                 }
                 return true;
@@ -727,6 +726,7 @@ final class ChemicalPoolPanel {
         }
         int channels = menu.hasRapidReaction() ? 2 : 1;
         for (int ch = 0; ch < channels; ch++) {
+            lines.addAll(menu.notice(ch));
             var recipe = menu.channelDisplayRecipe(ch);
             if (recipe != null) {
                 lines.add(
@@ -1005,6 +1005,10 @@ final class ChemicalPoolPanel {
                 !menu.channelEnabled(0)
                         ? 0xfff07a7a
                         : menu.channelSelectedIndex(0) >= 0 ? LED_AMBER : LCD;
+        if (menu.waiting(0) != State.READY) {
+            status = BatchNotice.shortText(menu.waiting(0));
+            ink = menu.waiting(0).held() ? 0xfff07a7a : LED_AMBER;
+        }
         canvas.fittedText(
                 status,
                 SINGLE_STATUS_LCD.x + SINGLE_STATUS_LCD.w / 2,
@@ -1032,6 +1036,16 @@ final class ChemicalPoolPanel {
             // Recessed Machinera green/red LED toggle switch beside arrow
             var led = DUAL_TOGGLE[ch];
             canvas.blit(ATLAS, led.x, led.y, menu.channelEnabled(ch) ? 138 : 146, 229, 6, 9);
+            if (menu.waiting(ch) != State.READY) {
+                var arrow = DUAL_ARROW[ch];
+                canvas.fill(arrow.x, arrow.y, arrow.x + arrow.w, arrow.y + arrow.h, 0xff192b2c);
+                canvas.fittedText(
+                        BatchNotice.shortText(menu.waiting(ch)),
+                        arrow.x + arrow.w / 2,
+                        arrow.y + 3,
+                        arrow.w - 1,
+                        menu.waiting(ch).held() ? 0xfff07a7a : LED_AMBER);
+            }
             drawBevelButton(
                     canvas,
                     DUAL_PREV[ch],
@@ -1471,6 +1485,7 @@ final class ChemicalPoolPanel {
 
     private List<Component> channelTooltip(ChemicalPoolMenu menu, int channel) {
         var lines = new ArrayList<Component>();
+        lines.addAll(menu.notice(channel));
         boolean on = menu.channelEnabled(channel);
         lines.add(
                 Component.translatable(
@@ -1481,7 +1496,7 @@ final class ChemicalPoolPanel {
         var recipe = menu.channelDisplayRecipe(channel);
         if (recipe != null) {
             lines.addAll(recipeDetailLines(menu, recipe));
-        } else {
+        } else if (!menu.waiting(channel).held()) {
             lines.add(
                     Component.translatable("gui.mhera.chemical_pool.state_auto")
                             .withStyle(ChatFormatting.GRAY));

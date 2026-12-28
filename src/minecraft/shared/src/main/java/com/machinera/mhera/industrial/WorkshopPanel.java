@@ -121,6 +121,15 @@ final class WorkshopPanel {
         }
         var info = info(layout);
         canvas.blit("infobutton", info.x(), info.y(), 0, 0, 10, 10);
+        if (menu.waiting() != com.machinera.mhera.content.BatchMigration.State.READY) {
+            canvas.fill(
+                    info.x(),
+                    info.y(),
+                    info.x() + 10,
+                    info.y() + 10,
+                    menu.waiting().held() ? 0xff97352c : 0xff925315);
+            canvas.text(Component.literal("!"), info.x() + 5, info.y() + 1, 0xffffffff, true);
+        }
     }
 
     private static void drawScannerRing(PanelCanvas canvas, WorkshopLayout.Point slot) {
@@ -157,6 +166,10 @@ final class WorkshopPanel {
             int button,
             boolean shiftDown,
             IntConsumer sendButton) {
+        if (menu.waiting().held() && info(menu.layout()).contains(x, y)) {
+            if (button == 0 && shiftDown) sendButton.accept(WorkshopMenu.RELEASE);
+            return true;
+        }
         if (menu.isElectrolyzer()) {
             return ElectrolyzerPanel.handleClick(menu, x, y, button, shiftDown, sendButton);
         }
@@ -288,6 +301,7 @@ final class WorkshopPanel {
         var layout = menu.layout();
         if (info(layout).contains(x, y)) {
             var lines = new ArrayList<Component>();
+            lines.addAll(menu.notice());
             lines.add(menu.job());
             if (menu.progressTarget() > 0) lines.add(readout(menu, Readout.PROGRESS));
             if (menu.capacity() > 0) lines.add(readout(menu, Readout.ENERGY));
@@ -448,6 +462,8 @@ final class WorkshopPanel {
     }
 
     private static Component status(WorkshopMenu menu) {
+        if (menu.waiting() != com.machinera.mhera.content.BatchMigration.State.READY)
+            return BatchNotice.shortText(menu.waiting());
         boolean wind = menu.device().equals("wind_kinetic_generator");
         if (wind || menu.device().equals("water_kinetic_generator")) {
             if (!menu.slots.get(0).hasItem()) return label("rotor_missing");

@@ -25,6 +25,7 @@ public final class NeoForgePlatform implements IExtensionPoint {
         capabilities = new NeoForgeCapabilities(modBus, gameBus);
         var network = new NeoForgeNetwork(modBus, side);
         com.machinera.mhera.world.CropDisplay.install(network.channel());
+        com.machinera.mhera.industrial.ReactionSync.install(network.channel());
         gameBus.addListener(
                 net.neoforged.neoforge.event.OnDatapackSyncEvent.class, network::syncCrops);
         var echo =

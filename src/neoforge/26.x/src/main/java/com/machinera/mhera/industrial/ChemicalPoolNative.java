@@ -121,7 +121,7 @@ final class ChemicalPoolNative {
                                         && (key.getPath().startsWith("ore_compat/")
                                                 || key.getPath()
                                                         .startsWith("blasting/ore_compat/")));
-        var order = java.util.List.of("mekanism", "thermal", "create");
+        var order = java.util.List.of("mekanism", "thermal", "create", "chera");
         for (var metal : com.machinera.mhera.content.CompatMaterialVisibility.METALS) {
             var result =
                     java.util.stream.Stream.of("c", "forge")
@@ -135,6 +135,9 @@ final class ChemicalPoolNative {
                                                                             namespace,
                                                                             "ingots/" + metal)))
                                                     .stream())
+                            // ModifyRecipeJsonsEvent runs before the live named sets are bound on
+                            // some 26.x hosts. Do not dereference a pending tag.
+                            .filter(set -> set.isBound())
                             .flatMap(set -> set.stream())
                             .map(holder -> BuiltInRegistries.ITEM.getKey(holder.value()))
                             .filter(
@@ -150,6 +153,10 @@ final class ChemicalPoolNative {
                                                     })
                                             .thenComparing(Identifier::toString))
                             .orElse(null);
+            if (result == null && (metal.equals("nickel") || metal.equals("zinc"))) {
+                var candidate = Identifier.fromNamespaceAndPath("chera", metal + "_ingot");
+                if (BuiltInRegistries.ITEM.containsKey(candidate)) result = candidate;
+            }
             if (result == null) continue;
             for (var input :
                     java.util.List.of("crushed_" + metal, "purified_" + metal, metal + "_dust")) {
@@ -214,16 +221,18 @@ final class ChemicalPoolNative {
     }
 
     private static void reloadRecipes(ResourceManager manager) {
-        var chemicalJson = readManagerFolder(manager, "chemical_reaction");
+        var explicit = new java.util.LinkedHashSet<String>();
+        var chemicalJson = readManagerFolder(manager, "chemical_reaction", explicit);
         var byCategory = new LinkedHashMap<String, Map<String, String>>();
         for (String category : MheraDataRecipes.ALL_CATEGORIES) {
-            byCategory.put(category, readManagerFolder(manager, "mhera_recipes/" + category));
+            byCategory.put(
+                    category, readManagerFolder(manager, "mhera_recipes/" + category, explicit));
         }
-        var bundle = MheraRecipeLoader.parseBundle(chemicalJson, byCategory);
-        MheraRecipeLoader.applyBundle(bundle, livePresenceFilter());
+        MheraRecipeLoader.reload(chemicalJson, byCategory, livePresenceFilter(), explicit);
     }
 
-    private static Map<String, String> readManagerFolder(ResourceManager manager, String folder) {
+    private static Map<String, String> readManagerFolder(
+            ResourceManager manager, String folder, Set<String> explicit) {
         var out = new LinkedHashMap<String, String>();
         var resources = manager.listResources(folder, id -> id.getPath().endsWith(".json"));
         for (var entry : resources.entrySet()) {
@@ -231,6 +240,9 @@ final class ChemicalPoolNative {
             String path = loc.getPath();
             String stem = path.substring(0, path.length() - ".json".length());
             String recipeId = loc.getNamespace() + ":" + stem;
+            if (com.machinera.mhera.content.IndustrialRecipeOverrides.active()
+                    && (entry.getValue().sourcePackId().startsWith("file/")
+                            || manager.getResourceStack(loc).size() > 1)) explicit.add(recipeId);
             try (var stream = entry.getValue().open()) {
                 out.put(recipeId, new String(stream.readAllBytes(), StandardCharsets.UTF_8));
             } catch (IOException ex) {

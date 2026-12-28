@@ -101,6 +101,11 @@ abstract class WorkshopSaveBase extends BlockEntity {
         tag.putInt("mhera_fractional_matter", node.fractionalMatter);
         tag.putInt("mhera_amplifier", node.amplifier);
         tag.putString("mhera_recipe", node.lastRecipe);
+        if (node.batch.enabled(node)) {
+            tag.putLong("mhera_work_stamp", node.batch.signature);
+            tag.putInt("mhera_work_wait", node.batch.reason.ordinal());
+            tag.putInt("mhera_work_gas", node.batch.gasSpent);
+        }
         saveTank(tag, "mhera_input_fluid", node.inlet);
         if (node.outlet != node.inlet) {
             saveTank(tag, "mhera_output_fluid", node.outlet);
@@ -158,6 +163,12 @@ abstract class WorkshopSaveBase extends BlockEntity {
         node.fractionalMatter = Math.max(0, tag.getInt("mhera_fractional_matter"));
         node.cycleDuration = Math.max(0, tag.getInt("mhera_work_duration"));
         node.lastRecipe = tag.getString("mhera_recipe");
+        node.batch.release();
+        node.batch.signature = tag.getLong("mhera_work_stamp");
+        node.batch.reason =
+                com.machinera.mhera.content.BatchMigration.State.from(
+                        tag.getInt("mhera_work_wait"));
+        node.batch.gasSpent = Math.max(0, tag.getInt("mhera_work_gas"));
         loadTank(tag, "mhera_input_fluid", node.inlet);
         if (node.outlet != node.inlet) {
             loadTank(tag, "mhera_output_fluid", node.outlet);
