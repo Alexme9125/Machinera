@@ -50,15 +50,15 @@ Click an image to view it at full size.
 
 ## Download and install
 
-Pick the `4.1.0` build JAR for your Minecraft version and put it in your instance's `mods/` directory. In multiplayer, install the same JAR on both the client and the dedicated server.
+Pick the `4.2.0` build JAR for your Minecraft version and put it in your instance's `mods/` directory. In multiplayer, install the same JAR on both the client and the dedicated server.
 
 | Minecraft | Mod loader | Java | Artifact |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-4.1.0.jar` |
-| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-4.1.0.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-4.1.0.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-4.1.0.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-4.1.0.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-4.2.0.jar` |
+| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-4.2.0.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-4.2.0.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-4.2.0.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-4.2.0.jar` |
 
 See the [Player guide and wiring examples](docs/first-playable.en.md) for early progression and machine setup. Install Wikiera alongside Machinera to browse the in-game handbook and machine recipes. JEI, EMI, Jade, WTHIT, The One Probe, and Curios are supported as optional integrations; see [Optional integrations](spec/platform/optional-integrations.md) for details.
 

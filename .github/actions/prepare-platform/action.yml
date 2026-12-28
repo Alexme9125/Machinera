@@ -20,7 +20,7 @@ runs:
       uses: actions/checkout@v4
       with:
         repository: Alexme9125/Wikiera
-        ref: 1476f0b34f5ab3aa2b5740942ea8b9487cba7934
+        ref: f97ef6780fd330ae06941337ecbc9df6177be0f1
         path: build/dependencies/Wikiera
         persist-credentials: false
     - name: Build the pinned Wikiera API
@@ -29,7 +29,7 @@ runs:
         cd build/dependencies/Wikiera
         sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
         ./gradlew :common:jar
-        echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.1.0.jar" >> "$GITHUB_ENV"
+        echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.2.0.jar" >> "$GITHUB_ENV"
     - name: Stage verified Modrinth dependencies
       shell: bash
       env:

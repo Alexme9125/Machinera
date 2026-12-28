@@ -32,15 +32,15 @@
 
 ## 下载与安装
 
-按 Minecraft 版本选择对应的 `4.1.0` 构建包，放入游戏实例的 `mods/` 目录。多人联机时，客户端与专服需安装同一份 JAR。
+按 Minecraft 版本选择对应的 `4.2.0` 构建包，放入游戏实例的 `mods/` 目录。多人联机时，客户端与专服需安装同一份 JAR。
 
 | Minecraft | 加载器 | Java | 构建产物 |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-4.1.0.jar` |
-| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-4.1.0.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-4.1.0.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-4.1.0.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-4.1.0.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-4.2.0.jar` |
+| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-4.2.0.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-4.2.0.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-4.2.0.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-4.2.0.jar` |
 
 起步流程、接线示例与产线说明见 [玩家指南与入门教程](docs/first-playable.md)。同时安装百科纪元（Wikiera）可在游戏内查阅图文词条与机器配方。模组可选兼容 JEI 与 EMI 配方查询、Jade / WTHIT / The One Probe 信息提示以及 Curios 饰品栏，详见 [可选联动说明](spec/platform/optional-integrations.md)。
 
