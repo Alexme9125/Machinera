@@ -86,6 +86,7 @@ public final class ClientServices {
                 event -> {
                     echo.disconnected();
                     com.machinera.mhera.world.CropDisplay.disconnected();
+                    com.machinera.mhera.industrial.ReactionSync.disconnected();
                 });
     }
 

@@ -355,6 +355,22 @@ def verify_other(path, device, panel):
         raise AssertionError(f"{path} does not show all specified slot anchors")
 
 
+def check_chunk_map(file, panel):
+    """Confirm the flat world's grass, home marker and default eastern target are visible."""
+    from PIL import Image
+
+    with Image.open(file) as screenshot:
+        screen = screenshot.convert("RGB")
+        samples = {name: screen.getpixel(framebuffer_pixel(panel, x, y))
+                   for name, x, y in (("surface", 76, 95), ("home", 81, 90), ("target", 91, 90))}
+    red, green, blue = samples["surface"]
+    if not (green > red > blue and green - blue > 40):
+        raise AssertionError(f"Missing grass on the chunk map: {samples}")
+    if samples["home"] != (101, 244, 255) or samples["target"] != (255, 207, 84):
+        raise AssertionError(f"Missing or misplaced chunk markers: {samples}")
+    return samples
+
+
 def check_chunk_grid(client):
     session = client.run
     log = session.directory / "server.log"
@@ -363,7 +379,7 @@ def check_chunk_grid(client):
         row, column = divmod(cell, 9)
         marker = f"MHERA_CHUNK_SELECTED_{cell}"
         query = f"{{chunk_x:{column + 1}.0d,chunk_z:{row + 1}.0d}}"
-        client.act(f"click-ui:{32 + column * 16},{23 + row * 16}")
+        client.act(f"click-ui:{17 + column * 16},{26 + row * 16}")
         with log.open("r", encoding="utf-8", errors="replace") as stream:
             stream.seek(0, 2)
 
@@ -434,6 +450,7 @@ def inspect(client, device, layouts):
     result = {"png": str(file), "screen": state["screen"], "title": state["title"],
               "geometry": geometry, "atlas": atlas, "pixels": pixel_audit}
     if path == "chunk_loader":
+        result["mapPixels"] = check_chunk_map(file, geometry)
         result["selectedCells"] = check_chunk_grid(client)
     if closed_cells is not None:
         result["closedChamberPixels"] = closed_cells

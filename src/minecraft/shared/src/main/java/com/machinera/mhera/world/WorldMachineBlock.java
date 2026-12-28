@@ -93,6 +93,10 @@ public final class WorldMachineBlock extends WorldNative.MachineBase implements 
             };
         }
 
+        int capacity() {
+            return packet <= 32 ? 40_000 : 240_000;
+        }
+
         boolean matron() {
             return this == CROPMATRON;
         }

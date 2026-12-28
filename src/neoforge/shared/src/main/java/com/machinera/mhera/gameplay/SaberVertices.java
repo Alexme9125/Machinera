@@ -25,12 +25,17 @@ final class SaberVertices {
         SaberMesh.core(vertices(pose, target, fullBright, OverlayTexture.NO_OVERLAY));
     }
 
-    static void halo(PoseStack.Pose pose, VertexConsumer target, int fullBright, boolean gui) {
+    static void halo(
+            PoseStack.Pose pose,
+            VertexConsumer target,
+            int fullBright,
+            boolean gui,
+            SaberMesh.Blade blade) {
         var out = vertices(pose, target, fullBright, OverlayTexture.NO_OVERLAY);
-        if (gui) SaberMesh.halo(out, 0, 0, 10000);
+        if (gui) SaberMesh.halo(out, 0, 0, 10000, blade);
         else {
             var eye = new Matrix4f(pose.pose()).invert();
-            SaberMesh.halo(out, eye.m30(), eye.m31(), eye.m32());
+            SaberMesh.halo(out, eye.m30(), eye.m31(), eye.m32(), blade);
         }
     }
 }

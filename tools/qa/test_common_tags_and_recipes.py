@@ -216,6 +216,8 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
 
                     # The base mod supplies both the recipe and the renderer without Advera.
                     saber = read_json(f"data/mhera/{recipe_dir}/quantum_saber.json")
+                    self.assertEqual(read_json(f"data/mhera/{recipe_dir}/quantum_saber_dye.json"),
+                                     {"type": "mhera:quantum_saber_dye", "category": "equipment"})
                     self.assertEqual(saber["pattern"], [" C ", "ISI"])
                     self.assertEqual({k: _ingredient_value(v) for k, v in saber["key"].items()}, {
                         "C": "mhera:lapotron_crystal", "S": "mhera:nano_saber",

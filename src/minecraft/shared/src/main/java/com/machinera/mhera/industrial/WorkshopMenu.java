@@ -1,6 +1,7 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.access.MachineAccess;
+import com.machinera.mhera.content.BatchMigration.State;
 import com.machinera.mhera.content.ElectrolyzerFaceRouting;
 import com.machinera.mhera.content.FluidRecyclerLogic;
 import com.machinera.mhera.content.FluidSpreaderLogic;
@@ -34,7 +35,9 @@ public final class WorkshopMenu extends DeviceAccessMenu {
     static final int BTN_FLUID_RECYCLER_TANK_DUMP = 93;
 
     private static final int MACHINE_SLOTS = WorkshopInventory.SIZE;
-    private static final int DATA_SIZE = Metric.values().length * 2;
+    static final int RELEASE = 94;
+    private static final int D_NOTICE = Metric.values().length * 2;
+    private static final int DATA_SIZE = D_NOTICE + BatchNotice.WIDTH;
 
     private final WorkshopNode machine;
     private final WorkshopKind kind;
@@ -334,6 +337,11 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         return new ContainerData() {
             @Override
             public int get(int index) {
+                if (index >= D_NOTICE)
+                    return BatchNotice.field(
+                            index - D_NOTICE,
+                            machine.batch.reason,
+                            WorkshopBatch.baseKey(machine.lastRecipe));
                 var metric = Metric.values()[index / 2];
                 int value =
                         switch (metric) {
@@ -394,6 +402,7 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                             case HEAT_MAX -> machine.maxHeatOutput();
                             case HEATER_COILS -> machine.installedHeaterCoils();
                             case STIRLING_PENDING -> machine.stirlingPendingTenths;
+                            case USED_GAS -> machine.batch.gasSpent;
                         };
                 return index % 2 == 0 ? value & 0xffff : value >>> 16;
             }
@@ -411,6 +420,18 @@ public final class WorkshopMenu extends DeviceAccessMenu {
     private int get(Metric metric) {
         int index = metric.ordinal() * 2;
         return data.get(index + 1) << 16 | data.get(index) & 0xffff;
+    }
+
+    State waiting() {
+        return State.from(data.get(D_NOTICE));
+    }
+
+    java.util.List<Component> notice() {
+        return BatchNotice.details(
+                waiting(),
+                BatchNotice.storedKey(n -> data.get(D_NOTICE + n)),
+                true,
+                get(Metric.USED_GAS));
     }
 
     /** Returns the whole FE currently stored in the main buffer. */
@@ -647,6 +668,13 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         if (machine == null || !stillValid(player)) {
             return false;
         }
+        if (machine.batch.reason.held()) {
+            if (action != RELEASE || !canEdit(player)) return false;
+            machine.releaseSuspendedBatch();
+            broadcastChanges();
+            return true;
+        }
+        if (action == RELEASE) return false;
         if (kind == WorkshopKind.ELECTROLYZER) {
             return clickElectrolyzerButton(player, action);
         }
@@ -845,7 +873,8 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         HEAT_MAX,
         HEATER_COILS,
         STIRLING_PENDING,
-        WIND_STRENGTH
+        WIND_STRENGTH,
+        USED_GAS
     }
 
     private enum Role {

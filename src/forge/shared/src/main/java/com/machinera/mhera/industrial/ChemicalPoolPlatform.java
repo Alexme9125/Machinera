@@ -194,16 +194,18 @@ public final class ChemicalPoolPlatform {
     }
 
     private static void reloadRecipes(ResourceManager manager) {
-        var chemicalJson = readManagerFolder(manager, "chemical_reaction");
+        var explicit = new java.util.LinkedHashSet<String>();
+        var chemicalJson = readManagerFolder(manager, "chemical_reaction", explicit);
         var byCategory = new LinkedHashMap<String, Map<String, String>>();
         for (String category : MheraDataRecipes.ALL_CATEGORIES) {
-            byCategory.put(category, readManagerFolder(manager, "mhera_recipes/" + category));
+            byCategory.put(
+                    category, readManagerFolder(manager, "mhera_recipes/" + category, explicit));
         }
-        var bundle = MheraRecipeLoader.parseBundle(chemicalJson, byCategory);
-        MheraRecipeLoader.applyBundle(bundle, livePresenceFilter());
+        MheraRecipeLoader.reload(chemicalJson, byCategory, livePresenceFilter(), explicit);
     }
 
-    private static Map<String, String> readManagerFolder(ResourceManager manager, String folder) {
+    private static Map<String, String> readManagerFolder(
+            ResourceManager manager, String folder, Set<String> explicit) {
         var out = new LinkedHashMap<String, String>();
         var resources = manager.listResources(folder, id -> id.getPath().endsWith(".json"));
         for (var entry : resources.entrySet()) {
@@ -211,6 +213,9 @@ public final class ChemicalPoolPlatform {
             String path = loc.getPath();
             String stem = path.substring(0, path.length() - ".json".length());
             String recipeId = loc.getNamespace() + ":" + stem;
+            if (com.machinera.mhera.content.IndustrialRecipeOverrides.active()
+                    && (entry.getValue().sourcePackId().startsWith("file/")
+                            || manager.getResourceStack(loc).size() > 1)) explicit.add(recipeId);
             try (var stream = entry.getValue().open()) {
                 out.put(recipeId, new String(stream.readAllBytes(), StandardCharsets.UTF_8));
             } catch (IOException ex) {

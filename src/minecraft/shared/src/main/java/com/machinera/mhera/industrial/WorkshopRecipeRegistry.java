@@ -2,6 +2,7 @@ package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.api.ExtensionRegistration;
 import com.machinera.mhera.content.CompatMaterialVisibility;
+import com.machinera.mhera.content.IndustrialRecipeOverrides;
 import com.machinera.mhera.content.RecyclerRules;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -299,6 +300,10 @@ public final class WorkshopRecipeRegistry {
                     }
                 }
             }
+        }
+        if (IndustrialRecipeOverrides.active()) {
+            combined.replaceAll(recipe -> IndustrialRecipeOverrides.workshop(machineType, recipe));
+            combined.removeIf(Objects::isNull);
         }
         return List.copyOf(combined);
     }

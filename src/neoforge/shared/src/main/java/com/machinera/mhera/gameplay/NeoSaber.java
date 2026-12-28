@@ -3,6 +3,7 @@ package com.machinera.mhera.gameplay;
 import com.machinera.mhera.audio.SaberAudio;
 import com.machinera.mhera.content.PortableEquipment;
 import com.machinera.mhera.equipment.QuantumSaber;
+import com.machinera.mhera.equipment.SaberDye;
 import com.mojang.serialization.Codec;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
@@ -32,6 +33,7 @@ final class NeoSaber {
             IEventBus gameBus,
             DeferredRegister<DataComponentType<?>> components,
             Dist side) {
+        SaberDye.install(modBus, components);
         com.machinera.mhera.platform.NeoForgeVersion.addAlias(
                 components, "avera:saber_active", "mhera:saber_active");
         com.machinera.mhera.platform.NeoForgeVersion.addAlias(

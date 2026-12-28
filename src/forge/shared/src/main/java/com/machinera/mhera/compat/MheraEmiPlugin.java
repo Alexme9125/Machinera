@@ -11,7 +11,6 @@ import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.BasicEmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
-import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
@@ -20,37 +19,16 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 
 /** Forge 1.19.2 EMI plugin exposing Machinera machine recipe categories and furnace stations. */
 @EmiEntrypoint
 public final class MheraEmiPlugin implements EmiPlugin {
     @Override
     public void register(EmiRegistry registry) {
-        registry.addGenericExclusionArea(new DeviceEmiAreas());
-        // EMI reconstructs this registry on reload. Evaluate the live tag snapshot in the filter.
-        registry.removeEmiStacks(
-                stack ->
-                        stack.getId() != null
-                                && !com.machinera.mhera.content.CompatMaterialVisibility.current()
-                                        .visible(stack.getId().toString()));
-        var all = MheraRecipeCatalog.buildAll();
-        for (var spec : MheraRecipeCatalog.CATEGORIES) {
-            var category = createCategory(spec);
-            registry.addCategory(category);
-            for (ItemStack catalyst : MheraRecipeCatalog.catalysts(spec)) {
-                registry.addWorkstation(category, EmiStack.of(catalyst));
-            }
-            for (MachineRecipe recipe : all.getOrDefault(spec, List.of())) {
-                registry.addRecipe(new MheraMachineEmiRecipe(category, recipe));
-            }
-        }
-        for (ItemStack stack : MheraRecipeCatalog.smeltingCatalysts()) {
-            registry.addWorkstation(VanillaEmiRecipeCategories.SMELTING, EmiStack.of(stack));
-        }
+        MheraEmiRegistration.register(registry);
     }
 
-    private static EmiRecipeCategory createCategory(CategorySpec spec) {
+    static EmiRecipeCategory createCategory(CategorySpec spec) {
         var id = ResourceLocation.fromNamespaceAndPath("mhera", spec.id());
         var icon = EmiStack.of(MheraRecipeCatalog.icon(spec));
         if (!spec.blockTitle()) {
@@ -97,7 +75,7 @@ public final class MheraEmiPlugin implements EmiPlugin {
                 || recipeId.startsWith("heated_chemical_reaction_pool_");
     }
 
-    private static final class MheraMachineEmiRecipe extends BasicEmiRecipe {
+    static final class MheraMachineEmiRecipe extends BasicEmiRecipe {
         private final List<InputSlot> itemSlots = new ArrayList<>();
         private final List<FluidSlot> fluidInputSlots = new ArrayList<>();
         private final List<EmiStack> itemOutputSlots = new ArrayList<>();

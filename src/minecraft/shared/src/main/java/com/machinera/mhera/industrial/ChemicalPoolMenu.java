@@ -1,13 +1,16 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.content.BatchMigration.State;
 import com.machinera.mhera.content.ChemicalOutputRouting;
 import com.machinera.mhera.content.ChemicalPoolLogic;
 import com.machinera.mhera.content.ChemicalReactionRecipe;
 import com.machinera.mhera.content.ChemicalReactionRecipes;
 import com.machinera.mhera.content.HeatTier;
 import com.machinera.mhera.content.IndustrialFluid;
+import com.machinera.mhera.content.IndustrialRecipeOverrides;
 import com.machinera.mhera.gui.DeviceAccessMenu;
 import com.machinera.mhera.gui.MenuTransfer;
+import com.machinera.mhera.network.ReactionPackets;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -63,6 +66,7 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
     static final int MAX_CANDIDATES = 32;
     static final int MAX_DIRECT_RECIPES = 96;
     private int pendingPage;
+    private final long openedRevision = ChemicalReactionRecipes.revision();
 
     // Keep all existing first-page IDs. A prefix applies only to the next button on this menu.
     static void sendIndex(IntConsumer send, int base, int index) {
@@ -94,7 +98,8 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
             16; // 6 tanks * 2 (fluidId, amount) = 12 ints -> 16..27
     private static final int D_HEAT_TIER = 28;
     private static final int D_ACTIVE_EU = 29;
-    private static final int DATA_SIZE = 33;
+    private static final int D_NOTICE = 33;
+    private static final int DATA_SIZE = D_NOTICE + 2 * BatchNotice.WIDTH;
 
     private static final int FLAG_ACTIVE = 1;
     private static final int FLAG_FLUID_EXP = 1 << 1;
@@ -424,6 +429,16 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
         return running >= 0 ? ChemicalReactionRecipes.at(running) : null;
     }
 
+    State waiting(int channel) {
+        return State.from(data.get(D_NOTICE + channel * BatchNotice.WIDTH));
+    }
+
+    List<net.minecraft.network.chat.Component> notice(int channel) {
+        int offset = D_NOTICE + channel * BatchNotice.WIDTH;
+        return BatchNotice.details(
+                waiting(channel), BatchNotice.storedKey(n -> data.get(offset + n)), false, 0);
+    }
+
     int tankFluidId(boolean input, int index) {
         int slot = (input ? 0 : 3) + index;
         return data.get(D_TANKS_START + slot * 2);
@@ -527,6 +542,62 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
                 : List.copyOf(list);
     }
 
+    void request(IntConsumer send, int lane, int direction) {
+        if (!IndustrialRecipeOverrides.active()) {
+            send.accept(
+                    (direction == 0
+                                    ? BTN_AUTO_CHANNEL_BASE
+                                    : direction < 0 ? BTN_PREV_RECIPE_BASE : BTN_NEXT_RECIPE_BASE)
+                            + lane);
+            return;
+        }
+        String id = "";
+        if (direction != 0) {
+            var recipes = ChemicalReactionRecipes.all(isHeated());
+            var current = ChemicalReactionRecipes.at(channelSelectedIndex(lane));
+            int index = current == null ? -1 : recipes.indexOf(current);
+            int next = Math.floorMod(index + 1 + direction, recipes.size() + 1) - 1;
+            if (next >= 0) id = recipes.get(next).id();
+        }
+        ReactionSync.select(openedRevision, containerId, lane, id);
+    }
+
+    void request(IntConsumer send, int lane, ChemicalReactionRecipe recipe) {
+        if (IndustrialRecipeOverrides.active())
+            ReactionSync.select(openedRevision, containerId, lane, recipe.id());
+        else {
+            send.accept(BTN_SET_EDIT_CHANNEL_BASE + lane);
+            sendIndex(send, BTN_SELECT_RECIPE_BASE, ChemicalReactionRecipes.indexOf(recipe.id()));
+        }
+    }
+
+    /** Accepts a selection only from this menu's current, authorized owner and server catalog. */
+    public void choose(ServerPlayer player, ReactionPackets.Choice choice) {
+        if (!IndustrialRecipeOverrides.active()
+                || machine == null
+                || !canEdit(player)
+                || choice.container() != containerId) return;
+        if (choice.revision() != openedRevision
+                || openedRevision != ChemicalReactionRecipes.revision()) {
+            stale(player);
+            return;
+        }
+        if (choice.lane() >= machine.activeChannelCount()) return;
+        if (!choice.key().isEmpty()) {
+            var recipe = ChemicalReactionRecipes.byId(choice.key());
+            if (recipe == null || recipe.isHeated() != machine.isHeated()) return;
+        }
+        machine.channels[choice.lane()].select(choice.key());
+        machine.syncToClients();
+        broadcastChanges();
+    }
+
+    private void stale(ServerPlayer player) {
+        player.sendSystemMessage(
+                net.minecraft.network.chat.Component.translatable("gui.mhera.migration.stale"));
+        player.closeContainer();
+    }
+
     @Override
     protected boolean clickDeviceButton(Player player, int rawButton) {
         if (machine == null
@@ -535,6 +606,15 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
             return false;
         }
         int id = rawButton < 0 ? rawButton + 256 : rawButton;
+        if (IndustrialRecipeOverrides.active()) {
+            if (!canEdit(player)) return false;
+            if (openedRevision != ChemicalReactionRecipes.revision()) {
+                stale(serverPlayer);
+                return false;
+            }
+            if ((id >= BTN_AUTO_CHANNEL_BASE && id < BTN_TANK_INTERACT_BASE)
+                    || (id >= BTN_SELECT_RECIPE_BASE && id < 224)) return false;
+        }
         int page = pendingPage;
         pendingPage = 0;
         if (id >= PAGE_PREFIX && id <= 255) {
@@ -547,7 +627,8 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
             int ch = id - BTN_TOGGLE_CHANNEL_BASE;
             if (ch == 1 && !machine.hasRapidReaction()) return false;
             machine.channels[ch].enabled = !machine.channels[ch].enabled;
-            if (!machine.channels[ch].enabled) machine.channels[ch].progress = 0;
+            if (!machine.channels[ch].enabled && !IndustrialRecipeOverrides.active())
+                machine.channels[ch].progress = 0;
             machine.syncToClients();
             return true;
         }
@@ -788,6 +869,16 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
         return new ContainerData() {
             @Override
             public int get(int index) {
+                if (index >= D_NOTICE) {
+                    int relative = index - D_NOTICE;
+                    var lane = node.channels[relative / BatchNotice.WIDTH];
+                    return BatchNotice.field(
+                            relative % BatchNotice.WIDTH,
+                            lane.reason,
+                            lane.activeRecipeId.isEmpty()
+                                    ? lane.selectedRecipeId
+                                    : lane.activeRecipeId);
+                }
                 if (index >= D_TANKS_START && index < D_TANKS_START + 12) {
                     int rel = index - D_TANKS_START;
                     int tankSlot = rel / 2;

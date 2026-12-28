@@ -74,6 +74,11 @@ abstract class ChemicalPoolSaveBase extends BlockEntity {
             tag.putString("mhera_ch_act_" + ch, c.activeRecipeId);
             tag.putInt("mhera_ch_prog_" + ch, c.progress);
             tag.putInt("mhera_ch_dur_" + ch, c.duration);
+            if (com.machinera.mhera.content.IndustrialRecipeOverrides.active()) {
+                tag.putLong("mhera_ch_stamp_" + ch, c.signature);
+                tag.putInt("mhera_ch_wait_" + ch, c.reason.ordinal());
+                tag.putBoolean("mhera_ch_pinned_" + ch, c.pinned);
+            }
         }
     }
 
@@ -100,6 +105,12 @@ abstract class ChemicalPoolSaveBase extends BlockEntity {
             c.activeRecipeId = tag.getString("mhera_ch_act_" + ch);
             c.progress = Math.max(0, tag.getInt("mhera_ch_prog_" + ch));
             c.duration = Math.max(0, tag.getInt("mhera_ch_dur_" + ch));
+            c.signature = tag.getLong("mhera_ch_stamp_" + ch);
+            c.reason =
+                    com.machinera.mhera.content.BatchMigration.State.from(
+                            tag.getInt("mhera_ch_wait_" + ch));
+            c.pinned = tag.getBoolean("mhera_ch_pinned_" + ch);
+            c.reviewed = null;
         }
         node.restoreUpgradeFlags();
     }

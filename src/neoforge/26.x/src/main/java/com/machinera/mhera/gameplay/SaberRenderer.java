@@ -1,6 +1,7 @@
 package com.machinera.mhera.gameplay;
 
 import com.machinera.mhera.content.SaberMesh;
+import com.machinera.mhera.equipment.QuantumSaber;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Consumer;
@@ -14,12 +15,12 @@ import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
-/** 26.x special item model. Capture only the active flag for deferred rendering. */
-public final class SaberRenderer implements SpecialModelRenderer<Boolean> {
+/** 26.x special item model. Snapshot the visible blade for deferred rendering. */
+public final class SaberRenderer implements SpecialModelRenderer<SaberMesh.Blade> {
     private static final Identifier WHITE =
             Identifier.fromNamespaceAndPath("neoforge", "textures/white.png");
 
-    private record Model() implements SpecialModelRenderer.Unbaked<Boolean> {
+    private record Model() implements SpecialModelRenderer.Unbaked<SaberMesh.Blade> {
         private static final MapCodec<Model> CODEC = MapCodec.unit(new Model());
 
         @Override
@@ -39,8 +40,8 @@ public final class SaberRenderer implements SpecialModelRenderer<Boolean> {
     }
 
     @Override
-    public Boolean extractArgument(ItemStack item) {
-        return NeoSaber.active(item);
+    public SaberMesh.Blade extractArgument(ItemStack item) {
+        return QuantumSaber.blade(item);
     }
 
     @Override
@@ -52,7 +53,7 @@ public final class SaberRenderer implements SpecialModelRenderer<Boolean> {
 
     @Override
     public void submit(
-            Boolean active,
+            SaberMesh.Blade blade,
             PoseStack poses,
             SubmitNodeCollector collector,
             int light,
@@ -68,7 +69,7 @@ public final class SaberRenderer implements SpecialModelRenderer<Boolean> {
                     RenderTypes.entitySolid(WHITE),
                     (pose, vertices) ->
                             SaberMesh.hilt(SaberVertices.vertices(pose, vertices, light, overlay)));
-            if (Boolean.TRUE.equals(active)) {
+            if (blade != null && blade != SaberMesh.Blade.OFF) {
                 collector.submitCustomGeometry(
                         poses,
                         RenderTypes.beaconBeam(WHITE, false),
@@ -79,7 +80,7 @@ public final class SaberRenderer implements SpecialModelRenderer<Boolean> {
                         RenderTypes.beaconBeam(WHITE, true),
                         (pose, vertices) ->
                                 SaberVertices.halo(
-                                        pose, vertices, LightCoordsUtil.FULL_BRIGHT, false));
+                                        pose, vertices, LightCoordsUtil.FULL_BRIGHT, false, blade));
             }
         } finally {
             poses.popPose();

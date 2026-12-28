@@ -261,6 +261,10 @@ def generate(repo, out, target, write):
         path = "recipes" if forge else "recipe"
         write("data/mhera/" + path + "/jetpack_attachment",
               {"type": "mhera:jetpack_attachment", "category": "equipment"})
+    if "quantum_saber" in items:
+        path = "recipes" if forge else "recipe"
+        write("data/mhera/" + path + "/quantum_saber_dye",
+              {"type": "mhera:quantum_saber_dye", "category": "equipment"})
     if "scrap_box" in items:
         path = "loot_tables" if forge else "loot_table"
         table = json.loads((source / "scrap-box-loot.json").read_text())

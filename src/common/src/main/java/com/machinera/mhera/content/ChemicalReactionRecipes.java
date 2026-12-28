@@ -28,8 +28,57 @@ public final class ChemicalReactionRecipes {
     private static final Map<String, ChemicalReactionRecipe> ADDONS = new LinkedHashMap<>();
     private static List<ChemicalReactionRecipe> datapackOverlay = List.of();
     private static volatile RecipePresenceFilter activeFilter;
-    private static volatile List<ChemicalReactionRecipe> active = BUILTIN;
-    private static volatile Map<String, ChemicalReactionRecipe> byId = index(BUILTIN);
+
+    private record Snapshot(
+            List<ChemicalReactionRecipe> recipes,
+            Map<String, ChemicalReactionRecipe> lookup,
+            long revision) {
+        static Snapshot of(List<ChemicalReactionRecipe> recipes) {
+            var copy = List.copyOf(recipes);
+            var byId = index(copy);
+            if (byId.size() != copy.size())
+                throw new IllegalArgumentException("Duplicate chemical reaction");
+            return new Snapshot(copy, byId, ChemicalReactionRecipes.revision(copy));
+        }
+    }
+
+    private static volatile Snapshot local = Snapshot.of(BUILTIN);
+    private static volatile Snapshot remote;
+
+    private static Snapshot snapshot() {
+        Snapshot server = remote;
+        return server == null ? local : server;
+    }
+
+    /** Deterministic revision of ordered recipe content, shared by client and server. */
+    public static long revision(List<ChemicalReactionRecipe> ordered) {
+        long value = 1;
+        for (var recipe : ordered) {
+            String line = recipe.toString();
+            for (int n = 0; n < line.length(); n++) value = value * 31 + line.charAt(n);
+            value = value * 31 + 10;
+        }
+        return value;
+    }
+
+    /** Revision of the catalogue currently visible to this connection. */
+    public static long revision() {
+        return snapshot().revision();
+    }
+
+    /** Publishes a complete remote catalogue on a multiplayer client. */
+    public static void useRemote(List<ChemicalReactionRecipe> recipes) {
+        remote = Snapshot.of(recipes);
+    }
+
+    /** Restores the local catalogue on disconnect. */
+    public static void clearRemote() {
+        remote = null;
+    }
+
+    static synchronized void refreshOverrides() {
+        rebuildActive();
+    }
 
     private static final Pattern FLUID_ARRAY =
             Pattern.compile("\"(fluid_inputs|fluid_outputs)\"\\s*:\\s*\\[(.*?)\\]", Pattern.DOTALL);
@@ -54,7 +103,7 @@ public final class ChemicalReactionRecipes {
 
     /** Active recipe catalog (datapack-merged when loaded on a server, built-in otherwise). */
     public static List<ChemicalReactionRecipe> all() {
-        return active;
+        return snapshot().recipes();
     }
 
     /**
@@ -63,7 +112,7 @@ public final class ChemicalReactionRecipes {
      */
     public static List<ChemicalReactionRecipe> all(boolean heated) {
         var filtered = new ArrayList<ChemicalReactionRecipe>();
-        for (var recipe : active) {
+        for (var recipe : all()) {
             if (recipe.isHeated() == heated) {
                 filtered.add(recipe);
             }
@@ -83,13 +132,13 @@ public final class ChemicalReactionRecipes {
 
     /** Looks up an active recipe by qualified recipe ID, or returns {@code null}. */
     public static ChemicalReactionRecipe byId(String id) {
-        return id == null || id.isEmpty() ? null : byId.get(id);
+        return id == null || id.isEmpty() ? null : snapshot().lookup().get(id);
     }
 
     /** Returns the zero-based index of {@code id} in {@link #all()}, or {@code -1} if absent. */
     public static int indexOf(String id) {
         if (id == null || id.isEmpty()) return -1;
-        var list = active;
+        var list = all();
         for (int i = 0; i < list.size(); i++) {
             if (list.get(i).id().equals(id)) return i;
         }
@@ -98,7 +147,7 @@ public final class ChemicalReactionRecipes {
 
     /** Returns the recipe at {@code index}, or {@code null} if out of range. */
     public static ChemicalReactionRecipe at(int index) {
-        var list = active;
+        var list = all();
         return index >= 0 && index < list.size() ? list.get(index) : null;
     }
 
@@ -154,9 +203,21 @@ public final class ChemicalReactionRecipes {
      */
     public static synchronized void applyDatapack(
             List<ChemicalReactionRecipe> loaded, RecipePresenceFilter filter) {
+        var priorFilter = activeFilter;
+        var priorOverlay = datapackOverlay;
+        var next =
+                loaded == null || loaded.isEmpty()
+                        ? List.<ChemicalReactionRecipe>of()
+                        : List.copyOf(loaded);
         activeFilter = filter;
-        datapackOverlay = loaded == null || loaded.isEmpty() ? List.of() : List.copyOf(loaded);
-        rebuildActive();
+        datapackOverlay = next;
+        try {
+            rebuildActive();
+        } catch (RuntimeException failure) {
+            activeFilter = priorFilter;
+            datapackOverlay = priorOverlay;
+            throw failure;
+        }
     }
 
     /**
@@ -213,14 +274,13 @@ public final class ChemicalReactionRecipes {
         }
         var filter = activeFilter;
         var filtered = new ArrayList<ChemicalReactionRecipe>(merged.size());
-        for (var recipe : merged.values()) {
-            if (filter == null || matchesPresence(recipe, filter)) {
+        for (var original : merged.values()) {
+            var recipe = IndustrialRecipeOverrides.apply(original);
+            if (recipe != null && (filter == null || matchesPresence(recipe, filter))) {
                 filtered.add(recipe);
             }
         }
-        var copy = List.copyOf(filtered);
-        active = copy;
-        byId = index(copy);
+        local = Snapshot.of(filtered);
     }
 
     /**

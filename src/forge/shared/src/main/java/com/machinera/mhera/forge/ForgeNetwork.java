@@ -21,8 +21,17 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 /** Binds each common message ID to a required, versioned Forge play channel. */
 public final class ForgeNetwork implements MessageChannel.Transport {
-    private record Endpoint(ForgeNetwork owner, Connection connection, NetworkDirection direction)
-            implements NetworkFacade.Peer {}
+    private record Endpoint(
+            ForgeNetwork owner,
+            Connection connection,
+            NetworkDirection direction,
+            net.minecraft.server.level.ServerPlayer player)
+            implements com.machinera.mhera.industrial.ReactionSync.Endpoint {
+        @Override
+        public boolean local() {
+            return connection.isMemoryConnection();
+        }
+    }
 
     private final MessageChannel declarations = new MessageChannel(this);
     private volatile Map<String, SimpleChannel> routes = Map.of();
@@ -93,7 +102,8 @@ public final class ForgeNetwork implements MessageChannel.Transport {
                         ? NetworkFacade.Direction.CLIENT_TO_SERVER
                         : NetworkFacade.Direction.SERVER_TO_CLIENT;
         try {
-            declarations.receive(id, flow, body, new Endpoint(this, connection, direction));
+            declarations.receive(
+                    id, flow, body, new Endpoint(this, connection, direction, context.getSender()));
         } catch (IllegalArgumentException invalidBody) {
             connection.disconnect(Component.literal("Invalid Machinera play message: " + id));
         }
@@ -142,9 +152,16 @@ public final class ForgeNetwork implements MessageChannel.Transport {
         var channel = routes.get(com.machinera.mhera.network.CropDisplayPacket.TYPE.id());
         if (channel == null) return;
         var bytes = com.machinera.mhera.world.CropDisplay.encoded();
+        var reactions = routes.get(com.machinera.mhera.network.ReactionPackets.CATALOG.id());
+        var frames = com.machinera.mhera.industrial.ReactionSync.frames();
         for (var player : players) {
             channel.send(
                     net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> player), bytes);
+            if (reactions != null)
+                for (var frame : frames)
+                    reactions.send(
+                            net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> player),
+                            frame);
         }
     }
 }

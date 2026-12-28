@@ -1,6 +1,8 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.access.MachineAccess;
+import com.machinera.mhera.content.BatchMigration;
+import com.machinera.mhera.content.BatchMigration.State;
 import com.machinera.mhera.content.ChemicalOutputRouting;
 import com.machinera.mhera.content.ChemicalPoolLogic;
 import com.machinera.mhera.content.ChemicalPoolLogic.ItemView;
@@ -9,6 +11,7 @@ import com.machinera.mhera.content.ChemicalPoolLogic.TankView;
 import com.machinera.mhera.content.ChemicalReactionRecipe;
 import com.machinera.mhera.content.ChemicalReactionRecipes;
 import com.machinera.mhera.content.HeatTier;
+import com.machinera.mhera.content.IndustrialRecipeOverrides;
 import com.machinera.mhera.content.ProcessingUpgrades;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
 import com.machinera.mhera.logistics.FluidContents;
@@ -76,6 +79,22 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
         String activeRecipeId = "";
         int progress;
         int duration;
+        long signature;
+        State reason = State.READY;
+        boolean pinned;
+        ChemicalReactionRecipe reviewed;
+
+        void select(String id) {
+            selectedRecipeId = id;
+            activeRecipeId = "";
+            progress = duration = 0;
+            pinned = false;
+            // An explicit menu choice has already been validated against the live catalog.
+            // Other feed on the shared tray is normal and must not trigger a legacy hold.
+            reviewed = id.isEmpty() ? null : ChemicalReactionRecipes.byId(id);
+            signature = reviewed == null ? 0 : BatchMigration.signature(reviewed);
+            reason = State.READY;
+        }
     }
 
     /** Constructs the placed Chemical Reaction Pool state. */
@@ -217,7 +236,7 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
         }
         lastHadItemTray = trayNow;
         boolean rapidNow = hasRapidReaction();
-        if (lastHadRapidReaction && !rapidNow) {
+        if (lastHadRapidReaction && !rapidNow && !IndustrialRecipeOverrides.active()) {
             channels[1].progress = 0;
             channels[1].duration = 0;
             channels[1].activeRecipeId = "";
@@ -258,6 +277,10 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
     void tick(ServerLevel level) {
         lastServerTick = level.getGameTime();
         servicePowerItem();
+        if (IndustrialRecipeOverrides.active()) {
+            tickLinked(level);
+            return;
+        }
         if (!hasRapidReaction() && channels[1].progress > 0) {
             channels[1].progress = 0;
             channels[1].duration = 0;
@@ -452,6 +475,237 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
         setActive(level, anyWorking);
     }
 
+    private void reason(Channel lane, State reason) {
+        if (lane.reason != reason) {
+            lane.reason = reason;
+            setChanged();
+        }
+    }
+
+    private boolean carrierMismatch(ChemicalReactionRecipe recipe) {
+        boolean anyItem = false, compatibleItem = false;
+        for (int i = 0; i < activeItemSlots(); i++) {
+            var item = inventory.getItem(ChemicalPoolInventory.INPUT_START + i);
+            if (item.isEmpty()) continue;
+            anyItem = true;
+            for (var part : recipe.itemInputs()) {
+                if (part.isTag()
+                        ? matchesInputTag(item, part.tagName())
+                        : part.idOrTag().equals(WorkshopPlatform.itemId(item)))
+                    compatibleItem = true;
+            }
+        }
+        if (anyItem && !compatibleItem && !recipe.itemInputs().isEmpty()) return true;
+        boolean anyLiquid = false;
+        for (int i = 0; i < activeFluidSlots(); i++) {
+            var tank = inputTanks[i];
+            if (tank.amount <= 0) continue;
+            anyLiquid = true;
+            for (var part : recipe.fluidInputs()) {
+                if (tank.id.equals(part.fluidId())
+                        || WorkshopThermal.matchesCanonical(tank.id, part.fluidId())) return false;
+            }
+        }
+        return anyLiquid && !recipe.fluidInputs().isEmpty();
+    }
+
+    private State whyBlocked(ChemicalReactionRecipe recipe, MatchResult match) {
+        if (recipe.requiresFluidExpansion() && !hasFluidExpansion()) return State.TANK;
+        if (recipe.requiresItemTray() && !hasItemTray()) return State.TRAY;
+        if (!match.inputsSatisfied()) return State.INPUT;
+        if (!match.outputsFit())
+            return recipe.fluidOutputs().stream()
+                            .anyMatch(out -> out.fluidId().equals("chera:carbon_dioxide"))
+                    ? State.CARBON
+                    : State.OUTPUT;
+        return State.READY;
+    }
+
+    private ChemicalReactionRecipe autoRecipe(boolean heated, MatchResult prior) {
+        boolean feed = false;
+        for (int i = 0; i < activeFluidSlots(); i++) if (inputTanks[i].amount > 0) feed = true;
+        for (int i = 0; i < activeItemSlots(); i++)
+            if (!inventory.getItem(ChemicalPoolInventory.INPUT_START + i).isEmpty()) feed = true;
+        if (!feed) return null;
+        // A full product tank must not divert a prepared recycle or culture feed to its simpler
+        // route.
+        for (String key :
+                List.of(
+                        "mhera:chemical_reaction/sulfuric_acid_circulation",
+                        "mhera:chemical_reaction/culture_ethanol")) {
+            var preferred = ChemicalReactionRecipes.byId(key);
+            if (preferred != null
+                    && preferred.isHeated() == heated
+                    && evaluateMatch(preferred, prior).inputsSatisfied()) return preferred;
+        }
+        ChemicalReactionRecipe waiting = null;
+        for (var option : ChemicalReactionRecipes.all()) {
+            if (option.isHeated() != heated) continue;
+            var result = evaluateMatch(option, prior);
+            if (result.ready()) return option;
+            if (result.inputsSatisfied() && waiting == null) waiting = option;
+        }
+        return waiting;
+    }
+
+    private ChemicalReactionRecipe linkedRecipe(Channel lane, boolean heated, MatchResult prior) {
+        if (lane.reason.held()) return null;
+        if (!lane.enabled) {
+            reason(lane, State.PAUSED);
+            return null;
+        }
+        boolean pending = lane.progress > 0 || lane.pinned;
+        String key = pending ? lane.activeRecipeId : lane.selectedRecipeId;
+        if (key.isEmpty() && pending) key = lane.selectedRecipeId;
+        if (key.isEmpty()) {
+            if (pending) {
+                reason(lane, State.UNKNOWN);
+                return null;
+            }
+            var chosen = autoRecipe(heated, prior);
+            if (chosen == null) reason(lane, prior == null ? State.READY : State.SHARED);
+            return chosen;
+        }
+        var recipe = ChemicalReactionRecipes.byId(key);
+        if (recipe == null) {
+            reason(lane, State.RETIRED);
+            return null;
+        }
+        if (recipe.isHeated() != heated) {
+            reason(lane, State.WRONG_MACHINE);
+            return null;
+        }
+        if (lane.reviewed != recipe) {
+            long next = BatchMigration.signature(recipe);
+            boolean legacy = lane.signature == 0;
+            boolean changed = legacy && IndustrialRecipeOverrides.changed(key);
+            boolean trusted =
+                    !legacy
+                            || lane.progress == 0
+                            || ChemicalReactionRecipes.builtin().stream()
+                                    .anyMatch(
+                                            old ->
+                                                    old.id().equals(recipe.id())
+                                                            && BatchMigration.signature(old)
+                                                                    == next);
+            var review =
+                    BatchMigration.review(
+                            lane.progress,
+                            lane.signature,
+                            next,
+                            changed,
+                            trusted,
+                            (legacy ? changed : lane.signature != next) && carrierMismatch(recipe));
+            if (review.state().held()) {
+                reason(lane, review.state());
+                return null;
+            }
+            if (pending) {
+                lane.pinned = true;
+                lane.activeRecipeId = key;
+            }
+            if (review.progress() != lane.progress) lane.duration = 0;
+            lane.progress = review.progress();
+            lane.signature = next;
+            lane.reviewed = recipe;
+            setChanged();
+        }
+        return recipe;
+    }
+
+    // Linked factories keep their chosen job while waiting. A pending first lane reserves a single
+    // batch against the same snapshots used by matching, without debiting live inputs prematurely.
+    private void tickLinked(ServerLevel level) {
+        PowerNode magnet = findPoweredMagnetizer(level);
+        magneticDepth = magnet == null ? 0 : worldPosition.getY() - magnet.getBlockPos().getY();
+        boolean stirred =
+                magnet != null && magnet.energy >= ChemicalPoolLogic.MAGNETIZER_MAINTENANCE_EU;
+        boolean heated = isHeated(), worked = false;
+        int capacity = ChemicalPoolLogic.baseCapacity(heated),
+                tier = ChemicalPoolLogic.baseTier(heated);
+        var upgrades = generalUpgrades();
+        activeHeatTier = HeatTier.NONE;
+        activeEuPerTick = 0;
+        MatchResult prior = null;
+        for (int index = 0; index < activeChannelCount(); index++) {
+            var lane = channels[index];
+            var recipe = linkedRecipe(lane, heated, prior);
+            if (recipe == null) continue;
+            var match = evaluateMatch(recipe, prior);
+            if (!match.ready()) {
+                boolean conflict = prior != null && evaluateMatch(recipe).ready();
+                reason(lane, conflict ? State.SHARED : whyBlocked(recipe, match));
+                continue;
+            }
+            var stats =
+                    upgrades.installedStats(
+                            recipe.duration(), recipe.effectiveEnergyPerTick(), capacity, tier);
+            if (!stats.operable()) {
+                reason(lane, State.POWER);
+                continue;
+            }
+            int cost = stats.energyPerTick();
+            if (stirred)
+                cost =
+                        heated
+                                ? Math.min(
+                                        cost,
+                                        upgrades.installedStats(
+                                                        recipe.duration(),
+                                                        recipe.heatTier().heatingEnergyPerTick(),
+                                                        capacity,
+                                                        tier)
+                                                .energyPerTick())
+                                : 0;
+            if (energy < cost) {
+                reason(lane, State.POWER);
+                if (index == 0 && lane.progress > 0) prior = match;
+                continue;
+            }
+            if (stirred && !worked) {
+                magnet.energy -= ChemicalPoolLogic.MAGNETIZER_MAINTENANCE_EU;
+                magnet.magneticStirTick = level.getGameTime();
+                magnet.setChanged();
+            }
+            if (lane.reviewed != recipe) {
+                lane.signature = BatchMigration.signature(recipe);
+                lane.reviewed = recipe;
+            }
+            if (lane.duration > 0 && lane.duration != stats.duration())
+                lane.progress =
+                        ProcessingUpgrades.progress(lane.progress, lane.duration, stats.duration());
+            lane.activeRecipeId = recipe.id();
+            lane.duration = stats.duration();
+            lane.pinned = true;
+            lane.reason = State.READY;
+            energy -= cost;
+            activeEuPerTick += cost;
+            worked = true;
+            activeHeatTier =
+                    ChemicalPoolLogic.highestHeatTier(heated, activeHeatTier, recipe.heatTier());
+            if (++lane.progress >= lane.duration) {
+                commitMatch(match);
+                for (int operation = 1;
+                        operation < Math.min(8192, stats.operations());
+                        operation++) {
+                    var extra = evaluateMatch(recipe, prior);
+                    if (!extra.ready()) break;
+                    commitMatch(extra);
+                }
+                lane.progress = 0;
+                lane.pinned = false;
+                lane.activeRecipeId = "";
+                if (lane.selectedRecipeId.isEmpty()) {
+                    lane.reviewed = null;
+                    lane.signature = 0;
+                }
+            } else if (index == 0) prior = match;
+            setChanged();
+        }
+        tickAutomation(level);
+        setActive(level, worked);
+    }
+
     private void advanceChannel(
             int lane, ChemicalReactionRecipe recipe, ProcessingUpgrades.Stats stats) {
         var ch = channels[lane];
@@ -505,6 +759,10 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
     }
 
     MatchResult evaluateMatch(ChemicalReactionRecipe recipe) {
+        return evaluateMatch(recipe, null);
+    }
+
+    private MatchResult evaluateMatch(ChemicalReactionRecipe recipe, MatchResult prior) {
         int fluidSlots = activeFluidSlots();
         int itemSlots = activeItemSlots();
         var inTanks = new ArrayList<TankView>(fluidSlots);
@@ -522,6 +780,7 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
             inItems.add(itemView(inventory.getItem(ChemicalPoolInventory.INPUT_START + i)));
             outItems.add(itemView(inventory.getItem(ChemicalPoolInventory.OUTPUT_START + i)));
         }
+        BatchMigration.reserve(prior, inTanks, outTanks, inItems, outItems);
         return ChemicalPoolLogic.match(
                 recipe,
                 fluidSlots,

@@ -1,20 +1,28 @@
 package com.machinera.mhera.gametest;
 
+import com.machinera.mhera.content.SaberMesh.Blade;
+import com.machinera.mhera.equipment.QuantumSaber;
 import com.machinera.mhera.gameplay.IndustrialMachine;
 import com.machinera.mhera.gameplay.PortableGear;
 import com.machinera.mhera.power.FeItems;
 import com.machinera.mhera.power.PortableCharging;
 import com.machinera.mhera.wrenchtest.WrenchHits;
+import java.util.List;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
@@ -153,6 +161,7 @@ final class GearChecks {
                         && FeItems.charge(quantum, 4_000) == 2_000);
         player.gameMode.useItem(player, level, quantum, InteractionHand.MAIN_HAND);
         check.accept("quantum-saber-switches-on", activeSaber(quantum));
+        dyeSaber(level, quantum.copy(), saber, check);
         player.gameMode.useItem(player, level, quantum, InteractionHand.MAIN_HAND);
         check.accept("quantum-saber-switches-off", !activeSaber(quantum));
         player.gameMode.useItem(player, level, quantum, InteractionHand.MAIN_HAND);
@@ -163,6 +172,68 @@ final class GearChecks {
                         && FeItems.stored(quantum) == 0
                         && FeItems.charge(quantum, 2_000) == 2_000
                         && !activeSaber(quantum));
+    }
+
+    private static ItemStack dye(String id) {
+        return new ItemStack(
+                BuiltInRegistries.ITEM.stream()
+                        .filter(
+                                item ->
+                                        BuiltInRegistries.ITEM
+                                                .getKey(item)
+                                                .toString()
+                                                .equals("minecraft:" + id + "_dye"))
+                        .findFirst()
+                        .orElseThrow());
+    }
+
+    private static void dyeSaber(
+            ServerLevel level, ItemStack sword, ItemStack nano, BiConsumer<String, Boolean> check) {
+        var red = dye("red");
+        var blue = dye("blue");
+        sword.set(DataComponents.CUSTOM_NAME, Component.literal("Ember"));
+        sword.enchant(
+                level.registryAccess()
+                        .lookupOrThrow(Registries.ENCHANTMENT)
+                        .getOrThrow(Enchantments.SHARPNESS),
+                3);
+        var before = sword.copy();
+        var result =
+                NativeArmorCheckAccess.craft(
+                        level,
+                        CraftingInput.of(
+                                2, 2, List.of(red, ItemStack.EMPTY, ItemStack.EMPTY, sword)));
+        check.accept(
+                "quantum-saber-red-dye-keeps-charged-input",
+                ItemStack.matches(before, sword)
+                        && QuantumSaber.blade(sword) == Blade.BLUE
+                        && QuantumSaber.blade(result) == Blade.RED
+                        && FeItems.stored(result) == 2000
+                        && result.isEnchanted()
+                        && result.getHoverName().getString().equals("Ember"));
+        for (var invalid :
+                List.of(
+                        List.of(nano, red),
+                        List.of(sword, dye("green")),
+                        List.of(result, red),
+                        List.of(sword, blue),
+                        List.of(sword, sword),
+                        List.of(sword, red, blue),
+                        List.of(sword, red, new ItemStack(Items.STICK)))) {
+            check.accept(
+                    "quantum-saber-dye-rejects-" + invalid,
+                    !NativeArmorCheckAccess.hasCraft(
+                            level, CraftingInput.of(invalid.size(), 1, invalid)));
+        }
+        var restored =
+                NativeArmorCheckAccess.craft(level, CraftingInput.of(2, 1, List.of(result, blue)));
+        check.accept(
+                "quantum-saber-blue-dye-restores-original", ItemStack.matches(before, restored));
+        var saber = (QuantumSaber) result.getItem();
+        saber.ignited(result, false);
+        check.accept("quantum-saber-red-hilt-only", QuantumSaber.blade(result) == Blade.OFF);
+        saber.ignited(result, true);
+        check.accept("quantum-saber-reignites-red", QuantumSaber.blade(result) == Blade.RED);
     }
 
     private static boolean activeSaber(ItemStack stack) {
