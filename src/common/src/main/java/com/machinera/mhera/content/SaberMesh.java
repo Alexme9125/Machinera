@@ -11,9 +11,19 @@ public final class SaberMesh {
     private static final int WHITE = 0xffffffff;
     private static final int CAP_STEPS = 16;
     private static final float[] RADII = {0, CORE, 0.55f, 0.68f, 0.86f, 1.18f, 1.65f, 2.35f};
-    private static final int[] COLORS = {
-        WHITE, WHITE, 0xffc0efff, 0xfa43afff, 0xd31a78ff, 0x82104aff, 0x370c46ff, 0x00083dff
-    };
+
+    /** Immutable render state. Both blades keep the white core and the same radial falloff. */
+    public enum Blade {
+        OFF,
+        BLUE(WHITE, WHITE, 0xffc0efff, 0xfa43afff, 0xd31a78ff, 0x82104aff, 0x370c46ff, 0x00083dff),
+        RED(WHITE, WHITE, 0xffffc6bb, 0xfaff5241, 0xd3ff191e, 0x82ff0816, 0x37ff0613, 0x00ff0410);
+
+        private final int[] colors;
+
+        Blade(int... colors) {
+            this.colors = colors;
+        }
+    }
 
     private static final Vertex[] HANDLE = handle();
     private static final Vertex[] BLADE = blade();
@@ -44,6 +54,12 @@ public final class SaberMesh {
 
     /** Draw the translucent rim facing the eye in local coordinates. */
     public static void halo(Sink out, float eyeX, float eyeY, float eyeZ) {
+        halo(out, eyeX, eyeY, eyeZ, Blade.BLUE);
+    }
+
+    /** Use one palette across both sides of the blade and the rounded ends. */
+    public static void halo(Sink out, float eyeX, float eyeY, float eyeZ, Blade blade) {
+        if (blade == Blade.OFF) return;
         float distance = (float) Math.hypot(eyeX, eyeZ);
         float x = distance < 1e-5f ? 1 : eyeX / distance;
         float z = distance < 1e-5f ? 0 : eyeZ / distance;
@@ -53,18 +69,25 @@ public final class SaberMesh {
             for (int sign = -1; sign <= 1; sign += 2) {
                 float sx = sign * z, sz = -sign * x;
                 float a = sign > 0 ? TIP : EMITTER, b = sign > 0 ? EMITTER : TIP;
-                glow(out, a, sx, 0, sz, i - 1);
-                glow(out, b, sx, 0, sz, i - 1);
-                glow(out, b, sx, 0, sz, i);
-                glow(out, a, sx, 0, sz, i);
+                glow(out, blade, a, sx, 0, sz, i - 1);
+                glow(out, blade, b, sx, 0, sz, i - 1);
+                glow(out, blade, b, sx, 0, sz, i);
+                glow(out, blade, a, sx, 0, sz, i);
             }
         }
-        cap(out, TIP, 1, x, z, distance, eyeY - TIP);
-        cap(out, EMITTER, -1, x, z, distance, eyeY - EMITTER);
+        cap(out, blade, TIP, 1, x, z, distance, eyeY - TIP);
+        cap(out, blade, EMITTER, -1, x, z, distance, eyeY - EMITTER);
     }
 
     private static void cap(
-            Sink out, float y, int sign, float x, float z, float distance, float height) {
+            Sink out,
+            Blade blade,
+            float y,
+            int sign,
+            float x,
+            float z,
+            float distance,
+            float height) {
         float length = Math.max(1e-5f, (float) Math.hypot(distance, height));
         float along = sign * distance / length, across = -sign * height / length;
         float ax = -sign * z, ay = 0, az = sign * x;
@@ -73,10 +96,10 @@ public final class SaberMesh {
             float c = -sign * (float) Math.cos(angle), s = (float) Math.sin(angle);
             float bx = z * c + x * across * s, by = along * s, bz = -x * c + z * across * s;
             for (int i = 1; i < RADII.length; i++) {
-                glow(out, y, ax, ay, az, i - 1);
-                glow(out, y, bx, by, bz, i - 1);
-                glow(out, y, bx, by, bz, i);
-                glow(out, y, ax, ay, az, i);
+                glow(out, blade, y, ax, ay, az, i - 1);
+                glow(out, blade, y, bx, by, bz, i - 1);
+                glow(out, blade, y, bx, by, bz, i);
+                glow(out, blade, y, ax, ay, az, i);
             }
             ax = bx;
             ay = by;
@@ -84,9 +107,9 @@ public final class SaberMesh {
         }
     }
 
-    private static void glow(Sink out, float y, float dx, float dy, float dz, int i) {
+    private static void glow(Sink out, Blade blade, float y, float dx, float dy, float dz, int i) {
         float r = RADII[i];
-        out.vertex(r * dx, y + r * dy, r * dz, COLORS[i], 0, 1, 0);
+        out.vertex(r * dx, y + r * dy, r * dz, blade.colors[i], 0, 1, 0);
     }
 
     private static Vertex[] handle() {

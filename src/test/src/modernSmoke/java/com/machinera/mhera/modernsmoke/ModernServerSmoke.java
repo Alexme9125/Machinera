@@ -363,6 +363,12 @@ public final class ModernServerSmoke {
             require(
                     received.recipes().stream().anyMatch(holder -> holder.id().equals(key)),
                     "Synced crafting recipes include the jetpack attachment");
+            var dye =
+                    ResourceKey.create(
+                            Registries.RECIPE, Identifier.parse("mhera:quantum_saber_dye"));
+            require(
+                    received.recipes().stream().anyMatch(holder -> holder.id().equals(dye)),
+                    "Synced crafting recipes include quantum saber dyeing");
         } finally {
             buffer.release();
         }

@@ -20,14 +20,14 @@ final class SaberRenderer extends SaberRenderBase {
     }
 
     @Override
-    void halo(SaberMesh.Sink out, PoseStack.Pose pose, boolean gui) {
-        if (gui) SaberMesh.halo(out, 0, 0, 10000);
+    void halo(SaberMesh.Sink out, PoseStack.Pose pose, boolean gui, SaberMesh.Blade blade) {
+        if (gui) SaberMesh.halo(out, 0, 0, 10000, blade);
         else {
             var inverse = pose.pose().copy();
             inverse.invert();
             var eye = new Vector4f(0, 0, 0, 1);
             eye.transform(inverse);
-            SaberMesh.halo(out, eye.x(), eye.y(), eye.z());
+            SaberMesh.halo(out, eye.x(), eye.y(), eye.z(), blade);
         }
     }
 }

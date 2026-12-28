@@ -1,8 +1,11 @@
 package com.machinera.mhera.equipment;
 
 import com.machinera.mhera.content.PortableEquipment;
+import com.machinera.mhera.content.SaberMesh.Blade;
 import com.machinera.mhera.power.FeItems;
+import com.machinera.mhera.world.MachineAutomation;
 import java.util.List;
+import java.util.function.IntFunction;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,6 +29,34 @@ public interface QuantumSaber {
     /** Change the switch on the server. */
     void ignited(ItemStack stack, boolean enable);
 
+    /** Capture the visible blade now, including for deferred rendering. */
+    static Blade blade(ItemStack stack) {
+        if (!(stack.getItem() instanceof QuantumSaber saber) || !saber.ignited(stack))
+            return Blade.OFF;
+        return SaberDye.red(stack) ? Blade.RED : Blade.BLUE;
+    }
+
+    /** Shapeless dyeing changes only the color of a copy, never the input or its FE. */
+    static ItemStack dye(int size, IntFunction<ItemStack> slot) {
+        ItemStack sword = ItemStack.EMPTY;
+        ItemStack dye = ItemStack.EMPTY;
+        for (int i = 0; i < size; i++) {
+            var item = slot.apply(i);
+            if (item.isEmpty()) continue;
+            if (sword.isEmpty() && item.getItem() instanceof QuantumSaber && item.getCount() == 1)
+                sword = item;
+            else if (dye.isEmpty()) dye = item;
+            else return ItemStack.EMPTY;
+        }
+        if (sword.isEmpty() || dye.isEmpty()) return ItemStack.EMPTY;
+        boolean red = !SaberDye.red(sword);
+        String required = red ? "minecraft:red_dye" : "minecraft:blue_dye";
+        if (!required.equals(MachineAutomation.id(dye))) return ItemStack.EMPTY;
+        var result = sword.copy();
+        SaberDye.setRed(result, red);
+        return result;
+    }
+
     /** Toggle a charged blade without consuming durability. */
     default boolean toggle(ItemStack stack, Level level, Player player) {
         if (player.isSpectator()) return false;
@@ -45,7 +76,7 @@ public interface QuantumSaber {
         return ignited(stack) && FeItems.stored(stack) >= HIT_FE ? 20 : 4;
     }
 
-    /** Show remaining FE and the next right-click action. */
+    /** Show the stored color even when the blade is off. */
     static void tooltip(ItemStack stack, List<Component> lines) {
         if (!(stack.getItem() instanceof QuantumSaber saber)) return;
         lines.add(
@@ -54,6 +85,10 @@ public interface QuantumSaber {
                                 FeItems.stored(stack),
                                 PortableEquipment.QUANTUM_SABER.capacity)
                         .withStyle(ChatFormatting.AQUA));
+        boolean red = SaberDye.red(stack);
+        lines.add(
+                Component.translatable(red ? "tooltip.mhera.saber.red" : "tooltip.mhera.saber.blue")
+                        .withStyle(red ? ChatFormatting.RED : ChatFormatting.BLUE));
         lines.add(
                 Component.translatable(
                                 saber.ignited(stack)

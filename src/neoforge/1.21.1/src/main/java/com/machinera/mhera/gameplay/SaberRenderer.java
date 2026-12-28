@@ -1,6 +1,7 @@
 package com.machinera.mhera.gameplay;
 
 import com.machinera.mhera.content.SaberMesh;
+import com.machinera.mhera.equipment.QuantumSaber;
 import com.machinera.mhera.equipment.SaberHalo;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -59,7 +60,8 @@ public final class SaberRenderer extends BlockEntityWithoutLevelRenderer {
             poses.scale(1 / 16f, 1 / 16f, 1 / 16f);
             var metal = ItemRenderer.getFoilBufferDirect(buffers, METAL, true, item.hasFoil());
             SaberMesh.hilt(SaberVertices.vertices(poses.last(), metal, light, overlay));
-            if (NeoSaber.active(item)) {
+            var blade = QuantumSaber.blade(item);
+            if (blade != SaberMesh.Blade.OFF) {
                 SaberVertices.core(poses.last(), buffers.getBuffer(CORE), LightTexture.FULL_BRIGHT);
                 var pose = poses.last();
                 SaberHalo.draw(
@@ -69,7 +71,8 @@ public final class SaberRenderer extends BlockEntityWithoutLevelRenderer {
                                         pose,
                                         buffers.getBuffer(HALO),
                                         LightTexture.FULL_BRIGHT,
-                                        display == ItemDisplayContext.GUI));
+                                        display == ItemDisplayContext.GUI,
+                                        blade));
             }
         } finally {
             poses.popPose();

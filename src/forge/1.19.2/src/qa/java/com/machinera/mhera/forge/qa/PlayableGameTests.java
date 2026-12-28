@@ -1,5 +1,8 @@
 package com.machinera.mhera.forge.qa;
 
+import com.machinera.mhera.content.SaberMesh.Blade;
+import com.machinera.mhera.equipment.QuantumSaber;
+import com.machinera.mhera.forge.equipment.ForgeGear;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -7,6 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -18,6 +22,7 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SaplingBlock;
@@ -40,6 +45,49 @@ import net.minecraftforge.registries.ForgeRegistries;
 @PrefixGameTestTemplate(false)
 public final class PlayableGameTests {
     private PlayableGameTests() {}
+
+    /** Dye a named and enchanted saber through the real workbench, including ingredient costs. */
+    @GameTest(template = "smoke")
+    public static void quantumSaberDye(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var bench = helper.absolutePos(new BlockPos(1, 2, 1));
+        level.setBlockAndUpdate(bench, Blocks.CRAFTING_TABLE.defaultBlockState());
+        var player = player(helper, bench);
+        var menu =
+                new CraftingMenu(
+                        1, player.getInventory(), ContainerLevelAccess.create(level, bench));
+        player.containerMenu = menu;
+        var sword = stack("quantum_saber");
+        sword.setHoverName(Component.literal("Ember"));
+        sword.enchant(Enchantments.SHARPNESS, 3);
+        ForgeGear.restoreEnergy(sword, 12000);
+        var saber = (QuantumSaber) sword.getItem();
+        saber.ignited(sword, true);
+        var original = sword.copy();
+        menu.getSlot(1).set(sword);
+        menu.getSlot(9).set(new ItemStack(Items.RED_DYE, 2));
+        check(helper, ItemStack.matches(original, sword), "Preview changed the original saber");
+        menu.clicked(0, 0, ClickType.PICKUP, player);
+        var red = menu.getCarried();
+        check(
+                helper,
+                menu.getSlot(1).getItem().isEmpty() && menu.getSlot(9).getItem().getCount() == 1,
+                "Dyeing must use one saber and one dye");
+        check(
+                helper,
+                QuantumSaber.blade(red) == Blade.RED && ForgeGear.stored(red) == 12000,
+                "Red saber did not retain its charge and switch");
+        menu.setCarried(ItemStack.EMPTY);
+        menu.getSlot(5).set(red);
+        check(helper, menu.getSlot(0).getItem().isEmpty(), "Same color should not consume dye");
+        menu.getSlot(9).set(new ItemStack(Items.BLUE_DYE));
+        menu.clicked(0, 0, ClickType.PICKUP, player);
+        check(
+                helper,
+                ItemStack.matches(original, menu.getCarried()),
+                "Restoring blue changed saber data");
+        helper.succeed();
+    }
 
     /** Crafts a device, then places its item and inserts coal through the real menu. */
     @GameTest(template = "smoke", timeoutTicks = 20)

@@ -36,6 +36,31 @@ class SaberMeshTest {
     }
 
     @Test
+    void redUsesTheSameProfileAndOpacityWithoutRecoloringTheNextBlade() {
+        var red = new Mesh();
+        var blue = new Mesh();
+        var original = new Mesh();
+        SaberMesh.halo(original, -5, 8, 4);
+        SaberMesh.halo(red, -5, 8, 4, SaberMesh.Blade.RED);
+        SaberMesh.halo(blue, -5, 8, 4, SaberMesh.Blade.BLUE);
+        assertEquals(original, blue);
+        assertEquals(blue.size(), red.size());
+        for (int i = 0; i < blue.size(); i++) {
+            Point a = blue.get(i), b = red.get(i);
+            assertEquals(new Point(a.x, a.y, a.z, b.color), b);
+            assertEquals(a.color >>> 24, b.color >>> 24);
+            if (a.color == 0xffffffff) assertEquals(a.color, b.color);
+            else {
+                assertEquals(255, b.color >> 16 & 255);
+                assertTrue((b.color & 255) < 200 && (b.color >> 8 & 255) < 200);
+            }
+        }
+        var off = new Mesh();
+        SaberMesh.halo(off, 0, 0, 0, SaberMesh.Blade.OFF);
+        assertTrue(off.isEmpty());
+    }
+
+    @Test
     void haloHasWhiteCenterBlueFalloffAndTransparentEdgeEvenWhenViewedEndOn() {
         for (float x : new float[] {-6, 0, 6})
             for (float z : new float[] {0, 12}) {

@@ -283,6 +283,8 @@ Mining Drills, Diamond Drills, Iridium Drills, Chainsaws, Electric Wrenches, Min
 
 At full attack cooldown the powered Chainsaw and the Mining, Diamond and Iridium Drills deal 10, 6, 7 and 8 damage respectively. Each damaging hit costs 100, 50, 80 or 800 EU. The Mining Laser shows the selected mode by name and its EU per shot when you cycle it. The Nano Saber has a short activation and impact sound.
 
+Right-click a charged **Quantum Saber** to switch the blade on or off. Craft it with one red dye to turn the blade red, or with blue dye to restore its original color. The saber keeps its charge, power state, custom name and enchantments. When the blade is off, only the hilt is visible. The tooltip still shows the blade color.
+
 QuantumSuit Bodyarmor uses a Lapotron Crystal and an Energy Pack and holds 48,000,000 FE. The helmet, leggings and boots each hold 40,000,000 FE. Put a piece in the upper charging slot of an EV Storage Unit, or stand on a powered EV Charge Pad to charge worn pieces and gear in your hands, hotbar, or inventory. Hover over a piece to see its charge and tier 4 requirement.
 
 Each NanoSuit and QuantumSuit piece uses its own charge to absorb damage. Its armor and toughness drop when it runs out of power and return when it recharges. The table shows totals for each complete suit.

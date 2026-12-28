@@ -1,6 +1,7 @@
 package com.machinera.mhera.forge.equipment;
 
 import com.machinera.mhera.content.SaberMesh;
+import com.machinera.mhera.equipment.QuantumSaber;
 import com.machinera.mhera.equipment.SaberHalo;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -53,7 +54,8 @@ abstract class SaberRenderBase extends BlockEntityWithoutLevelRenderer {
             var pose = poses.last();
             var metal = ItemRenderer.getFoilBufferDirect(buffers, METAL, true, item.hasFoil());
             SaberMesh.hilt(vertices(pose, metal, light, overlay));
-            if (ForgeSaber.active(item)) {
+            var blade = QuantumSaber.blade(item);
+            if (blade != SaberMesh.Blade.OFF) {
                 SaberMesh.core(
                         vertices(
                                 pose,
@@ -69,7 +71,7 @@ abstract class SaberRenderBase extends BlockEntityWithoutLevelRenderer {
                                             buffers.getBuffer(HALO),
                                             LightTexture.FULL_BRIGHT,
                                             OverlayTexture.NO_OVERLAY);
-                            halo(glow, pose, gui);
+                            halo(glow, pose, gui, blade);
                         });
             }
         } finally {
@@ -77,7 +79,7 @@ abstract class SaberRenderBase extends BlockEntityWithoutLevelRenderer {
         }
     }
 
-    abstract void halo(SaberMesh.Sink out, PoseStack.Pose pose, boolean gui);
+    abstract void halo(SaberMesh.Sink out, PoseStack.Pose pose, boolean gui, SaberMesh.Blade blade);
 
     private static SaberMesh.Sink vertices(
             PoseStack.Pose pose, VertexConsumer target, int light, int overlay) {

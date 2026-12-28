@@ -3,6 +3,7 @@ package com.machinera.mhera.forge.equipment;
 import com.machinera.mhera.audio.SaberAudio;
 import com.machinera.mhera.content.PortableEquipment;
 import com.machinera.mhera.equipment.QuantumSaber;
+import com.machinera.mhera.equipment.SaberDye;
 import com.machinera.mhera.equipment.SaberHalo;
 import com.machinera.mhera.forge.ForgeVersion;
 import java.util.UUID;
@@ -51,6 +52,7 @@ final class ForgeSaber {
     private ForgeSaber() {}
 
     static void install(IEventBus modBus, IEventBus gameBus) {
+        SaberDye.install(modBus);
         gameBus.addListener(
                 (ItemAttributeModifierEvent event) -> {
                     var item = event.getItemStack();
