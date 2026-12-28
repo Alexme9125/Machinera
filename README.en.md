@@ -72,6 +72,7 @@ Machinera (`mhera`) provides the FE power grid and industrial foundation for the
 | [Transitera (`trera`)](https://github.com/Alexme9125/Transitera) | Electric cargo boats, transport drones, and remote station scheduling | Basically playable |
 | [Cultivera (`cvera`)](https://github.com/Alexme9125/Cultivera) | Crop cultivation, automated cooking, and brewing lines with optional Farmer's Delight support | In development |
 | [Ecolera (`ecera`)](https://github.com/Alexme9125/Ecolera) | High-tier solar panels, wind and water turbines, 3×3×3 multiblock machines, clean fuel gases, and fusion power | Actively maintained |
+| [Chemiera (`chera`)](https://github.com/Alexme9125/Chemiera) | Ore leaching, fertilizer production, oil refining, and construction vehicles | Basically playable |
 | Kinetics Era | Integration with Create | Planned |
 | [Advera (`avera`)](https://github.com/Alexme9125/Advera) | Monster mana fluid processing, mold-based gear replication, and optional adventure mod integration | Basically playable |
 | [Computera (`cpera`)](https://github.com/MongolslingoNavy/computera-minecraft-mod) | Programmable computer clusters, terminal scripting, and container network logistics (currently NeoForge 26.1.2) | Basically playable |

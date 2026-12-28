@@ -54,6 +54,7 @@
 | [物流纪元 (Transitera)](https://github.com/Alexme9125/Transitera) | 电动智能运输船、货运无人机与远程站点调度 | 基本可玩 |
 | [农厨纪元 (Cultivera)](https://github.com/Alexme9125/Cultivera) | 作物培育、自动化烹饪与酿造产线，可选联动农夫乐事 | 正在开发 |
 | [环保纪元 (Ecolera)](https://github.com/Alexme9125/Ecolera) | 高阶光伏、风力与水力发电、3×3×3 多方块机器、清洁燃气与热核聚变 | 正常维护 |
+| [化工纪元 (Chemiera)](https://github.com/Alexme9125/Chemiera) | 矿石浸出、化肥生产、石油精炼与工程机械 | 基本可玩 |
 | 动力纪元 | 与机械动力（Create）联动 | 已出计划 |
 | [冒险纪元 (Advera)](https://github.com/Alexme9125/Advera) | 怪物魔力流体转化、装备模具复刻与冒险模组可选联动 | 基本可玩 |
 | [计算纪元 (Computera)](https://github.com/MongolslingoNavy/computera-minecraft-mod) | 可编程计算机集群、终端脚本与容器网络物流（当前支持 NeoForge 26.1.2） | 基本可玩 |
