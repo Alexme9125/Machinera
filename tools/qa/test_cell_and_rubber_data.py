@@ -135,6 +135,19 @@ class CellAndRubberDataTest(unittest.TestCase):
                                 if name == "rubber_wood":
                                     self.assertNotIn("bottomtop", str(textures))
 
+                for name in ("rubber_door", "reinforced_door"):
+                    variants = read(assets, "blockstates/" + name)["variants"]
+                    self.assertEqual(len(variants), 32)
+                    for facing, closed, left, right in (
+                        ("east", 0, 90, 270), ("south", 90, 180, 0),
+                        ("west", 180, 270, 90), ("north", 270, 0, 180),
+                    ):
+                        for half in ("lower", "upper"):
+                            for hinge, opened in (("left", left), ("right", right)):
+                                key = f"facing={facing},half={half},hinge={hinge}"
+                                self.assertEqual(variants[key + ",open=false"].get("y", 0), closed, (name, key))
+                                self.assertEqual(variants[key + ",open=true"].get("y", 0), opened, (name, key))
+
                 forest = read(data, "tags/worldgen/biome/has_rubber_trees")
                 self.assertFalse(forest["replace"])
                 self.assertCountEqual(forest["values"], [

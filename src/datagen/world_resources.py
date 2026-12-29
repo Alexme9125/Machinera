@@ -386,8 +386,11 @@ def generate(repo, out, target, write):
                     hinge = "right" if right else "left"
                     suffix = f"_{half}_{hinge}" + ("_open" if opened else "")
                     vanilla(name + suffix, "door" + suffix, {"bottom": prefix + "bottom", "top": prefix + "top"}, True)
+                    # Both templates use the same geometry, so the blockstate must rotate the open door.
+                    swing = (-90 if right else 90) if opened else 0
                     for i, direction in enumerate(("east", "south", "west", "north")):
-                        doors[f"facing={direction},half={'upper' if top else 'lower'},hinge={hinge},open={str(opened).lower()}"] =                             file_model(name + suffix, y=i*90)
+                        key = f"facing={direction},half={'upper' if top else 'lower'},hinge={hinge},open={str(opened).lower()}"
+                        doors[key] = file_model(name + suffix, y=(i * 90 + swing) % 360)
         variant(name, doors)
         item_model(name, sprite="items/" + name)
         drop(name, conditions=[survives, {"condition": "minecraft:block_state_property", "block": "mhera:" + name,
