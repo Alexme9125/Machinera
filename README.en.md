@@ -7,7 +7,7 @@
 > `main` tracks 4.x. The [v3.9.9 tag](https://github.com/Alexme9125/Machinera/tree/v3.9.9) preserves the source for 3.9.9. Before upgrading a 3.2.5 or 3.9.9 world, close the game or stop the server and copy the save. Keep the original untouched, and update all installed Era mods to 4.x together on the copy using the same Minecraft and loader versions. Machinera [backs up and migrates the world](tools/migration/README.md) on first open and stops loading if migration fails. Keep your 3.x mod files and configuration backup, as 4.x worlds cannot be downgraded.
 > [4.0.0 changes and upgrade notes](docs/4.0.0.md#english-release-notes)
 
-Machinera (`mhera`) is the core industrial mod of the Era tech mod ecosystem. Inspired by IndustrialCraft², it adds original mechanics across FE power grids, ore and chemical processing machines, item and fluid pipes, and nuclear reactors.
+Machinera (`mhera`) is the core industrial mod in the Era ecosystem. Build an FE power grid, connect ore processing and chemical machines with pipes, and design a nuclear reactor to power your factory.
 
 ## Gallery
 
@@ -83,7 +83,7 @@ Machinera (`mhera`) provides the FE power grid and industrial foundation for the
 
 ## License and notice
 
-Machinera is independently developed and maintained by its community and has no commercial or official affiliation with the rights holders of IndustrialCraft².
+The Era community develops and maintains Machinera independently of other mod authors. This is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.
 
 - Source code is licensed under LGPL-3.0-only ([LICENSE](LICENSE) · [COPYING](COPYING)).
 - Original game artwork and resources are licensed under CC BY-SA 4.0 ([LICENSE-ASSETS](LICENSE-ASSETS) · [Asset credits](assets/SOURCES.md)).

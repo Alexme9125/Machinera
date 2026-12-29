@@ -441,8 +441,8 @@ final class PlayClientFixture {
                             .orElseThrow()
                             .onPress();
             case "reload-config" -> mc.player.commandUnsigned("mhera config reload");
-            case "values" -> mc.player.commandUnsigned("ic2accept values");
-            case "menu" -> mc.player.commandUnsigned("ic2accept menu");
+            case "values" -> mc.player.commandUnsigned("mheraaccept values");
+            case "menu" -> mc.player.commandUnsigned("mheraaccept menu");
             case "use-native-machine" ->
                     mc.gameMode.useItemOn(
                             mc.player,

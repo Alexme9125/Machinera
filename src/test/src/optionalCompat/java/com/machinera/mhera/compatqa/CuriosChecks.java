@@ -19,7 +19,7 @@ final class CuriosChecks {
         var inventory = CuriosApi.getCuriosInventory(player).orElseThrow();
         OptionalCompatFixture.require(
                 CuriosApi.getEntitySlots(player).containsKey("back"),
-                "IC2 datapack grants the default back slot");
+                "Machinera datapack grants the default back slot");
         if (inventory.getStacksHandler("back").isEmpty()) inventory.reset();
         var handler = inventory.getStacksHandler("back").orElseThrow();
 

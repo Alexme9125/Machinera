@@ -242,7 +242,7 @@ def normal(client):
         client.chat_result("values", label + "-snapshot", lambda msg: expected in msg)
     client.act("menu")
     client.check("server-opened-menu", lambda s: s["screen"] == "SampleScreen"
-                 and s["title"] == "IC2 acceptance menu" and s["menuId"] > 0)
+                 and s["title"] == "Machinera acceptance menu" and s["menuId"] > 0)
     client.act("press")
     client.check("bound-key-keeps-menu", lambda s: s["screen"] == "SampleScreen" and s["menuId"] > 0)
     client.act("esc")

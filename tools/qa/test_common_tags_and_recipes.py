@@ -87,7 +87,7 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
                         if t_ns == other and not (dual_fluid or wrench):
                             bad_paths.append(("unexpected_cross_namespace_tag", rel))
 
-                        # 3. Anti-arbitrage red line (A37): IC2 must never publish wires/*
+                        # 3. Anti-arbitrage red line (A37): Machinera must never publish wires/*
                         if tag_name == "wires" or tag_name.startswith("wires/"):
                             bad_paths.append(("forbidden_wires_tag", rel))
 

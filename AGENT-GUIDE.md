@@ -6,7 +6,7 @@
 
 ## 1. 项目简介
 
-**机电纪元 (Machinera / `mhera`)** 是 **纪元（Era）科技模组生态** 的核心机电工业模组，既包含对部分经典 IC2 核心玩法的基本还原，也融合了大量自创机制与体系化科技玩法。
+**机电纪元 (Machinera / `mhera`)** 是 **纪元（Era）科技模组生态** 的核心机电工业模组，提供 FE 电网、工业加工、管道物流与核能等玩法。
 
 仓库在同一 `main` 分支与单一 **Gradle `9.2.1`** + **ModDevGradle `2.0.148`** 工程中统一维护四个目标：
 - **Forge 1.19.2**（Forge `43.5.0` / Java 17，`net.neoforged.moddev.legacyforge`）

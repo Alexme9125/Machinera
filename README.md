@@ -7,7 +7,7 @@
 > `main` 分支维护 4.x，旧版源码见 [3.9.9 标签](https://github.com/Alexme9125/Machinera/tree/v3.9.9)。升级 3.2.5 或 3.9.9 存档前，请先退出游戏或停服并复制存档备份，仅在相同 Minecraft 与加载器版本的副本上将已安装的纪元模组一并替换为 4.x。首次打开存档时，机电纪元会[自动备份并迁移](tools/migration/README.md)，迁移失败将阻止加载。请保留原有的 3.x 模组文件与配置备份，4.x 存档无法降级。
 > [4.0.0 变更与升级说明](docs/4.0.0.md)
 
-机电纪元（Machinera，Mod ID：`mhera`）是纪元（Era）科技模组生态的核心工业模组，受 IndustrialCraft² 启发并加入多项原创机制，包含 FE 电网与矿物化工机器，并提供物品和流体管道及核反应堆。
+机电纪元（Machinera，模组 ID 为 `mhera`）是纪元生态的核心工业模组。你可以架设 FE 电网，用管道连接矿石加工和化工设备，也可以搭建核反应堆，为整座工厂供电。
 
 ## 游戏画廊
 
@@ -65,7 +65,7 @@
 
 ## 开源协议与声明
 
-本项目由社区独立开发维护，与 IndustrialCraft² 原作权利方无商业或官方隶属关系。
+机电纪元由社区独立开发和维护，未经 Mojang 或 Microsoft 批准，与两家公司及其他模组的权利人均无官方隶属关系。
 
 - 源代码采用 LGPL-3.0-only 许可（[LICENSE](LICENSE) · [COPYING](COPYING)）。
 - 原创游戏美术与资源采用 CC BY-SA 4.0 许可（[LICENSE-ASSETS](LICENSE-ASSETS) · [素材来源清单](assets/SOURCES.md)）。

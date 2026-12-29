@@ -20,7 +20,7 @@ final class NativeArmorCheckAccess {
     private NativeArmorCheckAccess() {}
 
     static ServerPlayer player(ServerLevel level) {
-        var profile = new GameProfile(UUID.randomUUID(), "IC2ArmorQA");
+        var profile = new GameProfile(UUID.randomUUID(), "MheraArmorQA");
         var player =
                 new ServerPlayer(
                         level.getServer(), level, profile, ClientInformation.createDefault());
