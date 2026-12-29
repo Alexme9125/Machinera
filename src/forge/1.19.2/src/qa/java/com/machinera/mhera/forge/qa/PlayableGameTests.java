@@ -315,7 +315,7 @@ public final class PlayableGameTests {
     static ServerPlayer player(GameTestHelper helper, BlockPos near) {
         var player =
                 FakePlayerFactory.get(
-                        helper.getLevel(), new GameProfile(UUID.randomUUID(), "IC2PlayTester"));
+                        helper.getLevel(), new GameProfile(UUID.randomUUID(), "MheraPlayTester"));
         player.setPos(near.getX() + 0.5, near.getY(), near.getZ() - 2);
         return player;
     }

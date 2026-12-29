@@ -1,6 +1,6 @@
 # 机电纪元 / Machinera (`mhera`) 项目章程
 
-**机电纪元 (Machinera / `mhera`)** 是 **纪元（Era）科技模组生态** 的核心机电工业模组，既包含对部分经典 IC2 核心玩法的基本还原，也融合了大量自创机制与体系化科技玩法。项目在统一 `main` 仓库中面向 Forge 1.19.2 与 NeoForge 1.21.1 / 26.1.2 / 26.2 独立开发与维护。游戏命名空间为 `mhera`，Maven group 与 Java 根包名为 `com.machinera.mhera`，主入口类为 `Machinera`。
+**机电纪元 (Machinera / `mhera`)** 是 **纪元（Era）科技模组生态** 的核心机电工业模组，提供 FE 电网、工业加工、管道物流与核能等玩法。项目在统一 `main` 仓库中面向 Forge 1.19.2 / 1.20.1 与 NeoForge 1.21.1 / 26.1.2 / 26.2 独立开发与维护。游戏命名空间为 `mhera`，Maven group 与 Java 根包名为 `com.machinera.mhera`，主入口类为 `Machinera`。
 
 ## 核心能力与里程碑
 
@@ -11,7 +11,7 @@
 | 体验与生态联动 | 工业工作台与批量工作台、六面权限与管道管嘴、JEI / EMI、The One Probe / Jade / WTHIT、Curios 联动、内置**百科纪元 (Wikiera)** 图文词条、完整中英文本地化与原创美术资源。 |
 | 生态基座契约 | 向同生态模组（**环保纪元 Ecolera**、**物流纪元 Transitera**、**经贸纪元 Monetera**、**计算纪元 Computera**、**百科纪元 Wikiera**）提供稳定的 `com.machinera.mhera.*` 公共 API、电网接口与资源约定。 |
 
-四个发布目标在同一 `main` 分支与同一套 Gradle 9.2.1 / ModDevGradle 2.0.148 工程中维护：Forge 1.19.2 / Java 17 通过 `net.neoforged.moddev.legacyforge` 同仓编译、SRG 重混淆打包并验证；NeoForge 1.21.1 / Java 21 为主验证平台；NeoForge 26.1.2 与 26.2 / Java 25 同步编译与验证。注册、菜单、能力、持久化和渲染适配分层实现，机器、物品、线缆与管道的纹理均为本项目原创并在 `assets/SOURCES.md` 登记来源。
+五个发布目标在同一 `main` 分支与同一套 Gradle 9.2.1 / ModDevGradle 2.0.148 工程中维护：Forge 1.19.2 和 1.20.1 / Java 17 通过 `net.neoforged.moddev.legacyforge` 同仓编译、SRG 重混淆打包并验证；NeoForge 1.21.1 / Java 21 为主验证平台；NeoForge 26.1.2 与 26.2 / Java 25 同步编译与验证。注册、菜单、能力、持久化和渲染适配分层实现，机器、物品、线缆与管道的纹理均为本项目原创并在 `assets/SOURCES.md` 登记来源。
 
 ## 基础起步切片（39 项核心条目）
 

@@ -376,12 +376,12 @@ public final class PlayClientFixture {
                             .orElseThrow()
                             .onPress();
             case "reload-config" -> mc.getConnection().sendCommand("mhera config reload");
-            case "values" -> mc.getConnection().sendCommand("ic2accept values");
-            case "menu" -> mc.getConnection().sendCommand("ic2accept menu");
-            case "macerator" -> mc.getConnection().sendCommand("ic2accept macerator");
-            case "macerator-stop" -> mc.getConnection().sendCommand("ic2accept stop-macerator");
-            case "laser-shot" -> mc.getConnection().sendCommand("ic2accept laser");
-            case "meter-open" -> mc.getConnection().sendCommand("ic2accept meter");
+            case "values" -> mc.getConnection().sendCommand("mheraaccept values");
+            case "menu" -> mc.getConnection().sendCommand("mheraaccept menu");
+            case "macerator" -> mc.getConnection().sendCommand("mheraaccept macerator");
+            case "macerator-stop" -> mc.getConnection().sendCommand("mheraaccept stop-macerator");
+            case "laser-shot" -> mc.getConnection().sendCommand("mheraaccept laser");
+            case "meter-open" -> mc.getConnection().sendCommand("mheraaccept meter");
             case "meter-next" ->
                     mc.screen.children().stream()
                             .filter(Button.class::isInstance)
@@ -389,8 +389,8 @@ public final class PlayClientFixture {
                             .findFirst()
                             .orElseThrow()
                             .onPress();
-            case "meter-shot" -> shot(mc, "ic2-meter.png");
-            case "quantum-ready" -> mc.getConnection().sendCommand("ic2accept quantum");
+            case "meter-shot" -> shot(mc, "mhera-meter.png");
+            case "quantum-ready" -> mc.getConnection().sendCommand("mheraaccept quantum");
             case "quantum-boost" -> {
                 var boost =
                         Arrays.stream(mc.options.keyMappings)
@@ -410,7 +410,7 @@ public final class PlayClientFixture {
             case "boat-rubber_boat", "boat-carbon_boat", "boat-electric_boat" -> {
                 boatKind = action.substring(5);
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
-                mc.getConnection().sendCommand("ic2accept boat " + boatKind);
+                mc.getConnection().sendCommand("mheraaccept boat " + boatKind);
             }
             case "boat-launch" -> mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
             case "boat-board" -> {
@@ -429,7 +429,7 @@ public final class PlayClientFixture {
                 mc.gui.getChat().clearMessages(false);
                 mc.getToasts().clear();
             }
-            case "machine-screenshot" -> shot(mc, "ic2-machine.png");
+            case "machine-screenshot" -> shot(mc, "mhera-machine.png");
             case "flight-walk", "flight-stand" -> {
                 mc.options.keyUp.setDown(action.equals("flight-walk"));
                 mc.options.keySprint.setDown(action.equals("flight-walk"));
@@ -451,7 +451,7 @@ public final class PlayClientFixture {
                             action.equals("flight-g-down") ? GLFW.GLFW_PRESS : GLFW.GLFW_RELEASE,
                             0);
             case "flight-hud", "flight-reserve", "flight-ground" -> shot(mc, action + ".png");
-            case "flight-ready" -> mc.getConnection().sendCommand("ic2accept flight");
+            case "flight-ready" -> mc.getConnection().sendCommand("mheraaccept flight");
             case "flight-start" -> mc.options.keyJump.setDown(true);
             case "flight-stop" -> mc.options.keyJump.setDown(false);
             case "flight-hover" -> {

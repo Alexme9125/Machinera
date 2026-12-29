@@ -1,4 +1,4 @@
-"""Compare native Minecraft framebuffer captures to the supplied IC2 GUI sheets."""
+"""Compare native Minecraft framebuffer captures to the supplied Machinera GUI sheets."""
 import argparse
 import hashlib
 import json

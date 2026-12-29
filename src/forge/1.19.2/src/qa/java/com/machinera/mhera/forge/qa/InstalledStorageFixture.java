@@ -69,7 +69,7 @@ final class InstalledStorageFixture {
         checks.setProperty("status", failure == null ? "passed" : "failed");
         if (failure != null) checks.setProperty("problem", failure.toString());
         try (var writer = Files.newBufferedWriter(Path.of("storage.properties"))) {
-            checks.store(writer, "IC2 installed Forge storage matrix");
+            checks.store(writer, "Machinera installed Forge storage matrix");
         } catch (IOException error) {
             throw new IllegalStateException(error);
         } finally {

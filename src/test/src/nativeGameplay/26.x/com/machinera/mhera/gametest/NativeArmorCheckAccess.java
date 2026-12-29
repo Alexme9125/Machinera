@@ -20,7 +20,7 @@ final class NativeArmorCheckAccess {
     private NativeArmorCheckAccess() {}
 
     static ServerPlayer player(ServerLevel level) {
-        return new FakePlayer(level, new GameProfile(UUID.randomUUID(), "IC2ArmorQA")) {
+        return new FakePlayer(level, new GameProfile(UUID.randomUUID(), "MheraArmorQA")) {
             @Override
             public boolean isInvulnerableTo(ServerLevel world, DamageSource source) {
                 return false;

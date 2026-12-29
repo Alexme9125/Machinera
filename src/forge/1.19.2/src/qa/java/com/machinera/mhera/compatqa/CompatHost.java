@@ -38,7 +38,7 @@ final class CompatHost {
     }
 
     static ServerPlayer player(ServerLevel level) {
-        var profile = new GameProfile(UUID.randomUUID(), "IC2CompatQA");
+        var profile = new GameProfile(UUID.randomUUID(), "MheraCompatQA");
         var player = new ServerPlayer(level.getServer(), level, profile, null);
         player.connection = new FakePlayer(level, profile).connection;
         return player;

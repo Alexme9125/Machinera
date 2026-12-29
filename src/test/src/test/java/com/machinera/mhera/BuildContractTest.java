@@ -34,6 +34,31 @@ class BuildContractTest {
                     "\\s*(modId|versionRange|type|mandatory)\\s*=\\s*(?:\"([^\"]*)\"|(true|false))\\s*(?:#.*)?");
 
     @Test
+    void packagedPlayerTextUsesTheProjectName() throws IOException {
+        var legacyBrand = Pattern.compile("(?i)ic[2²]|industrial[ -]?craft");
+        for (var platform : platformJars()) {
+            try (var jar = new JarFile(platform.path().toFile())) {
+                for (var entry : jar.stream().toList()) {
+                    String name = entry.getName();
+                    if (entry.isDirectory()
+                            || !(name.equals("NOTICE.md")
+                                    || name.endsWith("mods.toml")
+                                    || name.startsWith("assets/mhera/lang/")
+                                    || name.startsWith("assets/mhera/era_wiki/")
+                                            && name.endsWith(".json"))) {
+                        continue;
+                    }
+                    try (var stream = jar.getInputStream(entry)) {
+                        var text = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+                        assertFalse(
+                                legacyBrand.matcher(text).find(), platform.target() + ": " + name);
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
     void everyPlatformShipsTheWearableLayerAndItsGeometry() throws IOException {
         for (var platform : platformJars()) {
             try (var jar = new JarFile(platform.path().toFile())) {

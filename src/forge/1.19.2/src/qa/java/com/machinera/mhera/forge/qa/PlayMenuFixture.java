@@ -39,7 +39,7 @@ final class PlayMenuFixture {
                 (RegisterCommandsEvent event) ->
                         event.getDispatcher()
                                 .register(
-                                        Commands.literal("ic2accept")
+                                        Commands.literal("mheraaccept")
                                                 .requires(source -> source.hasPermission(2))
                                                 .then(Commands.literal("menu").executes(this::open))
                                                 .then(
@@ -53,7 +53,7 @@ final class PlayMenuFixture {
         player.openMenu(
                 new SimpleMenuProvider(
                         (id, inventory, recipient) -> new SampleMenu(type.get(), id),
-                        Component.literal("IC2 acceptance menu")));
+                        Component.literal("Machinera acceptance menu")));
         return 1;
     }
 
@@ -77,7 +77,8 @@ final class PlayMenuFixture {
         int heat =
                 snapshot.get(ActiveConfig.scalarKey("balance/fermenter/hU_per_run", Integer.class));
         context.getSource()
-                .sendSuccess(Component.literal("IC2 checked values " + ratio + "/" + heat), false);
+                .sendSuccess(
+                        Component.literal("Machinera checked values " + ratio + "/" + heat), false);
         return 1;
     }
 

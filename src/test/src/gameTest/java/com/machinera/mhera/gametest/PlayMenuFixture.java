@@ -62,7 +62,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
                 event ->
                         event.getDispatcher()
                                 .register(
-                                        Commands.literal("ic2accept")
+                                        Commands.literal("mheraaccept")
                                                 .requires(source -> source.hasPermission(2))
                                                 .then(
                                                         Commands.literal("menu")

@@ -1,8 +1,8 @@
 # 授权与许可 · License and Legal Notice
 
-**机电纪元 (Machinera / `mhera`)** 是由社区独立创作与维护的开源 Minecraft 机电工业模组（纪元 Era 科技模组生态核心），既包含对部分经典机电核心玩法的基本还原，也融合了大量原创机制。**本项目与 IndustrialCraft² 原作权利方无商业或官方隶属关系**；Minecraft、各模组加载器及第三方作品的权利归各自权利人所有。
+**机电纪元（Machinera / `mhera`）** 是纪元生态的核心工业模组，由社区独立开发和维护。本项目与 IndustrialCraft² 的权利人无商业或官方隶属关系。Minecraft、模组加载器及第三方作品的权利归各自权利人所有。
 
-**Machinera (`mhera`)** is an independently developed and maintained open-source electromechanical industrial mod for Minecraft (core of the Era tech mod ecosystem), combining faithful restoration of classic electromechanical gameplay with extensive original mechanics. **This project has no commercial or official affiliation with the rights holders of IndustrialCraft².** Rights in Minecraft, mod loaders, and third-party works remain with their respective holders.
+**Machinera (`mhera`)** is the core industrial mod of the Era ecosystem. The community develops and maintains it independently. This project has no commercial or official affiliation with the rights holders of IndustrialCraft². Minecraft, mod loaders and third-party works belong to their respective owners.
 
 | 内容 / Material | 权利与使用 / Terms |
 | --- | --- |
